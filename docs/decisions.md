@@ -10,3 +10,19 @@ Why: <the reason, with the number or evidence that settled it>
 Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
+
+## 2026-12-13 — Interpret "to'lov moslashgan" as online payment (developer override)
+Why: Developer decided the customer means online payment (Uzcard, Humo, Apple Pay, Google Pay, Visa, Mastercard). The AI's reading of the transcript leaned to "to'liq moslashgan" (fully responsive), because the sentence is about phones, tablets and computers. Developer instruction wins; recorded as ASSUMPTION, open question #1 and #12.
+Rejected: Responsive-only reading (kept as a requirement anyway, not as the meaning of this phrase).
+Revisit when: The customer confirms, or the payment object (#12) cannot be defined without a marketplace.
+
+## 2026-12-13 — First version: Telegram bot for stores, no marketplace
+Why: Developer's scope choice in brainstorm round 1; the customer called the marketplace a "future" idea.
+Rejected: Full marketplace (cart, orders, delivery) in v1, too big for a 1–2 week deadline.
+Revisit when: Customer asks for online orders, or the payment question (#12) needs a cart.
+
+## 2026-12-13 — Languages: Uzbek and Russian at launch
+Why: Developer's choice; covers the main audience of a mall in Uzbekistan.
+Rejected: Uzbek, Russian and English from day one (more content and translation work).
+Revisit when: Customer confirms tourists or foreign tenants are a target.
+
