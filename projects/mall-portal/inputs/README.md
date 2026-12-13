@@ -8,6 +8,7 @@ Keyin bu xabarlar bizga, ya'ni ishlab chiquvchiga yuborilgan. Boshqa hech qanday
 | [transcripts/01-ovozli-xabar.md](transcripts/01-ovozli-xabar.md) | Asosiy g'oya: sayt nima uchun, xarita, kategoriyalar (~2 daq) |
 | [transcripts/02-ovozli-xabar.md](transcripts/02-ovozli-xabar.md) | Do'konlar, bog'lanish, foto/video, aksiyalar, qidiruv (~1,5 daq) |
 | [transcripts/03-ovozli-xabar.md](transcripts/03-ovozli-xabar.md) | Dizayn haqida (~10 son) |
+| [04-texnik-topshiriq.md](04-texnik-topshiriq.md) | Buyurtmachining dastlabki texnik topshirig'i v1.0 (uz/ru), 2026-12-13 da keldi |
 
 ## Bilishingiz kerak bo'lgan narsalar
 - Bu **avtomatik transkripsiya**: ba'zi so'zlar noto'g'ri eshitilgan, gaplar qirqilgan. Real hayotda ham shunday bo'ladi.

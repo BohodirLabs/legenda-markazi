@@ -1,9 +1,10 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (Brainstorm): customer TZ v1.0 arrived; PRD updated to v0.2 following the TZ MVP (2026-12-13).
+Scope decided: TZ MVP + route as Should. Next: developer approves PRD v0.2, then Phase 2 (Research).
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Review docs/PRD.md v0.2 and approve or correct it
+- [ ] Phase 2: research (guide/02-research.md)
 
 ## Phases
 - [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
@@ -15,3 +16,7 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose a project: projects/mall-portal (0.0.0)
+- [x] Brainstorm rounds 1–2 and PRD v0.1 draft (0.0.0)
+- [x] Customer TZ v1.0 analyzed, PRD v0.2 draft (0.0.0)
+- [x] Scope decided: TZ MVP + route as Should (0.0.0)
