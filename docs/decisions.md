@@ -11,6 +11,22 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-13 — First version: marketplace inside a Telegram bot (supersedes "Telegram bot for stores, no marketplace")
+Why: Developer clarified in brainstorm round 2: buyers purchase products through the bot, stores sell through it, and online payment is for these purchases. Separate web/mobile marketplace apps come later.
+Rejected: No marketplace in v1 (previous entry); a web marketplace in v1 (more UI work than a bot).
+Revisit when: Bot usage shows buyers want a web catalog with checkout, or the customer rejects Telegram.
+
+## 2026-12-13 — Payment phrase means both online payment and responsive design (supersedes the payment entry below)
+Why: Developer added responsive design to their reading; both are now requirements.
+Rejected: Only one of the two readings.
+Revisit when: The customer confirms the meaning.
+
+## 2026-12-13 — Build order: website core, map, admin, promotions, bot (stores, buyers), payment, route
+Why: Steps 1–4 give a complete site to show; the bot needs stores created in admin first; payment needs a merchant contract (test mode for demo); in-mall routing is the hardest and nothing depends on it.
+Rejected: Bot first (no stores to sell yet without admin); routing early (high risk for the 1–2 week deadline).
+Revisit when: The customer says the bot marketplace matters more than the website.
+
+
 ## 2026-12-13 — Interpret "to'lov moslashgan" as online payment (developer override)
 Why: Developer decided the customer means online payment (Uzcard, Humo, Apple Pay, Google Pay, Visa, Mastercard). The AI's reading of the transcript leaned to "to'liq moslashgan" (fully responsive), because the sentence is about phones, tablets and computers. Developer instruction wins; recorded as ASSUMPTION, open question #1 and #12.
 Rejected: Responsive-only reading (kept as a requirement anyway, not as the meaning of this phrase).
