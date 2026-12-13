@@ -1,9 +1,11 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (Brainstorm) for projects/mall-portal started 2026-12-13. Transcripts analyzed, first open questions listed.
+Next: developer answers brainstorm round 1 questions, then PRD v0.1.
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Brainstorm round 1: answer AI questions (users, MVP scope, content owners, map, languages)
+- [ ] Write docs/PRD.md v0.1 with ASSUMPTION marks
+- [ ] Checkpoint commit: docs: brainstorm notes and PRD v0.1
 
 ## Phases
 - [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
@@ -15,3 +17,4 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose a project: projects/mall-portal (0.0.0)
