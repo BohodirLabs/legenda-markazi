@@ -1,9 +1,10 @@
 ## Now
-Phase 1 (Brainstorm): two brainstorm rounds done, docs/PRD.md v0.1 written (2026-12-13).
-Next: developer reviews PRD v0.1; after approval, move to Phase 2 (Research).
+Phase 1 (Brainstorm): customer TZ v1.0 arrived; PRD updated to v0.2 following the TZ MVP (2026-12-13).
+Next: developer decides scope (OPEN_QUESTIONS #18) and approves PRD v0.2, then Phase 2 (Research).
 
 ## Open
-- [ ] Review docs/PRD.md v0.1 and approve or correct it
+- [ ] Decide scope vs customer TZ (OPEN_QUESTIONS #18)
+- [ ] Review docs/PRD.md v0.2 and approve or correct it
 - [ ] Phase 2: research (guide/02-research.md)
 
 ## Phases
@@ -18,3 +19,4 @@ Next: developer reviews PRD v0.1; after approval, move to Phase 2 (Research).
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: projects/mall-portal (0.0.0)
 - [x] Brainstorm rounds 1–2 and PRD v0.1 draft (0.0.0)
+- [x] Customer TZ v1.0 analyzed, PRD v0.2 draft (0.0.0)

@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-13 — PRD v0.2 follows the customer's TZ v1.0 MVP (pending developer confirmation, OPEN_QUESTIONS #18)
+Why: The customer's written TZ (23.11.2026) puts marketplace and payment in stage 3 ("not in MVP without confirmed economics", payment after legal check) and QR routing in stage 2. A written spec outranks our reading of voice messages.
+Rejected: Keeping the brainstorm scope (bot marketplace + payment + route in v1) — contradicts the customer's spec and is larger than the 1–2 week deadline.
+Revisit when: The developer chooses otherwise in #18, or the customer confirms marketplace economics.
+
+
 ## 2026-12-13 — First version: marketplace inside a Telegram bot (supersedes "Telegram bot for stores, no marketplace")
 Why: Developer clarified in brainstorm round 2: buyers purchase products through the bot, stores sell through it, and online payment is for these purchases. Separate web/mobile marketplace apps come later.
 Rejected: No marketplace in v1 (previous entry); a web marketplace in v1 (more UI work than a bot).
