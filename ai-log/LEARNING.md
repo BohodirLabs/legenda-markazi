@@ -14,6 +14,62 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-13 — MVP va funksiyalarni prioritetlash (MoSCoW)
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** Funksiyalar Must / Should / Could ga bo'lindi va build tartibi tuzildi: sayt asosi → xarita → admin → aksiyalar → bot (do'kon) → bot (xaridor) → to'lov → marshrut.
+- **Nega:** MVP (Minimum Viable Product) eng kichik, lekin foydali va ko'rsatsa bo'ladigan versiya. Tartib **bog'liqlik** bo'yicha tuziladi: bot do'konlar admin orqali qo'shilmaguncha ishlamaydi, shuning uchun admin oldin. Eng xavfli va hech narsa bog'liq bo'lmagan qism (marshrut) oxirida, muddat yetmasa uni kesish oson.
+- **Muqobil:** Eng qiziq yoki eng qiyin narsadan boshlash (masalan bot yoki marshrut). Bu buyurtmachi asosiy narsani (do'konni topish) eng muhim deb bilmaganda yoki texnik xavfni erta tekshirish kerak bo'lganda yaxshiroq.
+- **Tekshiruv savoli:** Nega admin dashboard Telegram botdan oldin quriladi?
+- **Holat:** needs review
+
+## 2026-12-13 — Transkripsiya noaniqligi va ASSUMPTION
+- **Faza / stage:** 1 (Brainstorm)
+- **Qaror / vaziyat:** "to'lov moslashgan" iborasi ikki xil o'qilishi mumkin edi; dasturchi "onlayn to'lov + responsive" deb qaror qildi, PRD da ASSUMPTION deb belgilandi.
+- **Nega:** Buyurtmachidan so'ray olmasak, qaror qilamiz, lekin uni yashirmaymiz: ASSUMPTION belgisi, OPEN_QUESTIONS dagi yozuv va decisions.md keyin uni tekshirish va kerak bo'lsa o'zgartirishga imkon beradi.
+- **Muqobil:** Jimgina bitta talqinni tanlash. Bu tez, lekin buyurtmachi boshqa narsani nazarda tutgan bo'lsa, butun to'lov qismi behuda bo'lib chiqadi.
+- **Tekshiruv savoli:** ASSUMPTION ni PRD ga yozishdan nima foyda?
+- **Holat:** needs review
+
+## 2026-12-13 — Telegram bot: long polling va webhook
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** RESEARCH.md da MVP bot uchun webhook rejimi tavsiya qilindi (yakuniy qaror Faza 3 da).
+- **Nega:** Long polling da bot Telegramdan doim "yangi xabar bormi?" deb so'rab turadi, shuning uchun doim yoqilgan server kerak. Webhook da Telegram xabarni o'zi bizning HTTPS manzilimizga yuboradi; server faqat xabar kelganda ishlaydi. Vercel kabi serverless hosting doim yoqilib turmaydi, shuning uchun unga webhook mos.
+- **Muqobil:** Long polling: lokal ishlab chiqishda va doim yoqilgan serverda (Railway, VPS) oddiyroq, ochiq URL va SSL kerak emas.
+- **Tekshiruv savoli:** Nega Vercel da long polling bilan bot ishlatib bo'lmaydi?
+- **Holat:** needs review
+
+## 2026-12-13 — Trigram qidiruv (pg_trgm) va lotin/kirill
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Lotin/kirill qidiruv uchun: do'kon nomini lotinga keltirib `search_text` ustunida saqlash + PostgreSQL `pg_trgm` bilan o'xshashlik qidiruvi tavsiya qilindi.
+- **Nega:** Trigram = so'zning 3 harflik bo'laklari ("adidas" → "adi", "did", "ida", "das"). Ikki so'zning umumiy bo'laklari qancha ko'p bo'lsa, ular shuncha o'xshash. Shuning uchun "adidaz" ham "adidas" ni topadi. Kirillni avval lotinga o'girsak, "Адидас" ham shu yo'l bilan topiladi.
+- **Muqobil:** Oddiy `ILIKE '%so'z%'`: xato yozishni kechirmaydi. Alohida qidiruv tizimi (Meilisearch, Elasticsearch): kuchliroq, lekin yana bitta server; 15 ta do'kon uchun ortiqcha.
+- **Tekshiruv savoli:** Nega so'rovni ham, do'kon nomini ham bir xil alifboga (lotinga) o'girish kerak?
+- **Holat:** needs review
+
+## 2026-12-13 — Xarita marshruti: graf va Dijkstra
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Marshrut (F15) uchun yo'laklarni graf (tugun + qirra) sifatida saqlab, Dijkstra algoritmi bilan eng qisqa yo'lni topish tavsiya qilindi.
+- **Nega:** Savdo markazi yo'laklarini nuqtalar (kirish, burilish, do'kon eshigi, lift) va ularni bog'lovchi chiziqlar (masofa bilan) deb tasavvur qilsak, "do'kongacha yo'l" bu grafdagi eng qisqa yo'l masalasiga aylanadi. Dijkstra buni aniq hal qiladi; 30–60 tugun uchun brauzerda bir zumda ishlaydi.
+- **Muqobil:** Tayyor SaaS (Mappedin): marshrut tayyor, lekin pullik va bizning nazoratimizda emas. Beacon bilan aniq joylashuv: uskunalar kerak, MVP ga ortiqcha.
+- **Tekshiruv savoli:** Ikki qavat orasidagi marshrut grafda qanday ulanadi?
+- **Holat:** needs review
+
+## 2026-12-13 — Backend va frontend ni ajratish (Django API + Next.js)
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Tavsiya: Django + DRF faqat ma'lumot (JSON API), admin va botni beradi; ommaviy sayt alohida Next.js (React) ilovasi bo'lib, API dan ma'lumot oladi. Bot Railway da doim yoqilgan serverda bo'lgani uchun long polling ham mumkin (oldingi "webhook" tavsiyasi Vercel uchun edi).
+- **Nega:** Siz Django ni bilasiz, shuning uchun backend tez yoziladi va vaqtning asosiy qismi frontend ni o'rganishga ketadi. API orqali ajratilgan frontend ni keyin Telegram Mini App yoki mobil ilova ham qayta ishlatadi (TZ 2-bosqich).
+- **Muqobil:** Django shablonlari (+ HTMX): bitta loyiha, bitta deploy, oddiyroq; lekin React va zamonaviy frontend o'rganilmaydi. Hammasi Next.js da (A variant): bitta til, lekin backend ham noldan.
+- **Tekshiruv savoli:** Sayt va Telegram bot bitta bazadan foydalanishi uchun API qanday yordam beradi?
+- **Holat:** needs review
+
+## 2026-12-13 — AI natijasi = qoralama (human-in-the-loop)
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** AI yozgan kartochka matni yoki rasmdan olingan narx to'g'ridan-to'g'ri saytga chiqmaydi: u qoralama sifatida moderatsiya navbatiga tushadi (F9), admin tasdiqlaydi.
+- **Nega:** Til modellari ishonchli ko'rinadigan, lekin noto'g'ri ma'lumot yozishi mumkin (masalan, mavjud bo'lmagan ish vaqti). Odam tekshiruvi xatoni ommaga chiqishdan oldin ushlaydi. AI yaratgan rasmni haqiqiy surat deb ko'rsatish xaridorni chalg'itadi, shuning uchun u faqat demo uchun.
+- **Muqobil:** AI natijasini avtomatik chiqarish: tezroq, lekin xato va halollik xavfi; faqat past xavfli narsalar (masalan qidiruv sinonimlari) uchun mumkin.
+- **Tekshiruv savoli:** Nega AI qidiruv sinonimlarini avtomatik qo'shish mumkin, lekin narxni emas?
+- **Holat:** needs review
+
 ## 2026-12-13 — Telegram Mini App dizayn qoidalari
 - **Faza / stage:** 1 (dizayn eskizlari)
 - **Qaror / vaziyat:** Mockuplarda Telegramning yuqori paneli (Yopish / ⋯) va pastdagi katta asosiy tugma (MainButton / BottomButton) hisobga olindi; ranglar Telegram mavzusiga (yorug'/qorong'i) moslashishi kerak.
