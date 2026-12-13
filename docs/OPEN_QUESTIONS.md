@@ -21,10 +21,10 @@
 | 11 | Muvaffaqiyat qanday o'lchanadi? | buyurtmachi | — | Metrikalar | hal qilindi (TZ) | Qidiruv → kartochka, kartochka → aloqa bosish, aksiya ko'rish, QR o'tishlar, to'liq kartochkalar ulushi, xarita xatolari |
 | 12 | Onlayn to'lov nima uchun? | dasturchi, buyurtmachi | Dasturchi: mahsulot xaridi | To'lov ob'ekti | hal qilindi (TZ) | MVP da to'lov yo'q (3-bosqich) |
 | 13 | Ijarachi o'zgarishini kim tasdiqlaydi? | buyurtmachi | AI: oldindan moderatsiya yo'q | Kontent sifati | hal qilindi (TZ) | Admin tasdig'idan keyin chiqadi; o'zgarishlar tarixi saqlanadi |
-| 14 | Qaysi funksiyalar birinchi? | dasturchi | AI tavsiyasi (brainstorm/03) | Muddat | qayta ko'rilmoqda | TZ ning MVP ro'yxati asosida yangilanadi |
+| 14 | Qaysi funksiyalar birinchi? | dasturchi | AI tavsiyasi (brainstorm/03) | Muddat | hal qilindi | TZ MVP + marshrut Should (PRD v0.2, #18); aniq tartib STAGES.md da (Faza 3) |
 | 15 | Yetkazib berish kerakmi? | buyurtmachi | Faqat olib ketish | Logistika | hal qilindi (TZ) | 3-bosqich |
 | 16 | Kelajakdagi onlayn sotuvda sotuvchi kim (do'kon yoki markaz)? | buyurtmachi | Bu MVP ga ta'sir qilmaydi | To'lov va yuridik shartnoma | ochiq (TZ ham so'raydi) | |
 | 17 | Marshrut qayerdan boshlanadi? | buyurtmachi | Foydalanuvchi tanlaydi | Indoor joylashuv | hal qilindi (TZ) | 2-bosqich: kirish, lift, eskalator yonidagi QR kod "Siz shu yerdasiz" |
-| 18 | Marketplace, to'lov va marshrut: TZ ga amal qilamizmi yoki brainstormdagi kengroq doirani saqlaymizmi? | dasturchi | AI: TZ ga amal qilish, marshrut "Should" | Butun loyiha hajmi | ochiq | |
+| 18 | Marketplace, to'lov va marshrut: TZ ga amal qilamizmi yoki brainstormdagi kengroq doirani saqlaymizmi? | dasturchi | AI: TZ ga amal qilish, marshrut "Should" | Butun loyiha hajmi | hal qilindi (dasturchi, 2026-12-13) | TZ MVP + xaritada marshrut "Should"; marketplace va to'lov 3-bosqich, QR 2-bosqich |
 | 19 | 2FA, 99.5% mavjudlik, kunlik backup, CSV import portfolio demo uchun to'liq kerakmi? | dasturchi | ASSUMPTION: 2FA va CSV import qilinadi; 99.5% SLA va backup DEPLOY.md da reja sifatida | 1–2 hafta muddat | ochiq | |
 | 20 | «Poytaxt» haqiqiy nommi? Topshiriq qoidasi o'ylab topilgan nom ishlatishni so'raydi | dasturchi | ASSUMPTION: TZ dagi nom o'zi o'ylab topilgan, uni ishlatamiz | Maxfiylik | ochiq | |

@@ -3,7 +3,7 @@
 > Faza 1 da birinchi versiya (nima va nega), Faza 3 da batafsil versiya.
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
-- **Versiya:** 0.2 · **Sana:** 2026-12-13 · **Holat:** draft (dasturchi tasdig'i kutilmoqda, OPEN_QUESTIONS #18)
+- **Versiya:** 0.2 · **Sana:** 2026-12-13 · **Holat:** draft (doira hal qilindi: TZ MVP + marshrut Should, OPEN_QUESTIONS #18)
 - **Loyiha:** «Poytaxt» savdo majmuasi (Toshkent) uchun raqamli portal (`projects/mall-portal`)
 - **Manbalar:** 3 ta ovozli xabar, buyurtmachining TZ v1.0 (`projects/mall-portal/inputs/04-texnik-topshiriq.md`), `docs/brainstorm/01–04`
 
@@ -66,7 +66,8 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 | F12 | Analitika: sayt tashriflari, qidiruvlar, kartochka ko'rishlar, aloqa bosishlar; kun/hafta/oy hisobot | Must | TZ 3 |
 | F13 | CSV/Excel orqali do'konlarni import qilish | Should | TZ 8 |
 | F14 | Adminlar uchun 2FA | Should (**ASSUMPTION**: demo uchun, OPEN_QUESTIONS #19) | TZ 7 |
-| F15 | QR orqali "Siz shu yerdasiz" va do'kongacha marshrut | Could (2-bosqich); dasturchi xohlasa Should (OPEN_QUESTIONS #18) | TZ 9 |
+| F15 | Xaritada do'kongacha marshrut; boshlang'ich nuqtani foydalanuvchi tanlaydi (kirish yoki boshqa do'kon) (**ASSUMPTION**) | Should (dasturchi qarori, #18) | Brainstorm 03 |
+| F15a | QR orqali "Siz shu yerdasiz" boshlang'ich nuqtasi | Could (2-bosqich) | TZ 9 |
 | F16 | Telegram Mini App, tovar katalogi, tadbirlar taqvimi, fikr-mulohaza, ijarachi analitikasi | Could (2-bosqich) | TZ 9 |
 | F17 | Buyurtma/bron, onlayn to'lov (Click/Payme va boshqalar), yetkazib berish, loyalty, CRM/POS | Could (3-bosqich) | TZ 9 |
 
@@ -84,7 +85,7 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 
 ## 7. Doiradan tashqari (Out of scope, MVP)
 - Marketplace, buyurtma, onlayn to'lov, yetkazib berish (TZ: 3-bosqich).
-- QR navigatsiya va marshrut (TZ: 2-bosqich), agar dasturchi OPEN_QUESTIONS #18 da boshqacha qaror qilmasa.
+- QR navigatsiya (TZ: 2-bosqich). Marshrutning o'zi Should sifatida MVP da, muddat yetsa (F15).
 - Telegram Mini App (2-bosqich); MVP da xarita sayt mobil sahifasida ochiladi.
 - Ingliz tili. Haqiqiy suratga olish (demo uchun stock media).
 
