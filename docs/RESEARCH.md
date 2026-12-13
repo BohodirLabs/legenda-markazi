@@ -83,7 +83,9 @@ TZ taklifi: Next.js/React, REST/GraphQL API, PostgreSQL, ob'ektli media saqlash,
 | Variant | Afzalligi | Kamchiligi | Narx | Manba |
 |---|---|---|---|---|
 | **A. Next.js (bitta TypeScript loyiha) + Payload CMS 3 (admin) + PostgreSQL + grammY (bot)** | TZ taklifiga to'liq mos; SSR va SEO tayyor; Payload Next.js ichiga o'rnatiladi va admin panel, rollar (access control), lokalizatsiya (uz/ru) beradi; bitta til (TS) hamma joyda | O'rganish hajmi katta (React, Next.js App Router, Payload konfiguratsiyasi); Payload ning o'z qoidalari bor | Payload ochiq kodli, obunasiz | [Payload 3.0](https://payloadcms.com/posts/blog/payload-30-the-first-cms-that-installs-directly-into-any-nextjs-app), [Payload RBAC](https://payloadcms.com/posts/guides/setting-up-auth-and-role-based-access-control-in-nextjs-payload), [grammY](https://grammy.dev/guide/deployment-types) |
-| **B. Django (backend + tayyor admin) + Next.js yoki Django shablonlari (sayt) + aiogram 3 (bot)** | Django admin tayyor (CRUD, foydalanuvchilar, guruhlar/ruxsatlar); `pg_trgm` qidiruv ORM da bor; Python o'rganish oson | Ikki til va ikki loyiha (agar frontend Next.js bo'lsa); deploy murakkabroq; Django admin dizayni "premium" emas, faqat ichki foydalanish uchun | Bepul, ochiq kod | [Django Postgres lookups](https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/lookups), [aiogram](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html) |
+| **B. Django + DRF (API, admin, rollar) + Next.js/React (ommaviy sayt) + aiogram 3 (bot)** | Django admin tayyor (CRUD, foydalanuvchilar, guruhlar/ruxsatlar); `pg_trgm` qidiruv ORM da bor; bot Django bilan bitta loyihada, bitta bazada; frontend alohida — React, SVG xarita va SSR ni o'rganish imkoniyati | Ikki til (Python + TypeScript) va ikki deploy (API serveri + frontend); CORS va API dizaynini o'rganish kerak; Django admin dizayni "premium" emas, lekin u faqat ichki foydalanish uchun | Bepul, ochiq kod | [Django Postgres lookups](https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/lookups), [aiogram](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html), [grammY/umumiy rejimlar](https://grammy.dev/guide/deployment-types) |
+
+Dasturchi profili (2026-12-13 javobi): Python/Django ni biladi, **frontend ni o'rganmoqchi**; hosting bepul, kerak bo'lsa oyiga **$5 gacha**.
 
 Har ikkisida: ma'lumotlar bazasi **PostgreSQL** (TZ taklifi; `pg_trgm` qidiruv uchun kerak).
 
@@ -100,36 +102,76 @@ Har ikkisida: ma'lumotlar bazasi **PostgreSQL** (TZ taklifi; `pg_trgm` qidiruv u
 
 ## 4. AI modellar / API lar
 
-MVP da AI funksiya talab qilinmagan (PRD v0.2 da yo'q), shuning uchun bu bo'lim bo'sh. Kelajak g'oyasi (taklif,
-buyurtmachi talabi emas): ijarachi yuborgan matnni avtomatik uz/ru tarjima qilish yoki qidiruvda sinonimlarni tushunish.
+Dasturchi qiziqishi (2026-12-13): AI yordamida do'kon ma'lumotlari va rasmlarini to'ldirish. Bu PRD v0.2 da yo'q,
+shuning uchun **taklif** (buyurtmachi talabi emas, OPEN_QUESTIONS #22). TZ 5-bo'limdagi moderatsiya (F9) bunga mos:
+AI yozgan matn ham admin tasdig'idan keyin chiqadi.
 
-| Model / API | Nima uchun | Narx | Cheklov | Manba |
+### 4.1 Nima qilish mumkin
+| Vazifa | Qanday | Model / vosita |
+|---|---|---|
+| Kartochka matnini yozish | Do'kon nomi, kategoriya, kalit so'zlardan uz (lotin) va ru tavsif, tovar turlari, teglar (JSON) | Matn LLM (Claude Haiku 5.5 / Sonnet 5.5) |
+| Rasmdan ma'lumot olish | Ijarachi vitrina, narx yorlig'i yoki menyu suratini yuboradi → model nom, narx, kategoriyani JSON qilib qaytaradi; admin tekshiradi | Vision LLM (Claude) |
+| Qidiruv kalit so'zlari | Har bir do'kon uchun sinonimlar ("krossovka", "кроссовки", "sport poyabzal") → `search_text` ga qo'shiladi (2.3) | Matn LLM |
+| Rasmni tozalash | Mahsulot rasmining fonini olib tashlash, bir xil ko'rinish | `rembg` (lokal, CPU) |
+| Demo rasmlar yaratish | Portfolio demo uchun o'ylab topilgan do'konlarga banner/vitrina rasmlari | Rasm modeli (Gemini Nano Banana, OpenAI gpt-image) |
+
+### 4.2 Narx va cheklovlar (fakt)
+| Model / API | Nima uchun | Narx | Cheklov | Manba (tekshirildi 2026-12-13) |
 |---|---|---|---|---|
-| — | MVP da kerak emas | — | — | — |
+| Claude Haiku 5.5 | Matn, tarjima, JSON, rasmdan o'qish | $0.10 / 1M input, $0.50 / 1M output (100K tokengacha prompt); Batch API −50% | 100K tokendan uzun prompt 5 baravar qimmat | [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Claude Sonnet 5.5 | Sifatliroq matn (agar Haiku yetmasa) | $2 / 1M input, $10 / 1M output; Batch −50% | — | [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| Claude vision | Rasm kiritish | Rasm = ⌈eni/28⌉ × ⌈bo'yi/28⌉ token (1000×1000 ≈ 1 296 token) | JPEG/PNG/GIF/WebP, 10 MB gacha | [Claude vision](https://platform.claude.com/docs/en/build-with-claude/vision) |
+| Gemini Nano Banana 2.1 | Rasm yaratish | ~$0.034 / rasm (1K); Batch ~$0.017 | Rasm yaratishda bepul tarif yo'q | [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) |
+| OpenAI gpt-image-2.6 | Rasm yaratish | $30 / 1M rasm output token (rasm narxi o'lchamga bog'liq, kalkulyator bilan) | — | [OpenAI pricing](https://developers.openai.com/api/docs/pricing) |
+| rembg | Fonni olib tashlash | Bepul (MIT), lokal CPU da ishlaydi | Standart model (RMBG-2.0) **tijoriy foydalanish uchun pullik litsenziya** talab qiladi; boshqa modelni tanlash kerak | [rembg (PyPI)](https://pypi.org/project/rembg/) |
+
+### 4.3 Hisob-kitob (fikr, taxminiy)
+- Bitta kartochka (1 rasm ≈ 1 300 token + ko'rsatma ≈ 500 token input, ≈ 400 token javob):
+  Haiku 5.5 ≈ **$0.0004**, Sonnet 5.5 ≈ **$0.008**. 15 ta demo do'kon: Haiku ≈ $0.006, Sonnet ≈ $0.11.
+- 15 do'kon × 3 demo rasm = 45 rasm × $0.034 ≈ **$1.5** (Nano Banana 2.1).
+- Demak AI qismi $5 byudjetga bemalol sig'adi; asosiy xarajat hosting.
+
+### 4.4 Xavflar (fikr)
+- **Halollik:** AI yaratgan rasmni haqiqiy do'kon surati sifatida ko'rsatish xaridorni chalg'itadi. TZ "haqiqiy fotosuratlar"ni so'raydi
+  (OPEN_QUESTIONS #9). Shuning uchun AI rasmlar faqat demo uchun, haqiqiy loyihada AI faqat ijarachi yuborgan rasmni tozalaydi.
+- **Xato ma'lumot:** model narx yoki ish vaqtini o'ylab topishi mumkin. Har bir AI natija "qoralama" bo'lib, moderatsiyadan o'tadi (F9).
+- **Kalitlar:** API kalit faqat backend da (`.env`), brauzerga hech qachon chiqmaydi (AGENTS.md 7-bo'lim).
+- **Shaxsiy ma'lumot:** AI ga ijarachining telefon raqami yoki Telegram ID si yuborilmaydi.
 
 ## 5. Tavsiya (fikr)
 
-> Bu bo'lim fakt emas, AI xulosasi. Yakuniy stack qarori Faza 3 da dasturchi bilan birga qilinadi
-> (dasturchining bilgan texnologiyalari hali so'ralgan, javob kutilmoqda).
+> Bu bo'lim fakt emas, AI xulosasi. Dasturchi javobi (Django biladi, frontend o'rganmoqchi, $5 gacha) hisobga olindi.
+> Yakuniy qaror Faza 3 da (decisions.md).
 
-1. **Xarita:** o'z SVG xaritamiz (2.1, A usuli) + zoom kutubxonasi. Marshrut — yo'lak grafi + Dijkstra, pilotda graf JSON da.
-   SaaS (Mappedin) faqat buyurtmachi katta va haqiqiy bino rejasi bo'lsa.
-2. **Qidiruv:** PostgreSQL `pg_trgm` + lotinga keltirilgan `search_text` ustuni + transliteratsiya testlari.
-3. **Stack:** dasturchining bilimiga bog'liq. Dastlabki tavsiya **A variant** (Next.js + Payload + PostgreSQL + grammY):
-   TZ taklifiga mos, bitta til, admin panel va rollar tayyor, frontend dasturchi uchun backend o'rganish imkoniyati.
-   Agar dasturchi Python ni yaxshi bilsa, **B variant** (Django admin) tezroq natija beradi.
-4. **Hosting (demo):** Vercel Hobby (sayt + webhook bot) + Neon Free (Postgres) + Cloudflare R2 (media). Hammasi $0.
-   Render bepul Postgres 30 kunda o'chishi sababli asosiy baza uchun tanlanmaydi.
-5. **Haqiqiy ishga tushirish uchun** (demo emas): Vercel Pro yoki o'z serveri, va O'zbekistondagi baza (2.5, OPEN_QUESTIONS #21).
-6. **Bot:** MVP da webhook rejimi (serverless hostingga mos), "Xaritada ko'rish" — sayt sahifasiga URL tugma.
+1. **Stack — B variant:** Django + Django REST Framework (API, admin panel, rollar, audit) + **Next.js (React, TypeScript)** ommaviy sayt uchun
+   + aiogram 3 bot Django loyihasi ichida. Nega: backend sizga tanish, shuning uchun asosiy kuch frontend ga (siz o'rganmoqchi bo'lgan qism) ketadi;
+   Django admin TZ dagi admin panelning katta qismini bepul beradi; Next.js TZ taklifiga mos va SEO uchun serverda render qiladi.
+   A variant (hammasi TypeScript) — backend ni ham noldan o'rganish kerak bo'ladi, 1–2 haftaga og'ir.
+2. **Xarita:** React komponentida o'z SVG xaritamiz (2.1, A usuli) + zoom kutubxonasi. Bu frontend o'rganishning eng qiziq qismi.
+   Marshrut — yo'lak grafi + Dijkstra, pilotda graf JSON da.
+3. **Qidiruv:** PostgreSQL `pg_trgm` (Django `TrigramSimilarity`) + lotinga keltirilgan `search_text` + transliteratsiya testlari.
+4. **AI (taklif):** Claude Haiku 5.5 bilan kartochka matni (uz/ru), kalit so'zlar va rasmdan ma'lumot olish; natija qoralama, admin tasdiqlaydi.
+   Demo rasmlar uchun Gemini Nano Banana 2.1. Taxminiy xarajat $2 dan kam.
+5. **Hosting ($5 gacha):**
 
-PRD ga ta'siri: yangi talab yo'q. Taklif sifatida: "nogironlar uchun marshrut (lift)" va "journey completed" metrikasi
-(Westfield, Dubai Mall) — Could, buyurtmachi tasdiqlasa.
+| Qism | Xizmat | Narx | Nega |
+|---|---|---|---|
+| Next.js sayt | Vercel Hobby | $0 | Next.js uchun eng oson; portfolio = notijorat |
+| Django API + admin + bot | Railway Hobby | $5 / oy (ichida $5 resurs) | Doim yoqilgan, uxlamaydi; bot long polling bilan ham ishlaydi |
+| PostgreSQL | Neon Free | $0 | 1 GB, `pg_trgm` bor; Render bepul bazasi 30 kunda o'chadi |
+| Rasm va video | Cloudflare R2 | $0 | 10 GB, trafik bepul |
+
+   $0 muqobil: Django ni Render Free da ishlatish — lekin 15 daqiqadan keyin uxlaydi va ~1 daqiqada uyg'onadi, bot birinchi xabarga kech javob beradi.
+   Railway ning $5 resursi yetishini birinchi haftada kuzatish kerak (taxmin, o'lchanmagan).
+6. **Haqiqiy ishga tushirish uchun** (demo emas): tijoriy hosting tarifi va O'zbekistondagi baza (2.5, OPEN_QUESTIONS #21).
+
+PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kartochka qoralamasi" (Could, OPEN_QUESTIONS #22);
+"nogironlar uchun marshrut (lift)" va "journey completed" metrikasi (Westfield, Dubai Mall) — Could.
 
 ## 6. Qanday tadqiq qilindi (o'rganish uchun)
 
 - **So'rovlar:** "Tashkent City Mall website shops map floor", "Mapsted OR Mappedin pricing 2026", "Leaflet CRS.Simple indoor floor plan",
-  "indoor map SVG pathfinding A*", "Vercel Hobby plan limits 2026", "Neon free plan limits 2026", "o'zbek lotin kirill transliteratsiya kutubxona".
+  "indoor map SVG pathfinding A*", "Vercel Hobby plan limits 2026", "Neon free plan limits 2026", "o'zbek lotin kirill transliteratsiya kutubxona", "Gemini image generation API pricing", "rembg background removal".
 - **Kimga ishonildi:** narx va limitlar — faqat xizmatning o'z hujjatlari (vercel.com, neon.com, render.com, ...), chunki blog maqolalari tez eskiradi.
   Funksiyalar — kompaniyaning o'z sahifasi yoki GitHub repo. Huquqiy fakt — xalqaro yuridik firma sharhi (DLA Piper), lekin u 2025-01 da yangilangan,
   shuning uchun yurist bilan tekshirish kerak.
@@ -158,5 +200,9 @@ PRD ga ta'siri: yangi talab yo'q. Taklif sifatida: "nogironlar uchun marshrut (l
 - [Render free](https://render.com/docs/free) — tekshirildi 2026-12-13
 - [Railway plans](https://docs.railway.com/pricing/plans) — tekshirildi 2026-12-13
 - [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing) — tekshirildi 2026-12-13
+- [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Claude vision](https://platform.claude.com/docs/en/build-with-claude/vision) — tekshirildi 2026-12-13
+- [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) — tekshirildi 2026-12-13 (sahifa nusxasi 2026-10-27)
+- [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) — tekshirildi 2026-12-13
+- [rembg (PyPI)](https://pypi.org/project/rembg/) — tekshirildi 2026-12-13
 - [DLA Piper — Data protection in Uzbekistan](https://www.dlapiperdataprotection.com/index.html?t=law&c=UZ) — tekshirildi 2026-12-13
 - [daryo.uz — 2026 personal data amendment](https://daryo.uz/en/2026/03/29/uzbekistan-amends-personal-data-law-for-domestic-storage-and-regulated-foreign-processing/) — sarlavha ko'rildi, matn ochilmadi

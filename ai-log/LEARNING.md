@@ -53,3 +53,19 @@
 - **Muqobil:** Tayyor SaaS (Mappedin): marshrut tayyor, lekin pullik va bizning nazoratimizda emas. Beacon bilan aniq joylashuv: uskunalar kerak, MVP ga ortiqcha.
 - **Tekshiruv savoli:** Ikki qavat orasidagi marshrut grafda qanday ulanadi?
 - **Holat:** needs review
+
+## 2026-12-13 — Backend va frontend ni ajratish (Django API + Next.js)
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Tavsiya: Django + DRF faqat ma'lumot (JSON API), admin va botni beradi; ommaviy sayt alohida Next.js (React) ilovasi bo'lib, API dan ma'lumot oladi. Bot Railway da doim yoqilgan serverda bo'lgani uchun long polling ham mumkin (oldingi "webhook" tavsiyasi Vercel uchun edi).
+- **Nega:** Siz Django ni bilasiz, shuning uchun backend tez yoziladi va vaqtning asosiy qismi frontend ni o'rganishga ketadi. API orqali ajratilgan frontend ni keyin Telegram Mini App yoki mobil ilova ham qayta ishlatadi (TZ 2-bosqich).
+- **Muqobil:** Django shablonlari (+ HTMX): bitta loyiha, bitta deploy, oddiyroq; lekin React va zamonaviy frontend o'rganilmaydi. Hammasi Next.js da (A variant): bitta til, lekin backend ham noldan.
+- **Tekshiruv savoli:** Sayt va Telegram bot bitta bazadan foydalanishi uchun API qanday yordam beradi?
+- **Holat:** needs review
+
+## 2026-12-13 — AI natijasi = qoralama (human-in-the-loop)
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** AI yozgan kartochka matni yoki rasmdan olingan narx to'g'ridan-to'g'ri saytga chiqmaydi: u qoralama sifatida moderatsiya navbatiga tushadi (F9), admin tasdiqlaydi.
+- **Nega:** Til modellari ishonchli ko'rinadigan, lekin noto'g'ri ma'lumot yozishi mumkin (masalan, mavjud bo'lmagan ish vaqti). Odam tekshiruvi xatoni ommaga chiqishdan oldin ushlaydi. AI yaratgan rasmni haqiqiy surat deb ko'rsatish xaridorni chalg'itadi, shuning uchun u faqat demo uchun.
+- **Muqobil:** AI natijasini avtomatik chiqarish: tezroq, lekin xato va halollik xavfi; faqat past xavfli narsalar (masalan qidiruv sinonimlari) uchun mumkin.
+- **Tekshiruv savoli:** Nega AI qidiruv sinonimlarini avtomatik qo'shish mumkin, lekin narxni emas?
+- **Holat:** needs review

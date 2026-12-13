@@ -1,9 +1,8 @@
 ## Now
 Phase 2 (Research): docs/RESEARCH.md first version written (2026-12-13): 7 similar products, map/route/search/bot approaches, 2 stacks, free hosting limits.
-Next: developer answers the stack/budget questions and reviews RESEARCH.md, then Phase 3 (Planning).
+Developer constraints added (Django, learn frontend, $5 hosting, AI card filling); recommendation: Django+DRF + Next.js + aiogram. Next: developer reviews RESEARCH.md, then Phase 3 (Planning).
 
 ## Open
-- [ ] Answer: known stack, hosting budget (for the RESEARCH.md recommendation)
 - [ ] Review docs/RESEARCH.md and approve or correct it
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 
@@ -21,3 +20,4 @@ Next: developer answers the stack/budget questions and reviews RESEARCH.md, then
 - [x] Customer TZ v1.0 analyzed, PRD v0.2 draft (0.0.0)
 - [x] Scope decided: TZ MVP + route as Should (0.0.0)
 - [x] Phase 1 brainstorm (0.0.0)
+- [x] Stack constraints answered: Django, learn frontend, up to $5/month, AI card filling (0.0.0)
