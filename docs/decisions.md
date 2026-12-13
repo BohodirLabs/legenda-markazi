@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-13 — Developer constraints for the stack: Django backend, learn frontend, hosting up to $5/month
+Why: Developer's answer in Phase 2: knows Python/Django, wants to learn frontend; free hosting preferred, paid allowed up to $5/month. RESEARCH.md section 5 recommends Django + DRF + Next.js + aiogram on Vercel Hobby + Railway Hobby ($5) + Neon Free + Cloudflare R2. Final stack decision is made in Phase 3.
+Rejected: All-TypeScript stack (Next.js + Payload): the developer would learn backend and frontend from zero in 1–2 weeks; Render Free for Django: sleeps after 15 minutes, ~1 minute cold start hurts the bot.
+Revisit when: Railway usage goes over the $5 credit, or the developer chooses another frontend.
+
 ## 2026-12-13 — Scope: customer TZ MVP plus in-map route as Should (confirms the PRD v0.2 entry below)
 Why: Developer chose this on 2026-12-13. The TZ is the customer's written spec; the route was the developer's wish from brainstorm round 2 and nothing depends on it, so it is safe to build last or drop.
 Rejected: TZ only (drops the developer's route idea); brainstorm scope with bot marketplace and payment (contradicts the TZ).

@@ -70,6 +70,7 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 | F15a | QR orqali "Siz shu yerdasiz" boshlang'ich nuqtasi | Could (2-bosqich) | TZ 9 |
 | F16 | Telegram Mini App, tovar katalogi, tadbirlar taqvimi, fikr-mulohaza, ijarachi analitikasi | Could (2-bosqich) | TZ 9 |
 | F17 | Buyurtma/bron, onlayn to'lov (Click/Payme va boshqalar), yetkazib berish, loyalty, CRM/POS | Could (3-bosqich) | TZ 9 |
+| F18 | AI yordamida kartochka qoralamasi: uz/ru tavsif, kalit so'zlar, ijarachi suratidan nom/narx; natija moderatsiyadan o'tadi (F9) | Could (**taklif**, dasturchi g'oyasi, RESEARCH 4; OPEN_QUESTIONS #22) | Dasturchi, 2026-12-13 |
 
 ## 6. Nofunksional talablar
 - **Responsive:** 360 px dan boshlab, asosiy brauzerlar; mobile-first.
