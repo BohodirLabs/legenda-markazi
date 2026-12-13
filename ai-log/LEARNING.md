@@ -29,3 +29,27 @@
 - **Muqobil:** Jimgina bitta talqinni tanlash. Bu tez, lekin buyurtmachi boshqa narsani nazarda tutgan bo'lsa, butun to'lov qismi behuda bo'lib chiqadi.
 - **Tekshiruv savoli:** ASSUMPTION ni PRD ga yozishdan nima foyda?
 - **Holat:** needs review
+
+## 2026-12-13 — Telegram bot: long polling va webhook
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** RESEARCH.md da MVP bot uchun webhook rejimi tavsiya qilindi (yakuniy qaror Faza 3 da).
+- **Nega:** Long polling da bot Telegramdan doim "yangi xabar bormi?" deb so'rab turadi, shuning uchun doim yoqilgan server kerak. Webhook da Telegram xabarni o'zi bizning HTTPS manzilimizga yuboradi; server faqat xabar kelganda ishlaydi. Vercel kabi serverless hosting doim yoqilib turmaydi, shuning uchun unga webhook mos.
+- **Muqobil:** Long polling: lokal ishlab chiqishda va doim yoqilgan serverda (Railway, VPS) oddiyroq, ochiq URL va SSL kerak emas.
+- **Tekshiruv savoli:** Nega Vercel da long polling bilan bot ishlatib bo'lmaydi?
+- **Holat:** needs review
+
+## 2026-12-13 — Trigram qidiruv (pg_trgm) va lotin/kirill
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Lotin/kirill qidiruv uchun: do'kon nomini lotinga keltirib `search_text` ustunida saqlash + PostgreSQL `pg_trgm` bilan o'xshashlik qidiruvi tavsiya qilindi.
+- **Nega:** Trigram = so'zning 3 harflik bo'laklari ("adidas" → "adi", "did", "ida", "das"). Ikki so'zning umumiy bo'laklari qancha ko'p bo'lsa, ular shuncha o'xshash. Shuning uchun "adidaz" ham "adidas" ni topadi. Kirillni avval lotinga o'girsak, "Адидас" ham shu yo'l bilan topiladi.
+- **Muqobil:** Oddiy `ILIKE '%so'z%'`: xato yozishni kechirmaydi. Alohida qidiruv tizimi (Meilisearch, Elasticsearch): kuchliroq, lekin yana bitta server; 15 ta do'kon uchun ortiqcha.
+- **Tekshiruv savoli:** Nega so'rovni ham, do'kon nomini ham bir xil alifboga (lotinga) o'girish kerak?
+- **Holat:** needs review
+
+## 2026-12-13 — Xarita marshruti: graf va Dijkstra
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Marshrut (F15) uchun yo'laklarni graf (tugun + qirra) sifatida saqlab, Dijkstra algoritmi bilan eng qisqa yo'lni topish tavsiya qilindi.
+- **Nega:** Savdo markazi yo'laklarini nuqtalar (kirish, burilish, do'kon eshigi, lift) va ularni bog'lovchi chiziqlar (masofa bilan) deb tasavvur qilsak, "do'kongacha yo'l" bu grafdagi eng qisqa yo'l masalasiga aylanadi. Dijkstra buni aniq hal qiladi; 30–60 tugun uchun brauzerda bir zumda ishlaydi.
+- **Muqobil:** Tayyor SaaS (Mappedin): marshrut tayyor, lekin pullik va bizning nazoratimizda emas. Beacon bilan aniq joylashuv: uskunalar kerak, MVP ga ortiqcha.
+- **Tekshiruv savoli:** Ikki qavat orasidagi marshrut grafda qanday ulanadi?
+- **Holat:** needs review
