@@ -11,6 +11,51 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Free hosting set approved: Vercel Hobby, Neon Free, Cloudflare R2, Render Free
+Why: Developer approved the recommendation in RESEARCH.md section 5: $0 per month, limits checked on official pages on 2026-12-15. Known cost: Django on Render sleeps after 15 minutes idle and takes about 1 minute to wake.
+Rejected: Paid hosting (Railway Hobby, VPS); see RESEARCH.md 3.3 for the other free options.
+Revisit when: R2 turns out to need a card the developer does not have, the cold start hurts the demo, or the project becomes commercial.
+
+## 2026-12-15 — No admin approval for any tenant change (supersedes the "price changes" entry below; deviates from TZ sections 4 and 5)
+Why: Developer's decision: tenants publish products, prices, promotions, texts and photos on their own store page directly. ASSUMPTION, to limit the risk: the audit log is written from the MVP (TZ requires it) and an admin can hide wrong content afterwards; a convenient admin log view and notifications come later.
+Rejected: Approval for everything (TZ) or for everything except price (previous entry).
+Revisit when: Wrong, misleading or illegal content appears, or the customer insists on the TZ acceptance rule "unapproved data is not public".
+
+## 2026-12-15 — Map: red pin plus coloured zone, with an "I have arrived" button that opens the store page
+Why: Developer's decision. It covers both the voice message (red dot) and the TZ (colour highlight); the button ends the search and leads to the store's products and promotions. It works without the route feature.
+Rejected: Red pin only (misses the TZ acceptance criterion).
+Revisit when: Visitors want the store page before they arrive; it is also reachable from the catalog.
+
+## 2026-12-15 — Tenant price changes go live without admin approval (deviates from TZ section 5)
+Why: Developer's decision. Voice message 2 says stores update prices themselves; waiting for approval leaves old prices on the site. Every change is still written to the audit log. ASSUMPTION: new products, promotions, texts, photos and contacts still need approval.
+Rejected: Approving every change as the TZ says (slow, more admin work).
+Revisit when: Wrong or misleading prices appear, or the customer insists on full moderation.
+
+## 2026-12-15 — If time runs out, drop the route first, then 2FA (changes the 2FA part of the #19 entry below)
+Why: Developer's decision: a working demo matters most. Nothing depends on the route, and the demo holds only made-up data.
+Rejected: Dropping analytics or CSV import first.
+Revisit when: Real users or real personal data appear: 2FA for admins is then required (TZ section 7).
+
+## 2026-12-15 — Home page opens with the mall's look and atmosphere, then the menu; store marked with a red pin
+Why: Developer's decision, matches voice messages 1-2 (show the mall's level, photos, drone video, red dot on the map). The TZ asks for colour highlighting of the store zone; whether to add it is open (OPEN_QUESTIONS #26).
+Rejected: A home page that starts with store cards.
+Revisit when: Users cannot reach key information in 2-3 taps (TZ acceptance criterion).
+
+## 2026-12-15 — Hosting must be free ($0); Railway dropped (supersedes the "$5/month" part of the 2026-12-13 stack constraints entry)
+Why: Developer's decision. Candidates: Vercel Hobby, Neon Free, Cloudflare R2, Render Free for Django (RESEARCH.md 3.2-3.5, limits checked on official pages 2026-12-15). Accepted cost: the Django server sleeps after 15 minutes and takes about 1 minute to wake. Where the bot runs is still open (OPEN_QUESTIONS #23); the final hosting choice is made in Phase 3.
+Rejected: Railway Hobby ($5/month) and a VPS (both paid).
+Revisit when: The cold start hurts the demo, a free limit is reached, or a real (commercial) customer uses it: Vercel Hobby is non-commercial only.
+
+## 2026-12-15 — Demo mall name is "Legenda Mall" (supersedes the name part of the 2026-12-13 mockups entry)
+Why: Developer's choice; the assignment asks for a made-up name. Two web searches found no mall with this name in Tashkent. Customer TZ, brainstorm notes and old log entries keep the old name because they are history.
+Rejected: Keeping "Poytaxt" (comes from the customer's TZ, may be a real name).
+Revisit when: The customer supplies the real brand, or a mall with this name opens in Uzbekistan.
+
+## 2026-12-15 — 2FA and CSV import are built; 99.5% uptime and daily backup stay a plan in DEPLOY.md (OPEN_QUESTIONS #19)
+Why: Developer confirmed the assumption. It keeps the 1-2 week deadline realistic, and a sleeping free server cannot promise 99.5%.
+Rejected: Dropping all four (moves away from the TZ); building all four fully (too much work, not achievable on free hosting).
+Revisit when: The project moves to paid hosting or a real customer.
+
 ## 2026-12-13 — Mini App mockups use tcmall.uz visual language, demo name "Poytaxt"
 Why: Developer asked to use https://tcmall.uz/en as the design reference. Taken: navy #1A212F, copper #BC7D6B, blush #F7F2F0, serif display + geometric sans, pill buttons, circle icon buttons. Their logo and name are not copied; PRD v0.2 demo name "Poytaxt" is kept. Copper text darkened to #95594A for 4.5:1 contrast.
 Rejected: Three unrelated looks (first draft: Marmar / Tungi butik / Galereya) — replaced after the reference arrived.
