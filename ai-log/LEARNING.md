@@ -85,3 +85,19 @@
 - **Muqobil:** Brend rangini aynan ishlatish: chiroyli, lekin quyosh ostida telefonda o'qib bo'lmaydi.
 - **Tekshiruv savoli:** Qaysi holatda oq fonda #BC7D6B ishlatsa bo'ladi?
 - **Holat:** needs review
+
+## 2026-12-15 — Bepul hosting, uxlash va cold start
+- **Faza / stage:** 2 (Research)
+- **Qaror / vaziyat:** Dasturchi hosting faqat $0 bo'lsin dedi. Django uchun boshlang'ich nomzod Render Free: 15 daqiqa trafik bo'lmasa uxlaydi, ~1 daqiqada uyg'onadi. Bot qayerda ishlashi ochiq (OPEN_QUESTIONS #23).
+- **Nega:** Bepul serverlar resursni tejash uchun ishlatilmayotgan dasturni to'xtatadi. Keyingi so'rov kelganda u qaytadan ishga tushadi, shu kutish "cold start" deyiladi. Serverless funksiya ham doimiy yoqilgan emas, lekin har so'rov uchun ishga tushishga moslangan.
+- **Muqobil:** Pullik, doim yoqilgan server: cold start yo'q, lekin har oy to'lov. Haqiqiy buyurtmachi yoki tez javob shart bo'lganda yaxshiroq.
+- **Tekshiruv savoli:** Nega long polling bilan ishlaydigan bot Render Free serverini uyg'oq ushlab tura olmaydi?
+- **Holat:** needs review
+
+## 2026-12-15 — Moderatsiya va audit jurnali farqi
+- **Faza / stage:** 1 (qayta tekshiruv)
+- **Qaror / vaziyat:** Ijarachi narxni admin tasdig'isiz o'zgartiradi, lekin har bir o'zgarish jurnalga yoziladi (kim, qachon, eski va yangi narx).
+- **Nega:** Moderatsiya xatoni chiqishdan **oldin** to'xtatadi, lekin sekin. Audit jurnali to'xtatmaydi, lekin **keyin** kim nima qilganini topish va qaytarishga yordam beradi. Narx tez-tez o'zgaradi, shuning uchun tezlik muhimroq.
+- **Muqobil:** Hamma narsani tasdiqlash (TZ talabi): xavfsizroq, lekin admin kechiksa saytda eski narx turadi.
+- **Tekshiruv savoli:** Ijarachi adashib 500 000 o'rniga 50 000 so'm yozsa, audit jurnali nimaga yordam beradi va nimaga yordam bermaydi?
+- **Holat:** needs review
