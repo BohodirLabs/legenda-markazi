@@ -3,7 +3,7 @@
 > Faza 2. Har bir fakt manba havolasi va tekshirilgan sana bilan. Faktlar va fikrlar alohida.
 > Asos: `docs/PRD.md` v0.2 (TZ MVP + marshrut "Should"), TZ v1.0 (`projects/mall-portal/inputs/04-texnik-topshiriq.md`).
 
-- **Sana:** 2026-12-13
+- **Sana:** 2026-12-13; hosting bo'limlari (3.2–3.5, 5) 2026-12-15 da faqat bepul variantga yangilandi
 - **Usul:** web search (ingliz, rus, o'zbek so'rovlar) + rasmiy hujjat sahifalarini o'qish. Narx va limitlar
   faqat rasmiy sahifalardan olindi (blog maqolalari faqat yo'naltirish uchun). Qanday qidirilgani 6-bo'limda.
 - **Belgilar:** **Fakt** = manbada yozilgan. **Fikr** = AI xulosasi, tekshirilmagan.
@@ -85,32 +85,87 @@ TZ taklifi: Next.js/React, REST/GraphQL API, PostgreSQL, ob'ektli media saqlash,
 | **A. Next.js (bitta TypeScript loyiha) + Payload CMS 3 (admin) + PostgreSQL + grammY (bot)** | TZ taklifiga to'liq mos; SSR va SEO tayyor; Payload Next.js ichiga o'rnatiladi va admin panel, rollar (access control), lokalizatsiya (uz/ru) beradi; bitta til (TS) hamma joyda | O'rganish hajmi katta (React, Next.js App Router, Payload konfiguratsiyasi); Payload ning o'z qoidalari bor | Payload ochiq kodli, obunasiz | [Payload 3.0](https://payloadcms.com/posts/blog/payload-30-the-first-cms-that-installs-directly-into-any-nextjs-app), [Payload RBAC](https://payloadcms.com/posts/guides/setting-up-auth-and-role-based-access-control-in-nextjs-payload), [grammY](https://grammy.dev/guide/deployment-types) |
 | **B. Django + DRF (API, admin, rollar) + Next.js/React (ommaviy sayt) + aiogram 3 (bot)** | Django admin tayyor (CRUD, foydalanuvchilar, guruhlar/ruxsatlar); `pg_trgm` qidiruv ORM da bor; bot Django bilan bitta loyihada, bitta bazada; frontend alohida — React, SVG xarita va SSR ni o'rganish imkoniyati | Ikki til (Python + TypeScript) va ikki deploy (API serveri + frontend); CORS va API dizaynini o'rganish kerak; Django admin dizayni "premium" emas, lekin u faqat ichki foydalanish uchun | Bepul, ochiq kod | [Django Postgres lookups](https://docs.djangoproject.com/en/5.2/ref/contrib/postgres/lookups), [aiogram](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html), [grammY/umumiy rejimlar](https://grammy.dev/guide/deployment-types) |
 
-Dasturchi profili (2026-12-13 javobi): Python/Django ni biladi, **frontend ni o'rganmoqchi**; hosting bepul, kerak bo'lsa oyiga **$5 gacha**.
+Dasturchi profili (2026-12-13 javobi): Python/Django ni biladi, **frontend ni o'rganmoqchi**; hosting **faqat bepul ($0)** (2026-12-15 da yangilandi, oldin $5 gacha edi).
 
 Har ikkisida: ma'lumotlar bazasi **PostgreSQL** (TZ taklifi; `pg_trgm` qidiruv uchun kerak).
 
 ### 3.2 Hosting va xizmatlar (bepul limitlar)
 
-| Xizmat | Nima uchun | Bepul limit (fakt) | Muhim cheklov | Manba (tekshirildi 2026-12-13) |
+| Xizmat | Nima uchun | Bepul limit (fakt) | Muhim cheklov | Manba (tekshirilgan sana) |
 |---|---|---|---|---|
-| Vercel Hobby | Next.js sayt | 100 GB transfer, 1 mln function chaqiruv, 4 CPU-soat, 5 000 rasm transformatsiyasi / oy; funksiya 300 s gacha | Shartlar: Hobby faqat **shaxsiy yoki notijorat** foydalanish uchun. Portfolio demo — mos; haqiqiy buyurtmachi — Pro ($20/oy) | [Hobby plan](https://vercel.com/docs/plans/hobby), [Terms (ConductAtlas)](https://conductatlas.com/platform/vercel/vercel-terms-of-service/provision/CA-P-048642/hobby-plan-personal-non-commercial-use-only/) |
-| Neon Free | PostgreSQL | 1 GB / loyiha, 100 CU-soat / oy, 5 GB egress; 5 daqiqa harakatsizlikda uxlaydi | Egress oshsa compute to'xtaydi (HTTP 402) | [Neon free plan](https://neon.com/docs/introduction/free-plan) |
-| Supabase Free | PostgreSQL + fayl saqlash | 2 loyiha, 500 MB baza, 1 GB fayl, 5 GB egress | Harakatsiz loyiha pauza qilinadi | [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase) |
-| Render Free | Django yoki bot serveri | 750 instance-soat / oy; 15 daqiqa trafik bo'lmasa uxlaydi, uyg'onish ~1 daqiqa | Bepul Postgres 1 GB, **30 kundan keyin o'chadi** | [Render free](https://render.com/docs/free) |
-| Railway | Doim yoqilgan bot / backend | Free: $5 / oy foydalanish, 0.5 GB RAM; Hobby: $5 / oy (ichida $5 resurs) | Free ilovalar uxlashi mumkin | [Railway plans](https://docs.railway.com/pricing/plans) |
-| Cloudflare R2 | Rasm va video (do'kon fotolari, banner) | 10 GB saqlash, 1 mln yozish, 10 mln o'qish / oy; trafik (egress) bepul | — | [R2 pricing](https://developers.cloudflare.com/r2/pricing) |
+| Vercel Hobby | Next.js sayt | 100 GB transfer, 1 mln function chaqiruv, 4 CPU-soat, 5 000 rasm transformatsiyasi / oy; funksiya 300 s gacha | Shartlar: faqat **shaxsiy yoki notijorat** foydalanish | [Hobby plan](https://vercel.com/docs/plans/hobby), [Vercel Terms](https://vercel.com/legal/terms) (2026-12-15) |
+| Neon Free | PostgreSQL | 1 GB / loyiha, 100 CU-soat / oy, 5 GB egress / oy; 5 daqiqa harakatsizlikda uxlaydi (o'chirib bo'lmaydi); `pg_trgm` bor | Egress oshsa compute to'xtaydi (HTTP 402); 1 GB to'lsa yozuv xato beradi | [Neon plans](https://neon.com/docs/introduction/plans), [pg_trgm](https://neon.com/docs/extensions/pg_trgm) (2026-12-15) |
+| Supabase Free | PostgreSQL + fayl saqlash | 2 loyiha, 500 MB baza, 1 GB fayl, 5 GB egress | Harakatsiz loyiha pauza qilinadi | [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase) (2026-12-13) |
+| Render Free | Django yoki bot serveri | 750 instance-soat / oy; 0.1 CPU, 512 MB RAM; Hobby workspace da 5 GB trafik / oy; 15 daqiqa trafik bo'lmasa uxlaydi, uyg'onish ~1 daqiqa | Faqat web service bepul (background worker emas); bepul Postgres 1 GB, **30 kundan keyin tugaydi** | [Render free](https://render.com/docs/free), [Render pricing](https://render.com/pricing) (2026-12-15) |
+| Railway | Backend yoki bot | Hobby: $5 / oy, doim yoqilgan. Free: $0, oyiga $5 resurs, 0.5 GB RAM | **Tavsiya qilinmaydi: doim yoqilgan tarifi pullik.** Free da servis 5–10 daqiqada uxlaydi; $5 resurs tugasa to'xtaydi | [Railway plans](https://docs.railway.com/pricing/plans), [Free trial](https://docs.railway.com/reference/pricing/free-trial) (2026-12-15) |
+| Cloudflare R2 | Rasm va video (do'kon fotolari, banner) | 10 GB saqlash, 1 mln yozish (Class A), 10 mln o'qish (Class B) / oy; trafik (egress) bepul | Faqat Standard saqlash turi; `r2.dev` manzili production uchun emas; limitdan oshgani pullik | [R2 pricing](https://developers.cloudflare.com/r2/pricing/), [Public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/) (2026-12-15) |
+
+### 3.3 Django uchun bepul muqobillar (tekshirildi 2026-12-15)
+
+Jadvaldagi hamma narsa **Fakt**; "yozilmagan" = o'qilgan rasmiy sahifada topilmadi.
+
+| Xizmat | Doimiy bepulmi | Resurs va limit | Uxlaydimi | Karta | Muhim cheklov | Manba |
+|---|---|---|---|---|---|---|
+| Render Free | Ha | 0.1 CPU, 512 MB RAM; 750 soat / oy | Ha: 15 daqiqa kiruvchi trafik bo'lmasa; uyg'onish ~1 daqiqa | Shart deb yozilmagan | Shell/SSH va doimiy disk yo'q; istalgan payt qayta ishga tushishi mumkin | [Render free](https://render.com/docs/free) |
+| Vercel Functions (Python) | Ha (Hobby) | 3.2 dagi Hobby limitlari; Python bundle 500 MB gacha | Doimiy server emas, funksiya so'rov kelganda ishlaydi | Yozilmagan | Django rasman qo'llanadi (WSGI/ASGI); faqat notijorat | [Python runtime](https://vercel.com/docs/functions/runtimes/python), [Django](https://vercel.com/docs/frameworks/full-stack/django) |
+| Koyeb Free | Ha ("forever free tier") | 0.1 vCPU, 512 MB RAM, 2 GB SSD; 1 ta instance | Ha: 1 soat trafik bo'lmasa, o'chirib bo'lmaydi; bepul instance uchun uyg'onish vaqti yozilmagan | FAQ: karta so'raladi, $29 vaqtincha band qilinadi (faqat bepul hisobga ham tegishlimi, yozilmagan) | Worker servis bo'lolmaydi; "production uchun emas" | [Instances](https://www.koyeb.com/docs/reference/instances), [FAQ](https://www.koyeb.com/docs/faqs/pricing) |
+| Google Cloud Run | Ha (Free Tier, tugash sanasi yo'q) | 2 mln so'rov, 360 000 GB-soniya, 180 000 vCPU-soniya / oy | Ha, nolga tushadi; bo'sh instance 15 daqiqagacha saqlanishi mumkin | Billing hisobi shart | Limitdan oshsa pullik; $300 kredit esa 90 kunlik **sinov** | [Free tier](https://docs.cloud.google.com/free/docs/free-cloud-features), [Autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling) |
+| PythonAnywhere Free | Aniq emas: "$0/month", lekin web app "1 month expiry" | 1 web app, 1 worker, 512 MB disk, 100 CPU-soniya | Yozilmagan | Yozilmagan | Chiqish faqat ruxsat etilgan saytlarga, HTTP(S) orqali | [Pricing](https://www.pythonanywhere.com/pricing/), [Free features](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) |
+
+**Fikr:** PythonAnywhere bizga mos emas: chiqish faqat HTTP(S), Neon ga oddiy PostgreSQL ulanishi esa HTTP emas.
+Vercel da Django ishlatilsa server uxlash muammosi yumshaydi va xizmatlar soni bittaga kamayadi, lekin sayt va API
+bitta Hobby limitini bo'lishadi; sovuq start vaqti o'lchanmagan. Yakuniy tanlov Faza 3 da.
+
+### 3.4 Bepul variantning kamchiliklari (tekshirildi 2026-12-15)
+
+**Uxlash**
+- **Fakt:** Render Free 15 daqiqa kiruvchi trafik bo'lmasa uxlaydi, uyg'onishi taxminan 1 daqiqa ([Render](https://render.com/docs/free)).
+- **Fikr:** Shuning uchun uxlagan paytda bot birinchi xabarga ~1 daqiqa kech javob beradi. Sayt ham API dan ma'lumot kutsa, birinchi ochilish shuncha sekin bo'ladi; sahifalarni keshlash buni yumshatishi mumkin.
+- **Fakt:** Neon Free 5 daqiqa harakatsizlikda uxlaydi, buni o'chirib bo'lmaydi ([Neon plans](https://neon.com/docs/introduction/plans)); uyg'onishi odatda bir necha yuz millisekund ([Neon latency](https://neon.com/docs/connect/connection-latency)).
+- **Fikr:** Neon uyqusi deyarli sezilmaydi, asosiy kechikish Django serveridan keladi.
+
+**Limit tugasa**
+- **Fakt:** Render da 750 soat tugasa, hamma bepul web servislar keyingi oygacha to'xtatiladi. Tashqi baza yoki API ga g'ayrioddiy ko'p trafik yuborsa ham to'xtatilishi mumkin ([Render](https://render.com/docs/free)).
+- **Fakt:** Neon da 1 GB to'lsa, hajmni oshiradigan yozuvlar xato beradi, ma'lumot o'chmaydi; CU-soat yoki egress tugasa baza to'xtaydi ([Neon plans](https://neon.com/docs/introduction/plans)).
+- **Fakt:** Vercel Hobby limiti oshsa, o'sha funksiyadan 30 kun o'tguncha foydalanib bo'lmaydi ([Hobby](https://vercel.com/docs/plans/hobby)).
+- **Fikr:** 10–15 ta demo do'kon uchun 1 GB yetadi, chunki rasmlar R2 da turadi. Uzoq muddatda audit jurnali va analitika bazani to'ldirishi mumkin.
+
+**Foydalanish shartlari**
+- **Fakt:** Vercel Hobby faqat shaxsiy yoki notijorat foydalanish uchun ([Vercel Terms](https://vercel.com/legal/terms)).
+- **Fikr:** Portfolio demo bunga mos. Haqiqiy savdo markazi tijoriy, unga bu variantni topshirib bo'lmaydi.
+- **Fakt:** R2 ning `r2.dev` manzili tezligi cheklangan va faqat ishlab chiqish uchun; production uchun o'z domeni kerak ([R2 public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)).
+- **Fakt:** R2 ni yoqish uchun checkout orqali obuna qo'shiladi, limitdan oshgani pullik ([R2 get started](https://developers.cloudflare.com/r2/get-started/)). Karta shartmi, sahifada yozilmagan: **qo'lda tekshirish kerak**.
+
+**Umumiy**
+- **Fikr:** 99.5% mavjudlikni uxlaydigan bepul serverda va'da qilib bo'lmaydi; shuning uchun u demo da faqat reja (OPEN_QUESTIONS #19).
+
+### 3.5 Bot uchun bepul yo'llar (faqat ma'lumot, qaror yo'q; tekshirildi 2026-12-15)
+
+Umumiy **faktlar**: webhook va `getUpdates` (long polling) bir vaqtda ishlamaydi; webhook 2XX javob olmasa, Telegram so'rovni
+"oqilona son"da takrorlaydi; yangilanishlar 24 soatdan ortiq saqlanmaydi ([Bot API](https://core.telegram.org/bots/api)).
+Telegram ning aniq timeout qiymati o'qilgan rasmiy sahifalarda yozilmagan.
+
+| Yo'l | Qanday ishlaydi | Uxlaydimi | Fakt (cheklov) | Fikr |
+|---|---|---|---|---|
+| 1. Webhook, Render Free da Django bilan birga | Telegram xabarni Django manziliga yuboradi | Ha | Uyg'onish ~1 daqiqa ([Render](https://render.com/docs/free)) | Eng oddiy: bitta loyiha, bitta deploy. Xabar yo'qolmasligi kerak (Telegram takrorlaydi), lekin birinchi javob kech; takror kelgan xabarni ikki marta bajarmaslik kerak |
+| 2. Webhook, Vercel Functions (Python) | Xabar kelganda funksiya ishga tushadi | Doimiy server yo'q, ~1 daqiqalik uyg'onish ham yozilmagan | Python ASGI/WSGI qo'llanadi ([Python runtime](https://vercel.com/docs/functions/runtimes/python)); funksiya 300 s gacha ([Hobby](https://vercel.com/docs/plans/hobby)) | Uxlash muammosini yechishi mumkin. Bot Render dagi API ni chaqirsa, baribir kutadi; bazaga to'g'ridan-to'g'ri ulanishi kerak |
+| 3. Webhook, Cloudflare Workers | Xuddi shunday, Cloudflare tarmog'ida | Doimiy server yo'q | 100 000 so'rov / kun, so'rovga 10 ms CPU ([limits](https://developers.cloudflare.com/workers/platform/limits/)); Python paketlari cheklangan, aiogram haqida yozilmagan ([packages](https://developers.cloudflare.com/workers/languages/python/packages/)) | 10 ms CPU Python bot uchun kam bo'lishi mumkin; botni TypeScript da (grammY) yozish kerak bo'lishi ehtimoli bor |
+| 4. Long polling, doim yoqilgan bepul server | Bot o'zi so'rab turadi | — | Tekshirilganlar ichida topilmadi: Render da bepul worker yo'q, Koyeb Free worker bo'lolmaydi, Railway Free uxlaydi, PythonAnywhere Free da always-on task yo'q | Long polling chiquvchi trafik, shuning uchun Render ni uyg'oq ushlamaydi. Lokal ishlab chiqish uchun yaxshi |
+| 5. 1-yo'l + tashqi ping | Boshqa xizmat har ~10 daqiqada serverga so'rov yuboradi | Amalda yo'q | Render hujjatida ping haqida qoida topilmadi; AUP cheklovlarni "chetlab o'tish"ni taqiqlaydi ([AUP](https://render.com/acceptable-use)) | Bitta servis uchun 750 soat bir oyga (744 soat) yetadi. Lekin AUP ga zid deb talqin qilinishi mumkin: Render dan so'rash kerak |
+
+Uxlab qolmaydigan doimiy bepul server topilmadi; eng yaqini serverless webhook (2 va 3). Tanlov: OPEN_QUESTIONS #23.
 
 ## 4. AI modellar / API lar
 
 Dasturchi qiziqishi (2026-12-13): AI yordamida do'kon ma'lumotlari va rasmlarini to'ldirish. Bu PRD v0.2 da yo'q,
-shuning uchun **taklif** (buyurtmachi talabi emas, OPEN_QUESTIONS #22). TZ 5-bo'limdagi moderatsiya (F9) bunga mos:
-AI yozgan matn ham admin tasdig'idan keyin chiqadi.
+shuning uchun **taklif** (buyurtmachi talabi emas, OPEN_QUESTIONS #22). 2026-12-15 dan admin tasdig'i yo'q (#25),
+shuning uchun AI yozgan matnni chiqarishdan oldin ijarachining o'zi tekshirib tasdiqlaydi.
 
 ### 4.1 Nima qilish mumkin
 | Vazifa | Qanday | Model / vosita |
 |---|---|---|
 | Kartochka matnini yozish | Do'kon nomi, kategoriya, kalit so'zlardan uz (lotin) va ru tavsif, tovar turlari, teglar (JSON) | Matn LLM (Claude Haiku 5.5 / Sonnet 5.5) |
-| Rasmdan ma'lumot olish | Ijarachi vitrina, narx yorlig'i yoki menyu suratini yuboradi → model nom, narx, kategoriyani JSON qilib qaytaradi; admin tekshiradi | Vision LLM (Claude) |
+| Rasmdan ma'lumot olish | Ijarachi vitrina, narx yorlig'i yoki menyu suratini yuboradi → model nom, narx, kategoriyani JSON qilib qaytaradi; ijarachi tekshiradi | Vision LLM (Claude) |
 | Qidiruv kalit so'zlari | Har bir do'kon uchun sinonimlar ("krossovka", "кроссовки", "sport poyabzal") → `search_text` ga qo'shiladi (2.3) | Matn LLM |
 | Rasmni tozalash | Mahsulot rasmining fonini olib tashlash, bir xil ko'rinish | `rembg` (lokal, CPU) |
 | Demo rasmlar yaratish | Portfolio demo uchun o'ylab topilgan do'konlarga banner/vitrina rasmlari | Rasm modeli (Gemini Nano Banana, OpenAI gpt-image) |
@@ -129,18 +184,18 @@ AI yozgan matn ham admin tasdig'idan keyin chiqadi.
 - Bitta kartochka (1 rasm ≈ 1 300 token + ko'rsatma ≈ 500 token input, ≈ 400 token javob):
   Haiku 5.5 ≈ **$0.0004**, Sonnet 5.5 ≈ **$0.008**. 15 ta demo do'kon: Haiku ≈ $0.006, Sonnet ≈ $0.11.
 - 15 do'kon × 3 demo rasm = 45 rasm × $0.034 ≈ **$1.5** (Nano Banana 2.1).
-- Demak AI qismi $5 byudjetga bemalol sig'adi; asosiy xarajat hosting.
+- Hosting $0, lekin AI API lar **pullik**: to'liq ishlatilsa bir martalik ~$2 gacha. To'liq $0 kerak bo'lsa, AI qismi (F18, Could) qilinmaydi yoki matn qo'lda yoziladi; stock rasm ishlatiladi.
 
 ### 4.4 Xavflar (fikr)
 - **Halollik:** AI yaratgan rasmni haqiqiy do'kon surati sifatida ko'rsatish xaridorni chalg'itadi. TZ "haqiqiy fotosuratlar"ni so'raydi
   (OPEN_QUESTIONS #9). Shuning uchun AI rasmlar faqat demo uchun, haqiqiy loyihada AI faqat ijarachi yuborgan rasmni tozalaydi.
-- **Xato ma'lumot:** model narx yoki ish vaqtini o'ylab topishi mumkin. Har bir AI natija "qoralama" bo'lib, moderatsiyadan o'tadi (F9).
+- **Xato ma'lumot:** model narx yoki ish vaqtini o'ylab topishi mumkin. Har bir AI natija "qoralama" bo'lib, ijarachi tekshirib tasdiqlagandan keyin chiqadi.
 - **Kalitlar:** API kalit faqat backend da (`.env`), brauzerga hech qachon chiqmaydi (AGENTS.md 7-bo'lim).
 - **Shaxsiy ma'lumot:** AI ga ijarachining telefon raqami yoki Telegram ID si yuborilmaydi.
 
 ## 5. Tavsiya (fikr)
 
-> Bu bo'lim fakt emas, AI xulosasi. Dasturchi javobi (Django biladi, frontend o'rganmoqchi, $5 gacha) hisobga olindi.
+> Bu bo'lim fakt emas, AI xulosasi. Dasturchi javobi (Django biladi, frontend o'rganmoqchi, hosting faqat $0) hisobga olindi.
 > Yakuniy qaror Faza 3 da (decisions.md).
 
 1. **Stack — B variant:** Django + Django REST Framework (API, admin panel, rollar, audit) + **Next.js (React, TypeScript)** ommaviy sayt uchun
@@ -150,19 +205,19 @@ AI yozgan matn ham admin tasdig'idan keyin chiqadi.
 2. **Xarita:** React komponentida o'z SVG xaritamiz (2.1, A usuli) + zoom kutubxonasi. Bu frontend o'rganishning eng qiziq qismi.
    Marshrut — yo'lak grafi + Dijkstra, pilotda graf JSON da.
 3. **Qidiruv:** PostgreSQL `pg_trgm` (Django `TrigramSimilarity`) + lotinga keltirilgan `search_text` + transliteratsiya testlari.
-4. **AI (taklif):** Claude Haiku 5.5 bilan kartochka matni (uz/ru), kalit so'zlar va rasmdan ma'lumot olish; natija qoralama, admin tasdiqlaydi.
+4. **AI (taklif):** Claude Haiku 5.5 bilan kartochka matni (uz/ru), kalit so'zlar va rasmdan ma'lumot olish; natija qoralama, ijarachi tasdiqlaydi.
    Demo rasmlar uchun Gemini Nano Banana 2.1. Taxminiy xarajat $2 dan kam.
-5. **Hosting ($5 gacha):**
+5. **Hosting (faqat bepul, $0; dasturchi qarori 2026-12-15):**
 
 | Qism | Xizmat | Narx | Nega |
 |---|---|---|---|
 | Next.js sayt | Vercel Hobby | $0 | Next.js uchun eng oson; portfolio = notijorat |
-| Django API + admin + bot | Railway Hobby | $5 / oy (ichida $5 resurs) | Doim yoqilgan, uxlamaydi; bot long polling bilan ham ishlaydi |
-| PostgreSQL | Neon Free | $0 | 1 GB, `pg_trgm` bor; Render bepul bazasi 30 kunda o'chadi |
-| Rasm va video | Cloudflare R2 | $0 | 10 GB, trafik bepul |
+| Django API + admin | Render Free (boshlang'ich nomzod, muqobillar 3.3 da) | $0 | Oddiy Django serveri, cheklovlari rasmiy hujjatda aniq yozilgan; lekin uxlaydi (3.4) |
+| Telegram bot | **Ochiq** (OPEN_QUESTIONS #23, variantlar 3.5 da) | $0 | Qaror dasturchida |
+| PostgreSQL | Neon Free | $0 | 1 GB, `pg_trgm` bor; Render bepul bazasi 30 kunda tugaydi |
+| Rasm va video | Cloudflare R2 | $0 (limit ichida) | 10 GB, egress bepul |
 
-   $0 muqobil: Django ni Render Free da ishlatish — lekin 15 daqiqadan keyin uxlaydi va ~1 daqiqada uyg'onadi, bot birinchi xabarga kech javob beradi.
-   Railway ning $5 resursi yetishini birinchi haftada kuzatish kerak (taxmin, o'lchanmagan).
+   Pullik muqobil: VPS (oyiga pullik).
 6. **Haqiqiy ishga tushirish uchun** (demo emas): tijoriy hosting tarifi va O'zbekistondagi baza (2.5, OPEN_QUESTIONS #21).
 
 PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kartochka qoralamasi" (Could, OPEN_QUESTIONS #22);
@@ -175,7 +230,7 @@ PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kar
 - **Kimga ishonildi:** narx va limitlar — faqat xizmatning o'z hujjatlari (vercel.com, neon.com, render.com, ...), chunki blog maqolalari tez eskiradi.
   Funksiyalar — kompaniyaning o'z sahifasi yoki GitHub repo. Huquqiy fakt — xalqaro yuridik firma sharhi (DLA Piper), lekin u 2025-01 da yangilangan,
   shuning uchun yurist bilan tekshirish kerak.
-- **Nima qo'lda tekshirilishi kerak:** O'zbekistondagi boshqa mall saytlari va botlari; 2026-yil mart qonun o'zgarishi mazmuni; Payload CMS ning hozirgi versiyasi va litsenziyasi (Faza 3 da).
+- **Nima qo'lda tekshirilishi kerak:** R2 ni yoqishda karta so'raladimi; Render serverni ping bilan uyg'oq saqlashga ruxsat beradimi; O'zbekistondagi boshqa mall saytlari va botlari; 2026-yil mart qonun o'zgarishi mazmuni; Payload CMS ning hozirgi versiyasi va litsenziyasi (Faza 3 da).
 
 ## Manbalar
 - [Tashkent City Mall](https://tcmall.uz) — tekshirildi 2026-12-13
@@ -194,12 +249,17 @@ PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kar
 - [aiogram 3 — webhook](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html) — tekshirildi 2026-12-13
 - [Telegram Mini Apps](https://core.telegram.org/bots/webapps), [init data validation](https://docs.telegram-mini-apps.com/platform/init-data) — tekshirildi 2026-12-13
 - [Payload 3.0](https://payloadcms.com/posts/blog/payload-30-the-first-cms-that-installs-directly-into-any-nextjs-app), [Payload RBAC guide](https://payloadcms.com/posts/guides/setting-up-auth-and-role-based-access-control-in-nextjs-payload) — tekshirildi 2026-12-13
-- [Vercel Hobby plan](https://vercel.com/docs/plans/hobby), [Vercel Hobby terms](https://conductatlas.com/platform/vercel/vercel-terms-of-service/provision/CA-P-048642/hobby-plan-personal-non-commercial-use-only/) — tekshirildi 2026-12-13
-- [Neon free plan](https://neon.com/docs/introduction/free-plan) — tekshirildi 2026-12-13
+- [Vercel Hobby plan](https://vercel.com/docs/plans/hobby), [Vercel Terms](https://vercel.com/legal/terms), [Vercel Python runtime](https://vercel.com/docs/functions/runtimes/python), [Django on Vercel](https://vercel.com/docs/frameworks/full-stack/django) — tekshirildi 2026-12-15
+- [Neon plans](https://neon.com/docs/introduction/plans), [Neon pg_trgm](https://neon.com/docs/extensions/pg_trgm), [Neon latency](https://neon.com/docs/connect/connection-latency) — tekshirildi 2026-12-15
 - [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase) — tekshirildi 2026-12-13
-- [Render free](https://render.com/docs/free) — tekshirildi 2026-12-13
-- [Railway plans](https://docs.railway.com/pricing/plans) — tekshirildi 2026-12-13
-- [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing) — tekshirildi 2026-12-13
+- [Render free](https://render.com/docs/free), [Render pricing](https://render.com/pricing), [Render AUP](https://render.com/acceptable-use) — tekshirildi 2026-12-15
+- [Railway plans](https://docs.railway.com/pricing/plans), [Railway free trial](https://docs.railway.com/reference/pricing/free-trial) — tekshirildi 2026-12-15
+- [Koyeb instances](https://www.koyeb.com/docs/reference/instances), [Koyeb FAQ](https://www.koyeb.com/docs/faqs/pricing) — tekshirildi 2026-12-15
+- [Google Cloud Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features), [Cloud Run autoscaling](https://docs.cloud.google.com/run/docs/about-instance-autoscaling) — tekshirildi 2026-12-15 (Cloud Run narx sahifasi ochilmadi)
+- [PythonAnywhere pricing](https://www.pythonanywhere.com/pricing/), [free features](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/) — tekshirildi 2026-12-15
+- [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [Python packages](https://developers.cloudflare.com/workers/languages/python/packages/) — tekshirildi 2026-12-15
+- [Telegram Bot API](https://core.telegram.org/bots/api) — tekshirildi 2026-12-15
+- [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/), [get started](https://developers.cloudflare.com/r2/get-started/), [public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/) — tekshirildi 2026-12-15
 - [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Claude vision](https://platform.claude.com/docs/en/build-with-claude/vision) — tekshirildi 2026-12-13
 - [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) — tekshirildi 2026-12-13 (sahifa nusxasi 2026-10-27)
 - [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) — tekshirildi 2026-12-13
