@@ -1,6 +1,7 @@
 ## Now
 Phase 3 (Planning) started: Phase 2 is closed, the developer approved the free hosting recommendation in RESEARCH.md.
-Next: developer answers the planning questions (bot, tenant access, stack, deadline), then ARCHITECTURE.md, STAGES.md and README.
+ARCHITECTURE.md and STAGES.md are still empty templates; no application code yet.
+Next: developer decides where the bot runs (#23), then tenant access, stack and deadline; after that fill ARCHITECTURE.md, STAGES.md and README.
 
 ## Open
 - [ ] Decide where the Telegram bot runs for free (OPEN_QUESTIONS #23)
