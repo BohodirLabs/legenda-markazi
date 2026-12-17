@@ -101,3 +101,19 @@
 - **Muqobil:** Hamma narsani tasdiqlash (TZ talabi): xavfsizroq, lekin admin kechiksa saytda eski narx turadi.
 - **Tekshiruv savoli:** Ijarachi adashib 500 000 o'rniga 50 000 so'm yozsa, audit jurnali nimaga yordam beradi va nimaga yordam bermaydi?
 - **Holat:** needs review
+
+## 2026-12-17 — .gitignore va .env: maxfiy ma'lumot qayerda turadi
+- **Faza / stage:** 3 → 4 (Stage 1)
+- **Qaror / vaziyat:** Neon ulanish manzili avval `.env.example` ga, keyin `.gitignore` ga yozildi. Ikkalasi ham git ga tushadi. Manzil `.env` ga ko'chirildi, `.env.example` da faqat bo'sh `DATABASE_URL=` qoldi.
+- **Nega:** `.gitignore` git ga qaysi fayllarni kuzatmaslikni aytadi, lekin o'zi commit qilinadi. `.env` shu ro'yxatda bo'lgani uchun hech qachon push qilinmaydi. `.env.example` boshqalarga qaysi o'zgaruvchilar kerakligini ko'rsatadi, qiymatlarsiz.
+- **Muqobil:** Kalitni to'g'ridan-to'g'ri kodga yozish: tez, lekin git tarixida abadiy qoladi va kalitni almashtirishga to'g'ri keladi.
+- **Tekshiruv savoli:** Nega `.gitignore` maxfiy ma'lumot uchun xavfsiz joy emas, `.env` esa xavfsiz?
+- **Holat:** understood (2026-12-17: "`.gitignore` ga `.env` yozilgani uchun u push qilinmaydi" — to'g'ri)
+
+## 2026-12-17 — Sozlamalar muhit o'zgaruvchilaridan (12-factor config)
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `settings.py` `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS` va `DATABASE_URL` ni `.env` dan o'qiydi (`python-dotenv` + `dj-database-url`). Qiymat bo'lmasa, Django tushunarli xato bilan to'xtaydi. `startproject` yaratgan `django-insecure-...` kaliti koddan olib tashlandi.
+- **Nega:** Bitta kod lokal kompyuterda (`dev` baza, `DEBUG=True`) va Render da (`prod` baza, `DEBUG=False`) ishlaydi, faqat o'zgaruvchilar boshqacha bo'ladi. Kalit git ga tushmaydi. Xatoni erta va aniq ko'rsatish: "Set DATABASE_URL in .env" degan xabar sirli traceback dan yaxshiroq.
+- **Muqobil:** `django-environ`: bitta kutubxona ikkala ishni qiladi, lekin u kattaroq va o'z sintaksisini o'rganish kerak. `dotenv` + `dj-database-url` kichik va Render qo'llanmalarida ham ishlatiladi.
+- **Tekshiruv savoli:** Nega `DEBUG=True` production da xavfli?
+- **Holat:** needs review
