@@ -11,6 +11,31 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Stack: Django API + Next.js public site
+Why: Developer's choice from two options. The developer knows Django and wants to learn React; the TZ suggests Next.js/React. Cached Next.js pages also open while the Render server sleeps. Versions and libraries: ARCHITECTURE.md section 2.
+Rejected: Django templates + HTMX (one project and one deploy, easier to fit the deadline, but no React and the site waits about 1 minute when Render sleeps).
+Revisit when: The catalog page does not work in Next.js by the end of Stage 2 (2026-12-20).
+
+## 2026-12-17 — Telegram bot runs inside Django on Render Free, by webhook (OPEN_QUESTIONS #23)
+Why: Developer's choice. One project, one deploy and one database shared with the site. Accepted cost: the first reply after the server sleeps takes about 1 minute; before a demo we open `/health` to wake it.
+Rejected: A Python function on Vercel (may avoid the long wake-up, but speed was not measured and it needs a separate deploy and its own database access).
+Revisit when: The slow first reply hurts the demo or real users.
+
+## 2026-12-17 — Tenants get a web cabinet first; bot editing only if time allows (OPEN_QUESTIONS #29)
+Why: Developer's choice. A cabinet based on Django admin carries the least risk: login, permissions and forms already exist. The TZ allows "bot or cabinet".
+Rejected: Bot only (photo and product dialogs take longer to build); both as a must (too much work for the deadline).
+Revisit when: All stages are finished before the deadline, or tenants do not use the cabinet.
+
+## 2026-12-17 — Deadline is 2026-12-27; CSV import becomes "if time allows" (changes the CSV part of the 2026-12-15 #19 entry)
+Why: Developer set the date and approved the plan in STAGES.md: 11 days x 4 hours = about 44 hours, with only 3 hours of buffer. Order of the optional list: CSV import, admin 2FA, tenant mode in the bot, map route. This keeps the #28 rule: route is dropped first, then 2FA.
+Rejected: 2026-12-31 (about 56 hours, more buffer); 2026-12-24 (about 28 hours, too little for the TZ MVP); no fixed deadline.
+Revisit when: Stage 3 is not finished by the end of 2026-12-22; then Stage 6 is simplified as STAGES.md says.
+
+## 2026-12-17 — Both databases, dev and prod, are on Neon; no Docker
+Why: Developer's decision: build as ARCHITECTURE.md says. Dev and prod run the same kind of database and stay separate (TZ 6). Docker is not needed by Render or Vercel and would cost time before the deadline.
+Rejected: Local PostgreSQL 17 for dev (it is installed, works offline and is faster for tests, but the developer chose to keep the plan); Docker (needs WSL, disk space and time).
+Revisit when: The Neon free limit or a slow connection blocks development or tests.
+
 ## 2026-12-15 — Free hosting set approved: Vercel Hobby, Neon Free, Cloudflare R2, Render Free
 Why: Developer approved the recommendation in RESEARCH.md section 5: $0 per month, limits checked on official pages on 2026-12-15. Known cost: Django on Render sleeps after 15 minutes idle and takes about 1 minute to wake.
 Rejected: Paid hosting (Railway Hobby, VPS); see RESEARCH.md 3.3 for the other free options.

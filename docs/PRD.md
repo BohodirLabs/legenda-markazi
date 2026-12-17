@@ -3,13 +3,16 @@
 > Faza 1 da birinchi versiya (nima va nega), Faza 3 da batafsil versiya.
 > Stakeholder hal qilishi kerak bo'lgan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilanadi.
 
-- **Versiya:** 0.3 · **Sana:** 2026-12-15 · **Holat:** draft (doira hal qilindi: TZ MVP + marshrut Should, OPEN_QUESTIONS #18)
+- **Versiya:** 0.4 · **Sana:** 2026-12-17 · **Holat:** reja tasdiqlandi, muddat 27-dekabr (OPEN_QUESTIONS #18, #30)
 - **Loyiha:** «Legenda Mall» savdo majmuasi (Toshkent, o'ylab topilgan demo nom) uchun raqamli portal (`projects/mall-portal`)
 - **Manbalar:** 3 ta ovozli xabar, buyurtmachining TZ v1.0 (`projects/mall-portal/inputs/04-texnik-topshiriq.md`), `docs/brainstorm/01–05`
 
 > v0.1 dan farqi: buyurtmachining TZ si keldi. Marketplace va onlayn to'lov 3-bosqichga, marshrut
 > 2-bosqichga o'tdi (TZ bo'yicha); bot ma'lumot botiga aylandi; analitika, rollar, moderatsiya,
 > audit jurnali qo'shildi. Qavatlar, do'konlar, rasmlar **demo ma'lumot** (OPEN_QUESTIONS #4, #9).
+>
+> v0.3 dan farqi: stack va bot joyi tanlandi (9-bo'lim); ijarachi avval veb-kabinetdan foydalanadi,
+> botdagi ijarachi rejimi Should ga o'tdi (F8a, #29); muddat 27-dekabr (#30).
 
 ## 1. Muammo
 Savdo majmuasiga kelgan yoki kelishni rejalashtirayotgan odam kerakli do'kon qaysi qavatda ekanini
@@ -43,7 +46,7 @@ Qabul mezoni: asosiy ma'lumot 2–3 bosishda ochiladi.
 - Men tashrif buyuruvchi sifatida do'konga qo'ng'iroq qilish yoki Telegramiga o'tish imkoniga ega bo'lmoqchiman.
 - Men tashrif buyuruvchi sifatida faqat amaldagi aksiyalarni, qaysi do'konga tegishli ekani bilan ko'rmoqchiman.
 - Men Telegram foydalanuvchisi sifatida botda do'konni topib, "Xaritada ko'rish" tugmasi orqali uning joyini ochmoqchiman.
-- Men ijarachi sifatida bot yoki kabinet orqali mahsulot, narx va aksiyani qo'shmoqchiman; ular do'konim sahifasida darhol, admin tasdig'isiz chiqadi.
+- Men ijarachi sifatida veb-kabinet (vaqt yetsa, bot ham) orqali mahsulot, narx va aksiyani qo'shmoqchiman; ular do'konim sahifasida darhol, admin tasdig'isiz chiqadi.
 - Men kontent-menejer sifatida ijarachilar nimani o'zgartirganini ko'rishni va noto'g'ri kontentni yashirishni xohlayman.
 - Men tashrif buyuruvchi sifatida do'konga yetib borgach "Keldim" tugmasini bosib, do'kon sahifasini ochmoqchiman.
 - Men analitik sifatida qaysi qidiruvlar va qaysi do'kon kartochkalari ko'proq ochilayotganini haftalik ko'rmoqchiman.
@@ -60,7 +63,8 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 | F5 | Do'kon kartochkasi: foto, tavsif, tovar turlari, qavat, ish vaqti, telefon, Telegram, xaritadagi joy | Must | TZ 2, 3 |
 | F6 | Aksiyalar: muddat, shart, do'kon, banner; muddat o'tsa avtomatik nofaol | Must | TZ 3 |
 | F7 | Telegram bot: til, do'kon/kategoriya qidirish, aksiyalar, manzil/ish vaqti, aloqa, "Xaritada ko'rish" (sayt mobil sahifasi); sayt bilan bitta baza | Must | TZ 3, 4 |
-| F8 | Ijarachi rejimi (bot va/yoki kabinet): faqat o'z do'koni; mahsulot, narx, mavjudlik, aksiya qo'shish/tahrirlash. Mahsulotlar shu do'konning o'z sahifasi ichida ko'rinadi (dasturchi, #24) | Must | TZ 4, 5 |
+| F8 | Ijarachi veb-kabineti: login bilan kiradi, faqat o'z do'koni; mahsulot, narx, mavjudlik, aksiya qo'shish/tahrirlash. Mahsulotlar shu do'konning o'z sahifasi ichida ko'rinadi (dasturchi, #24) | Must | TZ 4, 5; dasturchi, #29 |
+| F8a | Botda ijarachi rejimi: narx va aksiyani yangilash | Should (vaqt yetsa, #29) | TZ 4, 5; dasturchi |
 | F9 | Ijarachi o'zgarishlari (mahsulot, narx, aksiya, matn, rasm) **admin tasdig'isiz darhol chiqadi** (dasturchi qarori, #25; TZ 4 va 5 dan farq). Admin noto'g'ri kontentni keyin yashira oladi (**ASSUMPTION**) | Must | Dasturchi, 2026-12-15 |
 | F10 | Admin panel: do'konlar, qavatlar, xarita zonalari, kategoriyalar, aksiyalar, rollar (superadmin, kontent-menejer, ijarachi, analitik) | Must | TZ 3, 5 |
 | F11 | O'zgarishlar jurnali (audit log): kim, qachon, eski va yangi qiymat. Yozib borish MVP da (**ASSUMPTION**, #25); admin uchun qulay ko'rish ekrani va xabarnoma keyingi bosqichda | Must | TZ 3, 7; dasturchi |

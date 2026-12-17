@@ -1,19 +1,23 @@
 ## Now
-Phase 3 (Planning) is almost done: ARCHITECTURE.md, STAGES.md and the project README are written; the developer approved the plan on 2026-12-17.
-Still missing: PRD v0.4, the Phase 3 entries in decisions.md, and OPEN_QUESTIONS #23 and #29-#31, which the plan refers to. No application code yet.
-Next: write those three files, close Phase 3, then start Stage 1 with the Neon account and dev database.
+Phase 3 (Planning) is done; Phase 4 (Build) starts with Stage 1 — Backend foundation (0.1.0).
+The Neon account exists; the developer puts the real DATABASE_URL into `.env` (never into .env.example or .gitignore).
+Next: create the Django project, read `.env`, connect to Neon dev, then the custom User model before the first migration.
 
 ## Open
-- [ ] Update PRD.md to v0.4 to match the approved plan
-- [ ] Add Phase 3 decisions to decisions.md: stack, bot hosting, tenant access, deadline
-- [ ] Close OPEN_QUESTIONS #23 and add #29-#31
-- [ ] Create a Neon account and the dev database (Stage 1)
+- [ ] Put DATABASE_URL of the Neon dev database into .env (developer, by hand)
+- [ ] Stage 1: Django project, .env and .env.example
+- [ ] Stage 1: custom User model with 4 roles (before the first migration)
+- [ ] Stage 1: models: mall, floor, zone, category, store, image, product, promotion
+- [ ] Stage 1: admin panel
+- [ ] Stage 1: transliteration, search_text, pg_trgm search
+- [ ] Stage 1: read API and /health
+- [ ] Stage 1: seed_demo command: 1 floor, 12 invented stores (uz/ru)
+- [ ] Stage 1: tests in GitHub Actions
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 
 ## Phases
-- [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
@@ -30,3 +34,5 @@ Next: write those three files, close Phase 3, then start Stage 1 with the Neon a
 - [x] Hosting limited to $0, replaces the $5/month limit (0.0.0)
 - [x] Demo mall renamed to Legenda Mall in PRD and mockup sources (0.0.0)
 - [x] Phase 2 research: docs/RESEARCH.md approved (0.0.0)
+- [x] Phase 3 planning: PRD v0.4, ARCHITECTURE.md, STAGES.md, decisions, project README (0.0.0)
+- [x] Neon account created (0.0.0)
