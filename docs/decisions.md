@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Local development and tests use Neon's direct host, not the "-pooler" host
+Why: With the pooler host, `manage.py test` could not drop `test_neondb` ("being accessed by other users"): PgBouncer keeps its own connection open. The direct host fixed it; 6 tests pass.
+Rejected: Pooler host locally (breaks the test runner); local PostgreSQL (see the 2026-12-17 Neon entry).
+Revisit when: Render deploy (Stage 2): choose pooler or direct for prod by connection count; settings already turn off server-side cursors for a "-pooler" host.
+
+## 2026-12-17 — Custom User model (AbstractUser) with roles as Django Groups
+Why: Swapping AUTH_USER_MODEL after the first migration is very hard, so accounts.User was created before it. Groups give admin-editable roles and work with Django permissions; a data migration creates superadmin, content_manager, tenant, analyst.
+Rejected: A `role` choice field on User (one role per user and a second permission system next to Django's); the default auth.User (no place for store and telegram_id).
+Revisit when: A role needs rules that groups and permissions cannot express (e.g. per-object access beyond "own store").
+
 ## 2026-12-17 — Stack: Django API + Next.js public site
 Why: Developer's choice from two options. The developer knows Django and wants to learn React; the TZ suggests Next.js/React. Cached Next.js pages also open while the Render server sleeps. Versions and libraries: ARCHITECTURE.md section 2.
 Rejected: Django templates + HTMX (one project and one deploy, easier to fit the deadline, but no React and the site waits about 1 minute when Render sleeps).

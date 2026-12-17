@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): the Django project is connected to Neon (6dceb9a); no migrations yet.
-Next: the custom User model with 4 roles, written before the first migration.
-Developer: reset the Neon password (it was shown in chat) and update `.env`.
+Phase 4, Stage 1 — Backend foundation (0.1.0): accounts.User and the 4 role groups are migrated on Neon dev; 6 tests pass.
+Next: the mall models (mall info, floor, zone, category, store, photo, product, promotion) and the User.store link.
+Developer: reset the Neon password if not done yet, and keep the direct (non-pooler) host in `.env`.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: custom User model with 4 roles (before the first migration)
 - [ ] Stage 1: models: mall, floor, zone, category, store, image, product, promotion
 - [ ] Stage 1: admin panel
 - [ ] Stage 1: transliteration, search_text, pg_trgm search
@@ -36,3 +35,4 @@ Developer: reset the Neon password (it was shown in chat) and update `.env`.
 - [x] Phase 3 planning: PRD v0.4, ARCHITECTURE.md, STAGES.md, decisions, project README (0.0.0)
 - [x] Neon account created (0.0.0)
 - [x] Stage 1: Django project, .env settings, Neon connection (0.0.0)
+- [x] Stage 1: custom User model, 4 role groups, first migration, tests (0.0.0)

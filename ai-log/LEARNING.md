@@ -116,4 +116,20 @@
 - **Nega:** Bitta kod lokal kompyuterda (`dev` baza, `DEBUG=True`) va Render da (`prod` baza, `DEBUG=False`) ishlaydi, faqat o'zgaruvchilar boshqacha bo'ladi. Kalit git ga tushmaydi. Xatoni erta va aniq ko'rsatish: "Set DATABASE_URL in .env" degan xabar sirli traceback dan yaxshiroq.
 - **Muqobil:** `django-environ`: bitta kutubxona ikkala ishni qiladi, lekin u kattaroq va o'z sintaksisini o'rganish kerak. `dotenv` + `dj-database-url` kichik va Render qo'llanmalarida ham ishlatiladi.
 - **Tekshiruv savoli:** Nega `DEBUG=True` production da xavfli?
+- **Holat:** understood (2026-12-17: "xatolar boshqalarga ko'rinmaydi, faqat 500 chiqadi" — to'g'ri; qo'shimcha: kod, SQL va sozlamalar ko'rinishi)
+
+## 2026-12-17 — Custom User modeli va rollar (Groups)
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `accounts.User(AbstractUser)` birinchi migratsiyadan oldin yaratildi. 4 ta rol (superadmin, content_manager, tenant, analyst) Django Groups bo'lib, data migratsiya (`0002_create_roles`) orqali yaratiladi.
+- **Nega:** `AUTH_USER_MODEL` ni keyin almashtirish juda qiyin: admin, sessiya va ruxsat jadvallari user jadvaliga bog'lanib qoladi. Groups admin panelda boshqariladi va Django ruxsatlari (permissions) bilan birga ishlaydi. Data migratsiya rollarni har bir bazada (dev, test, prod) avtomatik yaratadi, qo'lda qo'shish esa unutiladi.
+- **Muqobil:** User da `role` maydoni (choices): oddiyroq, lekin bitta foydalanuvchiga bitta rol beradi va Django ruxsatlari yonida ikkinchi tizim paydo bo'ladi.
+- **Tekshiruv savoli:** Nega rollarni qo'lda admin panelda emas, migratsiya ichida yaratdik?
+- **Holat:** needs review
+
+## 2026-12-17 — Neon pooler va direct ulanish
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** Lokal ishda va testlarda `-pooler` siz (direct) manzil ishlatiladi.
+- **Nega:** Pooler (PgBouncer) ko'p qisqa ulanishlarni bir nechta haqiqiy ulanishga yig'adi va ulanishlarni o'zida ochiq ushlab turadi. Django test oxirida `test_neondb` ni o'chirmoqchi bo'ladi, pooler esa unga hali ulangan bo'ladi va xato chiqadi. Direct ulanishda bunday muammo yo'q.
+- **Muqobil:** Pooler: serverda bir vaqtda juda ko'p ulanish bo'lsa (serverless, ko'p worker) foydali. Unda server-side cursor larni o'chirish kerak (`DISABLE_SERVER_SIDE_CURSORS`).
+- **Tekshiruv savoli:** Nega pooler orqali Django test bazasini o'chira olmadi?
 - **Holat:** needs review
