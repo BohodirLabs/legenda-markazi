@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): mall models and the User.store link are migrated on Neon dev; 17 tests pass.
-Next: the admin panel for all mall models.
-Developer: reset the Neon password if not done yet; in VS Code select backend/.venv as the Python interpreter.
+Phase 4, Stage 1 — Backend foundation (0.1.0): admin pages for all mall models work; 21 tests pass.
+Next: transliteration, search_text and pg_trgm search.
+Developer: create your own superuser (`manage.py createsuperuser`), reset the Neon password if not done yet.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: admin panel
 - [ ] Stage 1: transliteration, search_text, pg_trgm search
 - [ ] Stage 1: read API and /health
 - [ ] Stage 1: seed_demo command: 1 floor, 12 invented stores (uz/ru)
@@ -36,3 +35,4 @@ Developer: reset the Neon password if not done yet; in VS Code select backend/.v
 - [x] Stage 1: Django project, .env settings, Neon connection (0.0.0)
 - [x] Stage 1: custom User model, 4 role groups, first migration, tests (0.0.0)
 - [x] Stage 1: mall models, User.store link, 17 tests (0.0.0)
+- [x] Stage 1: admin panel for mall models, 21 tests (0.0.0)

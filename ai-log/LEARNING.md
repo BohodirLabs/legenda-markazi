@@ -148,4 +148,12 @@
 - **Nega:** "Nimani mehmonga ko'rsatish mumkin" qoidasi bitta joyda yoziladi. API, bot va sayt shu metodni chaqiradi, shuning uchun biror joyda yashirin do'kon tasodifan chiqib qolmaydi. Saqlangan "faol" belgisini kimdir o'z vaqtida o'chirishi kerak bo'lardi (cron); sana bo'yicha filtrda bunga ehtiyoj yo'q.
 - **Muqobil:** Har bir view da `filter(is_hidden=False, ...)` ni qayta yozish: tez, lekin bitta joyda unutilsa, xato chiqadi.
 - **Tekshiruv savoli:** Nega aksiyada `is_active` maydoni yo'q?
+- **Holat:** understood (2026-12-17: "is_active bo'lsa, qo'lda o'chirish kerak, unutilsa aksiya turaveradi; usiz hammasi avtomatik" — to'g'ri)
+
+## 2026-12-17 — Admin: inline, autocomplete va N+1 so'rov muammosi
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** Do'kon sahifasi ichida rasm, mahsulot va aksiyalar `inline` bo'lib tahrirlanadi. Do'kon tanlash `autocomplete` bilan ishlaydi. Ro'yxatlarda `select_related` / `prefetch_related` ishlatildi.
+- **Nega:** Inline bilan ijarachi va menejer hamma narsani bitta sahifada ko'radi. Autocomplete do'kon ko'p bo'lganda ham tez ishlaydi. `select_related` siz 50 ta qatorli ro'yxat har qator uchun alohida SQL so'rov yuboradi (1 + 50 = "N+1" muammo). Neon uzoqda (Frankfurt), shuning uchun har ortiqcha so'rov sezilarli sekinlik beradi.
+- **Muqobil:** Har bir model uchun alohida sahifa (oddiyroq, lekin ko'p bosish kerak); oddiy `select` ro'yxat (do'kon kam bo'lsa yetadi).
+- **Tekshiruv savoli:** "N+1 so'rov" nima va `select_related` uni qanday hal qiladi?
 - **Holat:** needs review
