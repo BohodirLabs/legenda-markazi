@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): accounts.User and the 4 role groups are migrated on Neon dev; 6 tests pass.
-Next: the mall models (mall info, floor, zone, category, store, photo, product, promotion) and the User.store link.
-Developer: reset the Neon password if not done yet, and keep the direct (non-pooler) host in `.env`.
+Phase 4, Stage 1 — Backend foundation (0.1.0): mall models and the User.store link are migrated on Neon dev; 17 tests pass.
+Next: the admin panel for all mall models.
+Developer: reset the Neon password if not done yet; in VS Code select backend/.venv as the Python interpreter.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: models: mall, floor, zone, category, store, image, product, promotion
 - [ ] Stage 1: admin panel
 - [ ] Stage 1: transliteration, search_text, pg_trgm search
 - [ ] Stage 1: read API and /health
@@ -36,3 +35,4 @@ Developer: reset the Neon password if not done yet, and keep the direct (non-poo
 - [x] Neon account created (0.0.0)
 - [x] Stage 1: Django project, .env settings, Neon connection (0.0.0)
 - [x] Stage 1: custom User model, 4 role groups, first migration, tests (0.0.0)
+- [x] Stage 1: mall models, User.store link, 17 tests (0.0.0)

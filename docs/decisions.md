@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Mall data model rules: one zone per store, single MallInfo row, untranslated brand name, DB-level checks
+Why: TZ shows each store at one place on the map, so Zone.store is one-to-one. MallInfo is always pk=1. Brand names (e.g. "Adidas") are written the same in uz and ru, so Store.name is one field; descriptions, product names and promotion texts have _uz/_ru pairs. Rules that must never break are database constraints (zone code unique per floor, promotion ends after it starts), so even code that skips validation cannot break them. 17 tests pass.
+Rejected: Store on several zones (no such case in TZ or the demo); name_uz/name_ru for stores (double work for tenants).
+Revisit when: A real store occupies two zones or two floors, or a brand uses a different name in Russian.
+
 ## 2026-12-17 — Local development and tests use Neon's direct host, not the "-pooler" host
 Why: With the pooler host, `manage.py test` could not drop `test_neondb` ("being accessed by other users"): PgBouncer keeps its own connection open. The direct host fixed it; 6 tests pass.
 Rejected: Pooler host locally (breaks the test runner); local PostgreSQL (see the 2026-12-17 Neon entry).

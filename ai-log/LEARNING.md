@@ -124,7 +124,7 @@
 - **Nega:** `AUTH_USER_MODEL` ni keyin almashtirish juda qiyin: admin, sessiya va ruxsat jadvallari user jadvaliga bog'lanib qoladi. Groups admin panelda boshqariladi va Django ruxsatlari (permissions) bilan birga ishlaydi. Data migratsiya rollarni har bir bazada (dev, test, prod) avtomatik yaratadi, qo'lda qo'shish esa unutiladi.
 - **Muqobil:** User da `role` maydoni (choices): oddiyroq, lekin bitta foydalanuvchiga bitta rol beradi va Django ruxsatlari yonida ikkinchi tizim paydo bo'ladi.
 - **Tekshiruv savoli:** Nega rollarni qo'lda admin panelda emas, migratsiya ichida yaratdik?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-17: "boshqa odam ishlatganda rollar yo'qolmaydi, ular kod bilan GitHub da saqlanadi" — to'g'ri)
 
 ## 2026-12-17 — Neon pooler va direct ulanish
 - **Faza / stage:** 4 (Stage 1)
@@ -132,4 +132,20 @@
 - **Nega:** Pooler (PgBouncer) ko'p qisqa ulanishlarni bir nechta haqiqiy ulanishga yig'adi va ulanishlarni o'zida ochiq ushlab turadi. Django test oxirida `test_neondb` ni o'chirmoqchi bo'ladi, pooler esa unga hali ulangan bo'ladi va xato chiqadi. Direct ulanishda bunday muammo yo'q.
 - **Muqobil:** Pooler: serverda bir vaqtda juda ko'p ulanish bo'lsa (serverless, ko'p worker) foydali. Unda server-side cursor larni o'chirish kerak (`DISABLE_SERVER_SIDE_CURSORS`).
 - **Tekshiruv savoli:** Nega pooler orqali Django test bazasini o'chira olmadi?
+- **Holat:** needs review
+
+## 2026-12-17 — Qoidani qayerda tekshirish: validator va baza cheklovi (constraint)
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** Aksiya tugash vaqti boshlanishidan keyin bo'lishi va zona kodi bir qavatda takrorlanmasligi **baza darajasida** (`CheckConstraint`, `UniqueConstraint`) tekshiriladi. `svg_path` esa **validator** bilan tekshiriladi: faqat SVG buyruqlari va raqamlar.
+- **Nega:** Validator faqat forma yoki `full_clean()` chaqirilganda ishlaydi. Skript yoki `objects.create()` uni chetlab o'tadi. Baza cheklovi esa har qanday yozuvni to'xtatadi. `svg_path` validatori XSS dan himoya qiladi: xaritaga `<script>` yozib bo'lmaydi.
+- **Muqobil:** Hamma narsani faqat Python da tekshirish: xatolar chiroyliroq ko'rsatiladi, lekin chetlab o'tish oson. Ko'pincha ikkalasi birga ishlatiladi.
+- **Tekshiruv savoli:** Nega "aksiya tugashi boshlanishidan keyin" qoidasini faqat admin formada emas, bazada ham tekshiramiz?
+- **Holat:** needs review
+
+## 2026-12-17 — QuerySet metodlari: `active()` va `visible()`
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `Promotion.objects.active()`, `Store.objects.visible()` va `Product.objects.visible()` qo'shildi. Aksiyada "faol" degan saqlangan belgi yo'q: vaqt har so'rovda tekshiriladi.
+- **Nega:** "Nimani mehmonga ko'rsatish mumkin" qoidasi bitta joyda yoziladi. API, bot va sayt shu metodni chaqiradi, shuning uchun biror joyda yashirin do'kon tasodifan chiqib qolmaydi. Saqlangan "faol" belgisini kimdir o'z vaqtida o'chirishi kerak bo'lardi (cron); sana bo'yicha filtrda bunga ehtiyoj yo'q.
+- **Muqobil:** Har bir view da `filter(is_hidden=False, ...)` ni qayta yozish: tez, lekin bitta joyda unutilsa, xato chiqadi.
+- **Tekshiruv savoli:** Nega aksiyada `is_active` maydoni yo'q?
 - **Holat:** needs review
