@@ -52,7 +52,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # Project apps
+    "accounts",
 ]
+
+# Custom user model (accounts.User). Must be set before the first migration.
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -95,6 +100,12 @@ DATABASES = {
         conn_health_checks=True,
     )
 }
+# Locally use Neon's direct address (no "-pooler"): the test runner must be able
+# to create and drop the test database, which PgBouncer blocks.
+# If the "-pooler" address is used (PgBouncer, transaction mode),
+# server-side cursors must be off.
+if "-pooler." in (DATABASES["default"].get("HOST") or ""):
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
 
 
 # Password validation
