@@ -10,6 +10,8 @@ class UserAdmin(DjangoUserAdmin):
         ("Store and Telegram", {"fields": ("store", "telegram_id")}),
     )
     list_display = ("username", "email", "is_staff", "role_names", "store")
+    autocomplete_fields = ("store",)
+    list_select_related = ("store",)
     list_filter = DjangoUserAdmin.list_filter + ("groups",)
 
     @admin.display(description="Roles")

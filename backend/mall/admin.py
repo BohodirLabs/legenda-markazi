@@ -1,3 +1,130 @@
-from django.contrib import admin
+"""Admin pages for mall content (superadmin and content manager).
 
-# Register your models here.
+Tenant restrictions ("only my own store") come in Stage 4; until then only
+staff users with model permissions can open these pages.
+"""
+
+from django.contrib import admin
+from django.utils import timezone
+
+from .models import Category, Floor, MallInfo, Product, Promotion, Store, StorePhoto, Zone
+
+
+@admin.register(MallInfo)
+class MallInfoAdmin(admin.ModelAdmin):
+    list_display = ("name_uz", "address_uz", "opening_hours", "phone")
+
+    # There is exactly one mall: allow adding only once, never deleting.
+    def has_add_permission(self, request):
+        return super().has_add_permission(request) and not MallInfo.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class ZoneInline(admin.TabularInline):
+    model = Zone
+    extra = 0
+    fields = ("code", "store", "marker_x", "marker_y", "svg_path")
+    autocomplete_fields = ("store",)
+
+
+@admin.register(Floor)
+class FloorAdmin(admin.ModelAdmin):
+    list_display = ("number", "name_uz", "name_ru", "width", "height", "zone_count")
+    inlines = [ZoneInline]
+
+    @admin.display(description="Zones")
+    def zone_count(self, obj):
+        return obj.zones.count()
+
+
+@admin.register(Zone)
+class ZoneAdmin(admin.ModelAdmin):
+    list_display = ("code", "floor", "store")
+    list_filter = ("floor",)
+    search_fields = ("code", "store__name")
+    autocomplete_fields = ("store",)
+    list_select_related = ("floor", "store")
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ("name_uz", "name_ru", "slug", "order")
+    list_editable = ("order",)
+    search_fields = ("name_uz", "name_ru")
+    prepopulated_fields = {"slug": ("name_uz",)}
+
+
+class StorePhotoInline(admin.TabularInline):
+    model = StorePhoto
+    extra = 0
+
+
+class ProductInline(admin.TabularInline):
+    model = Product
+    extra = 0
+    fields = ("name_uz", "name_ru", "price", "is_available", "image", "is_hidden")
+    show_change_link = True
+
+
+class PromotionInline(admin.StackedInline):
+    model = Promotion
+    extra = 0
+    fields = (("title_uz", "title_ru"), ("starts_at", "ends_at"), "is_hidden")
+    show_change_link = True
+
+
+@admin.register(Store)
+class StoreAdmin(admin.ModelAdmin):
+    list_display = ("name", "floor_and_zone", "phone", "is_hidden", "updated_at")
+    list_filter = ("is_hidden", "categories", "zone__floor")
+    search_fields = ("name", "keywords", "slug")
+    prepopulated_fields = {"slug": ("name",)}
+    filter_horizontal = ("categories",)
+    readonly_fields = ("search_text", "created_at", "updated_at")
+    inlines = [StorePhotoInline, ProductInline, PromotionInline]
+    fieldsets = (
+        (None, {"fields": ("name", "slug", "categories", "is_hidden")}),
+        ("Description", {"fields": ("description_uz", "description_ru", "keywords")}),
+        ("Contacts", {"fields": ("opening_hours", "phone", "telegram", "logo")}),
+        ("System", {"classes": ("collapse",), "fields": ("search_text", "created_at", "updated_at")}),
+    )
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related("zone__floor")
+
+    @admin.display(description="Floor / zone")
+    def floor_and_zone(self, obj):
+        zone = getattr(obj, "zone", None)
+        return f"{zone.floor.number} / {zone.code}" if zone else "—"
+
+
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ("name_uz", "store", "price", "is_available", "is_hidden", "updated_at")
+    list_filter = ("is_available", "is_hidden", "store")
+    search_fields = ("name_uz", "name_ru", "store__name")
+    autocomplete_fields = ("store",)
+    list_select_related = ("store",)
+
+
+@admin.register(Promotion)
+class PromotionAdmin(admin.ModelAdmin):
+    list_display = ("title_uz", "store", "starts_at", "ends_at", "status", "is_hidden")
+    list_filter = ("is_hidden", "store")
+    search_fields = ("title_uz", "title_ru", "store__name")
+    autocomplete_fields = ("store",)
+    list_select_related = ("store",)
+    date_hierarchy = "starts_at"
+
+    @admin.display(description="Status")
+    def status(self, obj):
+        now = timezone.now()
+        if obj.is_hidden:
+            return "hidden"
+        if now < obj.starts_at:
+            return "scheduled"
+        if now >= obj.ends_at:
+            return "ended"
+        return "active"
