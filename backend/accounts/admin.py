@@ -7,9 +7,9 @@ from .models import User
 @admin.register(User)
 class UserAdmin(DjangoUserAdmin):
     fieldsets = DjangoUserAdmin.fieldsets + (
-        ("Telegram", {"fields": ("telegram_id",)}),
+        ("Store and Telegram", {"fields": ("store", "telegram_id")}),
     )
-    list_display = ("username", "email", "is_staff", "role_names")
+    list_display = ("username", "email", "is_staff", "role_names", "store")
     list_filter = DjangoUserAdmin.list_filter + ("groups",)
 
     @admin.display(description="Roles")

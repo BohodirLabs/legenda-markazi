@@ -9,9 +9,17 @@ class User(AbstractUser):
 
     A custom user model is created before the first migration on purpose:
     swapping it later is very hard in Django.
-    The link to a store (`store`) is added once the Store model exists.
     """
 
+    # Only tenants have a store. Deleting a store keeps the user, unlinked.
+    store = models.ForeignKey(
+        "mall.Store",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="tenants",
+        help_text="Tenants only: the store this user may edit.",
+    )
     telegram_id = models.BigIntegerField(
         "Telegram ID",
         null=True,

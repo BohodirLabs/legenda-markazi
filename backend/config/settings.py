@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Project apps
     "accounts",
+    "mall",
 ]
 
 # Custom user model (accounts.User). Must be set before the first migration.
@@ -133,5 +134,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 
 STATIC_URL = "static/"
+
+# Uploaded images. Locally they are saved to backend/media/ (gitignored);
+# in Stage 4 they move to Cloudflare R2.
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
