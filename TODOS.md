@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): admin pages for all mall models work; 21 tests pass.
-Next: transliteration, search_text and pg_trgm search.
-Developer: create your own superuser (`manage.py createsuperuser`), reset the Neon password if not done yet.
+Phase 4, Stage 1 — Backend foundation (0.1.0): transliteration and pg_trgm search work (Latin, Cyrillic, typos); 30 tests pass.
+Next: the read API (DRF) and `/health`, then seed_demo and GitHub Actions.
+Developer: create your own superuser, reset the Neon password if not done yet.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: transliteration, search_text, pg_trgm search
 - [ ] Stage 1: read API and /health
 - [ ] Stage 1: seed_demo command: 1 floor, 12 invented stores (uz/ru)
 - [ ] Stage 1: tests in GitHub Actions
@@ -36,3 +35,4 @@ Developer: create your own superuser (`manage.py createsuperuser`), reset the Ne
 - [x] Stage 1: custom User model, 4 role groups, first migration, tests (0.0.0)
 - [x] Stage 1: mall models, User.store link, 17 tests (0.0.0)
 - [x] Stage 1: admin panel for mall models, 21 tests (0.0.0)
+- [x] Stage 1: transliteration, search_text, pg_trgm search, 30 tests (0.0.0)

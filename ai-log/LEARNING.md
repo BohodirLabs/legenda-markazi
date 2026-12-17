@@ -156,4 +156,12 @@
 - **Nega:** Inline bilan ijarachi va menejer hamma narsani bitta sahifada ko'radi. Autocomplete do'kon ko'p bo'lganda ham tez ishlaydi. `select_related` siz 50 ta qatorli ro'yxat har qator uchun alohida SQL so'rov yuboradi (1 + 50 = "N+1" muammo). Neon uzoqda (Frankfurt), shuning uchun har ortiqcha so'rov sezilarli sekinlik beradi.
 - **Muqobil:** Har bir model uchun alohida sahifa (oddiyroq, lekin ko'p bosish kerak); oddiy `select` ro'yxat (do'kon kam bo'lsa yetadi).
 - **Tekshiruv savoli:** "N+1 so'rov" nima va `select_related` uni qanday hal qiladi?
+- **Holat:** understood (2026-12-18: "so'rovlar soni muammosi, select_related bitta so'rov qiladi" — to'g'ri; qo'shimcha: 1 + har qator uchun 1, JOIN bilan bitta)
+
+## 2026-12-18 — Transliteratsiya va trigram qidiruv (pg_trgm)
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** Do'kon nomi va kalit so'zlari saqlanganda `normalize()` orqali lotin, kichik harfli `search_text` ga aylanadi. Qidiruv so'zi ham shunday o'giriladi. Keyin ikki xil tekshiruv bor: so'z bo'lagi ("adi") yoki trigram o'xshashligi ≥ 0.4 ("adidaz").
+- **Nega:** Trigram so'zni 3 harfli bo'laklarga ajratadi: "adidas" → "adi", "did", "ida", "das"... Ikki so'zning umumiy bo'laklari qancha ko'p bo'lsa, ular shuncha o'xshash. Shuning uchun bitta xato harf bir-ikkita bo'lakni buzadi, qolgani mos keladi. GIN indeks bu qidiruvni do'kon ko'p bo'lganda ham tez qiladi. Ikkala yozuvni (lotin va kirill) bitta lotin ko'rinishga keltirish qidiruvni oddiylashtiradi.
+- **Muqobil:** Full-text search (uzun matnlar uchun yaxshi, lekin nomdagi xatoni kechirmaydi); Meilisearch kabi alohida qidiruv serveri (minglab yozuvda kuchli, bizga ortiqcha xizmat).
+- **Tekshiruv savoli:** Nega "Адидас" va "adidaz" ikkalasi ham "Adidas" ni topadi, lekin "televizor" hech narsani topmaydi?
 - **Holat:** needs review

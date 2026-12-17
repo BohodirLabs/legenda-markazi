@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Search: normalize to Uzbek Latin, then substring match or pg_trgm word similarity >= 0.4
+Why: Uzbek Latin is the site's main script, so Cyrillic is mapped to it (ў->o, қ->q, х->x, apostrophes dropped: "Ўзбекистон" = "O'zbekiston" = "ozbekiston"). Measured word_similarity: one-letter typos 0.56-0.71 ("adidaz", "addidas", "zarra"), unrelated words 0.00, so 0.4 separates them. 30 tests pass.
+Rejected: Russian-style transliteration (х->kh, ж->zh; does not match how Uzbek Latin writes the same words); PostgreSQL full-text search (made for long texts and word stems, not short names with typos); Meilisearch/Elasticsearch (another service to host for 12-50 stores).
+Revisit when: Real users' searches with no results (Stage 6 analytics) show missed spellings; then add keywords or tune the threshold.
+
 ## 2026-12-17 — Mall data model rules: one zone per store, single MallInfo row, untranslated brand name, DB-level checks
 Why: TZ shows each store at one place on the map, so Zone.store is one-to-one. MallInfo is always pk=1. Brand names (e.g. "Adidas") are written the same in uz and ru, so Store.name is one field; descriptions, product names and promotion texts have _uz/_ru pairs. Rules that must never break are database constraints (zone code unique per floor, promotion ends after it starts), so even code that skips validation cannot break them. 17 tests pass.
 Rejected: Store on several zones (no such case in TZ or the demo); name_uz/name_ru for stores (double work for tenants).
