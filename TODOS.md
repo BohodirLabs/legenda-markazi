@@ -1,10 +1,13 @@
 ## Now
-Phase 3 (Planning) started: Phase 2 is closed, the developer approved the free hosting recommendation in RESEARCH.md.
-ARCHITECTURE.md and STAGES.md are still empty templates; no application code yet.
-Next: developer decides where the bot runs (#23), then tenant access, stack and deadline; after that fill ARCHITECTURE.md, STAGES.md and README.
+Phase 3 (Planning) is almost done: ARCHITECTURE.md, STAGES.md and the project README are written; the developer approved the plan on 2026-12-17.
+Still missing: PRD v0.4, the Phase 3 entries in decisions.md, and OPEN_QUESTIONS #23 and #29-#31, which the plan refers to. No application code yet.
+Next: write those three files, close Phase 3, then start Stage 1 with the Neon account and dev database.
 
 ## Open
-- [ ] Decide where the Telegram bot runs for free (OPEN_QUESTIONS #23)
+- [ ] Update PRD.md to v0.4 to match the approved plan
+- [ ] Add Phase 3 decisions to decisions.md: stack, bot hosting, tenant access, deadline
+- [ ] Close OPEN_QUESTIONS #23 and add #29-#31
+- [ ] Create a Neon account and the dev database (Stage 1)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name

@@ -1,14 +1,122 @@
 # Rivojlanish bosqichlari (Stages)
 
-> Faza 3 da tuziladi. Har bosqich 1–3 kunlik ish. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
+> Faza 3, 2026-12-17 da dasturchi tasdiqladi. Muddat: **27-dekabr** (#30). 11 kun × 4 soat = ~44 soat.
+> Soatlar taxminiy. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
 
-## Stage 1 — <nomi> · 0.1.0
-**Maqsad:**
+| Bosqich | Versiya | Kunlar | Soat |
+|---|---|---|---|
+| Reja va hisoblar (Faza 3 oxiri) | — | 17 | 2 |
+| 1. Backend asosi | 0.1.0 | 17–18 | 6 |
+| 2. Sayt va sinov deploy | 0.2.0 | 19–20 | 8 |
+| 3. Xarita | 0.3.0 | 21–22 | 7 |
+| 4. Ijarachi kabineti va aksiyalar | 0.4.0 | 22–23 | 5 |
+| 5. Telegram bot | 0.5.0 | 24 | 4 |
+| 6. Analitika | 0.6.0 | 25 | 3 |
+| Deploy (Faza 5) | 1.0.0 | 26 | 4 |
+| Portfolio va topshirish (Faza 6) | — | 27 | 2 |
+| Xatolar uchun zaxira | — | — | 3 |
+
+**Zaxira juda kam.** Kechiksak, tartib shunday:
+- 22-dekabr oxirida 3-bosqich tugamagan bo'lsa, 6-bosqich soddalashadi: hodisalar yoziladi, hisobot oddiy jadval bo'ladi.
+- 25-dekabrdan keyin yangi funksiya boshlanmaydi.
+- "Vaqt yetsa" bo'limi faqat hamma bosqich tugagach ochiladi.
+
+Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi · VERSION, CHANGELOG, TODOS yangilandi · git tag · dasturchi 1–2 savolga javob berdi.
+
+## Stage 1 — Backend asosi · 0.1.0
+**Maqsad:** demo ma'lumot bazada turadi, admin panelda tahrirlanadi va API orqali o'qiladi.
 **Vazifalar:**
-- [ ]
-**Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] ishlaydi va tekshirildi
-- [ ] testlar bor
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [ ] Neon hisobi va `dev` bazasi
+- [ ] Django loyihasi, `.env` va `.env.example`
+- [ ] `User` modeli va 4 ta rol (birinchi migratsiyadan oldin)
+- [ ] Modellar: majmua, qavat, zona, kategoriya, do'kon, rasm, mahsulot, aksiya
+- [ ] Admin panel
+- [ ] Transliteratsiya, `search_text`, `pg_trgm` qidiruv
+- [ ] O'qish API si va `/health`
+- [ ] `seed_demo` buyrug'i: 1 qavat, 12 ta o'ylab topilgan do'kon (uz/ru)
+- [ ] GitHub Actions da testlar
 
-## Stage 2 — <nomi> · 0.2.0
+**Tayyor:**
+- [ ] Bitta do'kon lotin, kirill va bitta xato harf bilan yozilganda ham topiladi (test)
+- [ ] Muddati o'tgan aksiya va yashirilgan do'kon API da chiqmaydi (test)
+
+## Stage 2 — Sayt va sinov deploy · 0.2.0
+**Maqsad:** mehmon telefonda do'konni topib, kartochkasini ko'radi.
+**Vazifalar:**
+- [ ] Next.js loyihasi, dizayn ranglari va shriftlari (`docs/design`), uz/ru almashtirish
+- [ ] Bosh sahifa: avval majmua ko'rinishi, keyin qidiruv, kategoriyalar, aksiyalar, ish vaqti, manzil
+- [ ] Katalog: kategoriya va qavat filtri, brauzerda qidiruv
+- [ ] Do'kon sahifasi: rasmlar, mahsulotlar, telefon, Telegram
+- [ ] Keshlash va yangilash manzili
+- [ ] Sinov deploy: Render, Vercel, Neon `prod`
+
+**Tayyor:**
+- [ ] 360 px ekranda ishlaydi, asosiy ma'lumot 2–3 bosishda ochiladi
+- [ ] Render uxlab turganda ham sahifalar ochiladi
+- [ ] Transliteratsiya testi Python va TypeScript da bir xil misollar bilan o'tadi
+
+> Nega deploy shunchalik erta? Deploy muammosi oxirgi kuni chiqsa, tuzatishga vaqt qolmaydi. Faza 5 da yakuniy tekshiruv qoladi.
+
+## Stage 3 — Xarita · 0.3.0
+**Maqsad:** tanlangan do'kon xaritada aniq ko'rinadi.
+**Vazifalar:**
+- [ ] Demo qavat rejasi (SVG) va zonalar
+- [ ] Xarita komponenti: qavat tanlash, bosish, zoom
+- [ ] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
+- [ ] Katalog va kartochkadan xaritaga o'tish
+- [ ] Klaviatura bilan tanlash
+
+**Tayyor:**
+- [ ] Har bir demo do'kon to'g'ri zonani ko'rsatadi (test)
+- [ ] Telefonda bosish va zoom ishlaydi
+
+## Stage 4 — Ijarachi kabineti va aksiyalar · 0.4.0
+**Maqsad:** ijarachi o'z narxini o'zgartiradi va u saytda darhol chiqadi.
+**Vazifalar:**
+- [ ] Ijarachi faqat o'z do'konini ko'radi va tahrirlaydi
+- [ ] Audit jurnali: kim, qachon, eski va yangi qiymat
+- [ ] Kontent-menejer kontentni yashira oladi
+- [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
+- [ ] Aksiyalar sahifasi va aksiya sahifasi
+- [ ] Login uchun rate limit (django-axes)
+- [ ] Saqlanganda sayt keshi yangilanadi
+
+**Tayyor:**
+- [ ] Ijarachi boshqa do'konni URL ni o'zgartirib ham ocha olmaydi (test)
+- [ ] Narx o'zgarishi jurnalda va bir necha soniyada saytda ko'rinadi (Render uyg'oq paytda)
+
+## Stage 5 — Telegram bot · 0.5.0
+**Maqsad:** saytga kirmasdan do'kon topish mumkin.
+**Vazifalar:**
+- [ ] Til tanlash va TZ dagi menyu
+- [ ] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
+- [ ] Aksiyalar, manzil, ish vaqti, aloqa
+- [ ] Webhook: maxfiy sarlavha, takror xabar himoyasi
+
+**Tayyor:**
+- [ ] Bot va sayt bir xil ma'lumot beradi
+- [ ] Bir xil `update_id` ikki marta bajarilmaydi (test)
+
+## Stage 6 — Analitika · 0.6.0
+**Maqsad:** ma'muriyat nima qidirilayotganini va nima ochilayotganini ko'radi.
+**Vazifalar:**
+- [ ] Hodisalarni sayt va botdan yozish, rate limit
+- [ ] Admin panelda kun/hafta/oy hisoboti: tashriflar, qidiruvlar, kartochkalar, aloqa bosishlar, natijasiz qidiruvlar
+
+**Tayyor:**
+- [ ] Analitik hisobotni ko'radi, lekin kontentni o'zgartira olmaydi (test)
+
+## Deploy · 1.0.0 (Faza 5)
+- [ ] Xavfsizlik tekshiruvi alohida sessiyada, natijasi yozib qo'yiladi
+- [ ] Maxfiylik siyosati sahifasi, sitemap, meta teglar, strukturalangan ma'lumot
+- [ ] Mobil Lighthouse Performance ≥ 80
+- [ ] `docs/DEPLOY.md`: qayta deploy, rollback, backup rejasi
+- [ ] README: jonli havola va skrinshotlar
+
+## Vaqt yetsa (shu tartibda)
+1. CSV orqali do'kon importi (F13)
+2. Adminlar uchun 2FA (F14)
+3. Botda ijarachi rejimi: narx va aksiya (F8)
+4. Xaritada marshrut (F15)
+
+Avval marshrut, keyin 2FA qoldiriladi degan tartib (#28) saqlangan. 27-dekabrgacha bu ro'yxat sig'masligi ehtimoli katta.
