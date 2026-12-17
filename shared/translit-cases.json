@@ -1,0 +1,32 @@
+{
+  "_comment": "Shared by backend (Python) and frontend (TypeScript) tests: both normalize() functions must give exactly these outputs. Add a case here, never in only one language.",
+  "normalize": [
+    { "input": "Adidas", "expected": "adidas" },
+    { "input": "Адидас", "expected": "adidas" },
+    { "input": "  ADIDAS   Originals ", "expected": "adidas originals" },
+    { "input": "O'zbekiston", "expected": "ozbekiston" },
+    { "input": "Oʻzbekiston", "expected": "ozbekiston" },
+    { "input": "O‘zbekiston", "expected": "ozbekiston" },
+    { "input": "Ўзбекистон", "expected": "ozbekiston" },
+    { "input": "G'isht", "expected": "gisht" },
+    { "input": "Ғишт", "expected": "gisht" },
+    { "input": "Қалпоқ", "expected": "qalpoq" },
+    { "input": "Ҳамён", "expected": "hamyon" },
+    { "input": "Shirinliklar", "expected": "shirinliklar" },
+    { "input": "Ширинликлар", "expected": "shirinliklar" },
+    { "input": "Choyxona", "expected": "choyxona" },
+    { "input": "Чойхона", "expected": "choyxona" },
+    { "input": "Обувь", "expected": "obuv" },
+    { "input": "Цветы", "expected": "tsveti" },
+    { "input": "Юбка", "expected": "yubka" },
+    { "input": "Ёлка", "expected": "yolka" },
+    { "input": "Щётка", "expected": "shyotka" },
+    { "input": "Подъезд", "expected": "podezd" },
+    { "input": "Электроника", "expected": "elektronika" },
+    { "input": "Жемчуг", "expected": "jemchug" },
+    { "input": "Café & Co.", "expected": "cafe co" },
+    { "input": "H&M", "expected": "h m" },
+    { "input": "iPhone 16 Pro", "expected": "iphone 16 pro" },
+    { "input": "", "expected": "" }
+  ]
+}

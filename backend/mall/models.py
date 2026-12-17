@@ -6,10 +6,12 @@ Conventions (ARCHITECTURE.md section 3):
 - A promotion is "active" by its dates; no stored flag (see Promotion.objects.active).
 """
 
+from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 from django.db.models import F, Q
 from django.utils import timezone
 
+from .translit import normalize
 from .validators import phone_validator, svg_path_validator, telegram_validator
 
 
@@ -89,7 +91,7 @@ class Store(models.Model):
     phone = models.CharField(max_length=20, blank=True, validators=[phone_validator])
     telegram = models.CharField(max_length=32, blank=True, validators=[telegram_validator])
     logo = models.ImageField(upload_to="stores/logos/", blank=True)
-    # Normalized Latin lowercase text for search; filled on save (next step).
+    # Normalized Latin lowercase name + keywords; filled in save(). See translit.py.
     search_text = models.TextField(blank=True, editable=False)
     is_hidden = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -99,9 +101,23 @@ class Store(models.Model):
 
     class Meta:
         ordering = ["name"]
+        indexes = [
+            # Trigram index: fast "similar text" search, also with typos.
+            GinIndex(name="store_search_trgm", fields=["search_text"], opclasses=["gin_trgm_ops"]),
+        ]
 
     def __str__(self):
         return self.name
+
+    def build_search_text(self) -> str:
+        return normalize(f"{self.name} {self.keywords}")
+
+    def save(self, *args, **kwargs):
+        self.search_text = self.build_search_text()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and {"name", "keywords"} & set(update_fields):
+            kwargs["update_fields"] = {*update_fields, "search_text"}
+        super().save(*args, **kwargs)
 
 
 class Zone(models.Model):
