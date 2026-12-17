@@ -1,11 +1,10 @@
 ## Now
-Phase 3 (Planning) is done; Phase 4 (Build) starts with Stage 1 — Backend foundation (0.1.0).
-The Neon account exists; the developer puts the real DATABASE_URL into `.env` (never into .env.example or .gitignore).
-Next: create the Django project, read `.env`, connect to Neon dev, then the custom User model before the first migration.
+Phase 4, Stage 1 — Backend foundation (0.1.0): the Django project is connected to Neon (6dceb9a); no migrations yet.
+Next: the custom User model with 4 roles, written before the first migration.
+Developer: reset the Neon password (it was shown in chat) and update `.env`.
 
 ## Open
-- [ ] Put DATABASE_URL of the Neon dev database into .env (developer, by hand)
-- [ ] Stage 1: Django project, .env and .env.example
+- [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
 - [ ] Stage 1: custom User model with 4 roles (before the first migration)
 - [ ] Stage 1: models: mall, floor, zone, category, store, image, product, promotion
 - [ ] Stage 1: admin panel
@@ -36,3 +35,4 @@ Next: create the Django project, read `.env`, connect to Neon dev, then the cust
 - [x] Phase 2 research: docs/RESEARCH.md approved (0.0.0)
 - [x] Phase 3 planning: PRD v0.4, ARCHITECTURE.md, STAGES.md, decisions, project README (0.0.0)
 - [x] Neon account created (0.0.0)
+- [x] Stage 1: Django project, .env settings, Neon connection (0.0.0)
