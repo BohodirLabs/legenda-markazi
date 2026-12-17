@@ -1,7 +1,7 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): transliteration and pg_trgm search work (Latin, Cyrillic, typos); 30 tests pass.
-Next: the read API (DRF) and `/health`, then seed_demo and GitHub Actions.
-Developer: create your own superuser, reset the Neon password if not done yet.
+Phase 4, Stage 1 — Backend foundation (0.1.0): models, roles, admin and search are done; 30 tests pass on Neon dev.
+Next session: the read API (DRF) and `/health`, then seed_demo and GitHub Actions; then release 0.1.0.
+Developer: create your own superuser, reset the Neon password, push when ready.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
