@@ -1,10 +1,103 @@
 # Deploy
 
-> Faza 5. Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
+> Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
+> Holat: **sinov deploy (Stage 2) tayyorlanmoqda**, hali jonli emas. Render hujjatlari 2026-12-19 da tekshirildi.
 
-- **Jonli havola:**
-- **Hosting:**
-- **Kerakli environment o'zgaruvchilar:** (`.env.example` ga qarang, haqiqiy qiymatlarni yozmang)
+- **Jonli havola:** — (deploydan keyin yoziladi)
+- **API:** — (`https://legenda-api.onrender.com` ko'rinishida)
+- **Hosting:** Render Free (Django API) · Vercel Hobby (Next.js sayt) · Neon Free (PostgreSQL, `prod` branch). Narx: $0.
+- **Environment o'zgaruvchilar:** `.env.example` va `frontend/.env.example` da. Haqiqiy qiymatlar faqat Render va Vercel sozlamalarida turadi, git ga yozilmaydi.
 
-## Qadamlar
-1.
+```text
+Brauzer ──> Vercel (Next.js, kesh) ──API_URL──> Render (Django, gunicorn) ──> Neon prod
+   └──────── xato harfli qidiruv (CORS) ────────────┘
+```
+
+## Bepul tarif cheklovlari (bilib turing)
+
+| Xizmat | Cheklov | Bizga ta'siri |
+|---|---|---|
+| Render Free | 15 daqiqa so'rov bo'lmasa uxlaydi, ~1 daqiqada uyg'onadi; oyiga 750 soat; shell yo'q; pre-deploy buyrug'i yo'q; disk vaqtinchalik | Sayt keshdan ochiladi (ARCHITECTURE 5.1). Migratsiya `build.sh` da. Superadmin lokal kompyuterdan yaratiladi. Yuklangan rasmlar deploydan keyin yo'qoladi (Stage 4 da R2) |
+| Vercel Hobby | Faqat shaxsiy, notijorat foydalanish | Portfolio demo uchun mos |
+| Neon Free | Kompyut soatlari cheklangan, 5 daqiqada uxlaydi | `/health` bazaga tegmaydi |
+
+Manbalar: [Render Free](https://render.com/docs/free), [Blueprint spec](https://render.com/docs/blueprint-spec), RESEARCH.md 3.2–3.5.
+
+## Birinchi deploy (bir marta)
+
+Tartib muhim: API birinchi, chunki sayt build paytida API dan ma'lumot oladi.
+
+### 1. Neon: `prod` branch
+1. [console.neon.tech](https://console.neon.tech) → loyiha → **Branches** → **Create branch**, nomi `prod`, manba `main`.
+   (Demo ma'lumot ham ko'chadi; keyin `seed_demo --if-empty` uni qayta yozmaydi.)
+2. `prod` → **Connect** → "Connection pooling" **o'chiq** (direct host, `-pooler` siz) → ulanish satrini nusxalang.
+   Uni hech qayerga yozmang, faqat 2-qadamda Render ga qo'ying.
+
+### 2. Render: API
+1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint** → GitHub dan `legenda-markazi` repo, branch `plot`.
+2. Render `render.yaml` ni o'qiydi va ikki qiymatni so'raydi:
+   - `DATABASE_URL` = 1-qadamdagi Neon `prod` satri
+   - `DJANGO_CORS_ALLOWED_ORIGINS` = hozircha bo'sh qoldiring (3-qadamdan keyin to'ldiriladi)
+3. **Apply**. Build: `pip install` → `collectstatic` → `migrate` → `seed_demo --if-empty`. 3–5 daqiqa.
+4. Tekshiring: `https://<service>.onrender.com/health` → `{"status": "ok", "version": "<VERSION>"}`.
+
+### 3. Vercel: sayt
+1. [vercel.com/new](https://vercel.com/new) → GitHub dan `legenda-markazi` → **Root Directory: `frontend`** (Framework: Next.js, avtomatik).
+2. **Environment Variables** (Production va Preview):
+   - `API_URL` = `https://<service>.onrender.com`
+   - `NEXT_PUBLIC_API_URL` = `https://<service>.onrender.com` (sir emas, brauzerga ochiq)
+3. **Deploy**. Build API dan ma'lumot oladi; Render uxlab yotgan bo'lsa, birinchi so'rov ~1 daqiqa kutadi, bu normal.
+4. Production branch: Vercel **Settings → Git → Production Branch** = `plot`.
+
+### 4. Render: CORS ni yakunlash
+Render → `legenda-api` → **Environment** → `DJANGO_CORS_ALLOWED_ORIGINS` = `https://<sayt>.vercel.app` → **Save, rebuild and deploy**.
+
+### 5. Superadmin (Render da shell yo'q)
+Lokal kompyuterda, `backend/` papkasida, faqat shu buyruq uchun prod bazaga ulanib:
+
+```bash
+# PowerShell
+$env:DATABASE_URL = "<Neon prod satri>"; .venv/Scripts/python manage.py createsuperuser; Remove-Item Env:DATABASE_URL
+```
+`.env` faylini o'zgartirmang: u `dev` bazaga qarab turishi kerak.
+
+## Har deploydan keyingi tekshiruv
+
+| # | Tekshiruv | Kutilgan natija |
+|---|---|---|
+| 1 | `curl https://<api>/health` | 200, `version` = `VERSION` fayli |
+| 2 | `curl -I http://<api>/api/v1/stores` | 301 → `https://` |
+| 3 | `https://<api>/admin/` | Login sahifasi CSS bilan (WhiteNoise ishlayapti) |
+| 4 | Sayt: `/uz`, `/ru`, `/uz/stores`, `/uz/stores/passo` | Ochiladi, ma'lumot bor |
+| 5 | Sayt katalogida `pasoo` | "Balki shuni qidirgandirsiz: PASSO" (CORS ishlayapti) |
+| 6 | Rate limit soxta IP bilan aylanib o'tilmaydi (pastda) | 120 dan keyin 429 |
+
+**6-tekshiruv** (Render haqiqiy IP ni qaysi sarlavhada berishini hujjatda yozmagan, shuning uchun o'zimiz tekshiramiz):
+
+```bash
+for i in $(seq 1 125); do curl -s -o /dev/null -w "%{http_code} " -H "X-Forwarded-For: 10.0.0.$i" https://<api>/api/v1/categories; done
+```
+Oxirida `429` chiqishi kerak. Hammasi `200` bo'lsa, soxta sarlavha limitni aylanib o'tyapti: `DJANGO_NUM_PROXIES` ni tekshiring (decisions.md).
+
+## Yangi versiya chiqarish
+
+1. `main` ga emas, `plot` ga push. GitHub Actions o'tishi shart: Render `autoDeployTrigger: checksPass` bilan faqat yashil commit ni deploy qiladi.
+2. Vercel har push da o'zi build qiladi.
+3. Yuqoridagi tekshiruvlar.
+
+## Rollback (orqaga qaytish)
+
+Biror narsa buzilsa, **avval eski versiyani qaytaring, keyin sababini qidiring.**
+
+| Qism | Qanday qaytariladi | Vaqt |
+|---|---|---|
+| Sayt (Vercel) | **Deployments** → oxirgi ishlagan deploy → ⋯ → **Instant Rollback** (Hobby tarifda faqat oldingi production deployga; undan eskisi uchun `git revert`) | Soniyalar |
+| API (Render) | `legenda-api` → **Events** → oxirgi ishlagan deploy → **Rollback** | 1–3 daqiqa |
+| Kod (git) | `git revert <commit>` → push. Teglar: `git checkout v0.1.0` bilan eski holatni ko'rish mumkin | CI + deploy |
+| Baza (Neon) | **Branches** → `prod` → **Restore** (vaqt nuqtasiga qaytarish; bepul tarifdagi oyna uzunligi tekshirilmagan, Neon sahifasida ko'ring) | Daqiqalar |
+
+**Migratsiya ehtiyoti:** Render rollback kodni qaytaradi, bazani emas. Yangi versiya ustun o'chirgan bo'lsa, eski kod ishlamasligi mumkin. Shuning uchun: ustunni o'chirish ikki relizda qilinadi (avval kod ishlatmay qo'yadi, keyingi relizda migratsiya o'chiradi).
+
+## Zaxira nusxa (backup) rejasi
+
+Demo uchun: Neon ning o'z tarixi (restore oynasi). Haqiqiy loyiha uchun reja (PRD: kunlik backup): kuniga bir marta `pg_dump` ni GitHub Actions cron bilan R2 ga yozish. Hozircha qilinmagan (OPEN_QUESTIONS #19).

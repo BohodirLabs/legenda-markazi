@@ -229,3 +229,11 @@
 - **Muqobil:** Next.js orqali proxy (brauzer faqat o'z saytiga murojaat qiladi, CORS kerak emas). Lekin unda hamma mehmon Django ga Vercel ning bir nechta IP sidan keladi va rate limit hammaga bitta bo'lib qoladi.
 - **Tekshiruv savoli:** `curl` bilan API ni istalgan joydan chaqirish mumkin. Unda CORS nimani himoya qiladi?
 - **Holat:** understood (2026-12-19: to'g'ri — brauzerdagi foydalanuvchini himoya qiladi; aniqlik: serverni rate limit va login himoya qiladi, CORS emas)
+
+## 2026-12-19 — Deploy asoslari: build va start, proxy ortidagi Django, HTTPS
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Render `render.yaml` dan sozlanadi (Infrastructure as Code). `build.sh` har deployda: kutubxonalar, `collectstatic`, `migrate`, `seed_demo --if-empty`. Start: `gunicorn config.wsgi`. Prod da: `DEBUG=False`, HTTPS ga majburiy yo'naltirish (`/health` dan tashqari), xavfsiz cookie lar, HSTS 1 soat, `NUM_PROXIES=1`.
+- **Nega:** `runserver` faqat ishlab chiqish uchun; prod da gunicorn kabi WSGI server ishlaydi. Render HTTPS ni o'zi ochadi va Django ga oddiy HTTP yuboradi, asl sxemani `X-Forwarded-Proto` da aytadi — Django buni bilmasa, HTTPS sahifani HTTP deb o'ylab cheksiz redirect qiladi. Proxy ortida mehmon IP si `X-Forwarded-For` sarlavhasida keladi; nechta proxy borligini aytmasak, soxta sarlavha bilan rate limitni aylanib o'tish mumkin. Sozlamani faylda saqlash har qanday odamga deployni qayta takrorlash imkonini beradi.
+- **Muqobil:** Render dashboard da qo'lda sozlash (tez, lekin takrorlab bo'lmaydi va git da tarixi yo'q); Docker (to'liq nazorat, lekin bepul tarifda sekinroq build va o'rganish ko'proq).
+- **Tekshiruv savoli:** Nega `/health` HTTPS ga yo'naltirishdan istisno qilindi? Agar istisno bo'lmasa nima bo'lardi?
+- **Holat:** needs review

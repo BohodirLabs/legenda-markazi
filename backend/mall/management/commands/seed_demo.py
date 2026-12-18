@@ -1,6 +1,8 @@
 """Fill the database with the invented demo mall: 1 floor, 12 stores (uz/ru).
 
     python manage.py seed_demo
+    python manage.py seed_demo --if-empty   # used on every Render deploy
+
 
 Safe to run again: rows are found by slug / code and updated, so it never
 creates duplicates. Products and promotions of the demo stores are recreated.
@@ -97,8 +99,17 @@ def zone_shape(index):
 class Command(BaseCommand):
     help = "Create or update the invented demo mall (1 floor, 12 stores)."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--if-empty", action="store_true",
+            help="Do nothing if any store exists (keeps edits made in the admin).",
+        )
+
     @transaction.atomic
     def handle(self, *args, **options):
+        if options["if_empty"] and Store.objects.exists():
+            self.stdout.write("Stores already exist; demo data not loaded.")
+            return
         now = timezone.now()
 
         if MallInfo.load() is None:

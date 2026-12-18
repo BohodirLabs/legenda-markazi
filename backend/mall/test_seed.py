@@ -39,3 +39,9 @@ class SeedDemoTests(TestCase):
         self.seed()
         found = [s["slug"] for s in self.client.get("/api/v1/stores?q=Пассо").json()]
         self.assertEqual(found, ["passo"])
+
+    def test_if_empty_keeps_existing_data(self):
+        """Protects admin edits on Render: each deploy runs seed_demo --if-empty."""
+        Store.objects.create(name="Mine", slug="mine")
+        call_command("seed_demo", "--if-empty", stdout=StringIO())
+        self.assertEqual(list(Store.objects.values_list("slug", flat=True)), ["mine"])

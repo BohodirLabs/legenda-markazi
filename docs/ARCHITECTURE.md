@@ -151,7 +151,7 @@ shared/
 
 ## 8. Ma'lum cheklovlar
 - Uxlagan serverda botning birinchi javobi va admin panelning ochilishi ~1 daqiqa kechikadi. Demo oldidan `/health` ni ochib uyg'otamiz.
-- Render Free da shell yo'q: migratsiya build buyrug'ida bajariladi, birinchi superadmin lokal kompyuterdan `prod` bazaga ulanib yaratiladi.
+- Render Free da shell yo'q: migratsiya build buyrug'ida bajariladi (`backend/build.sh`), birinchi superadmin lokal kompyuterdan `prod` bazaga ulanib yaratiladi. Qadamlar: [DEPLOY.md](DEPLOY.md).
 - `r2.dev` manzili faqat demo uchun; haqiqiy loyihada o'z domeni kerak. R2 karta so'rasa, rasm saqlash joyi qayta tanlanadi (#31).
 - Uxlagan paytda yuborilgan ba'zi analitika hodisalari yo'qolishi mumkin.
 - Vercel Hobby faqat notijorat. Haqiqiy buyurtmachi uchun pullik hosting va O'zbekistondagi baza masalasi bor (#21).

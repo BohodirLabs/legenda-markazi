@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
 
 class HealthTests(SimpleTestCase):
@@ -36,3 +36,16 @@ class CorsTests(SimpleTestCase):
             headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"},
         )
         self.assertNotIn("access-control-allow-origin", response.headers)
+
+
+@override_settings(SECURE_SSL_REDIRECT=True, SECURE_REDIRECT_EXEMPT=[r"^health$"])
+class HttpsRedirectTests(SimpleTestCase):
+    """Protects the Render deploy: plain HTTP goes to HTTPS, except the health check."""
+
+    def test_api_redirects_to_https(self):
+        response = self.client.get("/api/v1/categories")
+        self.assertEqual(response.status_code, 301)
+        self.assertTrue(response["Location"].startswith("https://"))
+
+    def test_health_is_not_redirected(self):
+        self.assertEqual(self.client.get("/health").status_code, 200)

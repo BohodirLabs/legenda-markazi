@@ -1,0 +1,36 @@
+# Render Blueprint: the Django API (docs/DEPLOY.md). Free plan.
+# Keys checked against https://render.com/docs/blueprint-spec on 2026-12-19.
+services:
+  - type: web
+    name: legenda-api
+    runtime: python
+    plan: free
+    region: frankfurt # closest Render region to Tashkent; cannot be changed later
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /health
+    # Deploy only after GitHub Actions passes (AGENTS.md: no deploy with failing tests).
+    autoDeployTrigger: checksPass
+    # rootDir changes alone would miss a release that only bumps VERSION.
+    # Paths are relative to the repository root.
+    buildFilter:
+      paths:
+        - backend/**
+        - shared/**
+        - VERSION
+        - render.yaml
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_NUM_PROXIES
+        value: "1"
+      # Asked once, when the Blueprint is created; never stored in git.
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_CORS_ALLOWED_ORIGINS
+        sync: false

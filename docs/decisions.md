@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Render deploy: Blueprint (`render.yaml`), gunicorn + WhiteNoise, migrations and `seed_demo --if-empty` in the build, Frankfurt, deploy only after CI passes
+Why: Render Free has no pre-deploy step and no shell (render.com/docs/free, checked 2026-12-19), so `build.sh` runs collectstatic, migrate and the seed; `--if-empty` keeps admin edits on later deploys. WhiteNoise serves the admin's CSS/JS without a separate static host. `autoDeployTrigger: checksPass` blocks a deploy when GitHub Actions fails (AGENTS.md release rule). Frankfurt is the closest Render region to Tashkent and cannot be changed later. `buildFilter` includes `VERSION`, so a release that only bumps it still redeploys. `check --deploy`: no issues (HSTS subdomains/preload silenced: onrender.com is not our domain). 60 backend tests pass.
+Rejected: Render dashboard setup by hand (not repeatable, not reviewable in git); running migrations at app start (two workers could race; a failed migration would crash-loop instead of failing the build).
+Revisit when: moving to a paid plan (then use preDeployCommand for migrations) or to a custom domain (HSTS includeSubDomains, ALLOWED_HOSTS).
+
+## 2026-12-19 — Rate limit behind Render's proxy: `NUM_PROXIES=1`, verified after deploy
+Why: without it DRF uses the whole X-Forwarded-For header as the client key, which a client can fake to dodge the 120/min limit. Render's docs do not say how X-Forwarded-For is built (searched 2026-12-19), so DEPLOY.md has a test: 125 requests with fake X-Forwarded-For must end in 429.
+Rejected: trusting REMOTE_ADDR (behind the proxy every visitor would share one IP and one limit).
+Revisit when: the post-deploy test shows 200 for all 125 requests (then the proxy count is wrong) or Cloudflare is put in front.
+
 ## 2026-12-19 — Neon password is not reset; the Neon account is deleted after the project (developer's decision, overrides the open TODO)
 Why: developer: the database holds only invented demo data, and the account will be deleted when the work is done. Checked before closing the TODO: the real connection string is in no commit (`git log --all -p`: no Neon host, no `npg_` password) and not in `ai-log/` or `docs/`, so it was never published in the public repo.
 Rejected: resetting the password now (AGENTS.md rule "if a secret was ever committed, rotate it" does not apply: it was never committed).

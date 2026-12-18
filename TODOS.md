@@ -1,13 +1,13 @@
 ## Now
 Phase 4, Stage 2 (0.2.0): site code is done — home, catalog (filters, typo search), store page; CI green up to the home page.
-Next: test deploy — Neon prod branch, Render (Django), Vercel (Next.js), docs/DEPLOY.md; then release 0.2.0.
+Deploy files are ready (render.yaml, build.sh, prod settings, docs/DEPLOY.md). Next: developer creates the accounts, we follow DEPLOY.md, then release 0.2.0.
 Developer: create Render and Vercel accounts (GitHub login); create your own superuser.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
-- [ ] Stage 2: test deploy: Render, Vercel, Neon prod
+- [ ] Stage 2: test deploy: follow docs/DEPLOY.md (Neon prod, Render, Vercel, CORS, superadmin, checks)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -43,3 +43,4 @@ Developer: create Render and Vercel accounts (GitHub login); create your own sup
 - [x] Stage 2: catalog: category/floor/promotion filters, in-browser search, typo search via CORS (0.1.0)
 - [x] Stage 2: store page: promotions, description, photos, products and prices, call/Telegram, 404 (0.1.0)
 - [x] Neon password: not reset, never committed; account deleted after the project (developer, 0.1.0)
+- [x] Stage 2: deploy files: render.yaml, build.sh, gunicorn, WhiteNoise, HTTPS settings, DEPLOY.md with rollback (0.1.0)
