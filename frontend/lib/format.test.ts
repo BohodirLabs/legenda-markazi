@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fill, formatDayMonth, telHref } from "./format";
+import { fill, formatDayMonth, formatPrice, telHref } from "./format";
 
 describe("format", () => {
   it("fills placeholders", () => {
@@ -14,5 +14,11 @@ describe("format", () => {
 
   it("builds a tel: link", () => {
     expect(telHref("+998 71 000 00 01")).toBe("tel:+998710000001");
+  });
+
+  it("groups price thousands with spaces", () => {
+    expect(formatPrice(650000)).toBe("650 000");
+    expect(formatPrice(2400000)).toBe("2 400 000");
+    expect(formatPrice(900)).toBe("900");
   });
 });

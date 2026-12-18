@@ -49,5 +49,24 @@
     "searching": "Ищем…",
     "serverBusy": "Сервер сейчас не ответил. Попробуйте чуть позже.",
     "filters": "Фильтры"
+  },
+  "store": {
+    "back": "Магазины",
+    "hours": "Время работы",
+    "location": "Где находится",
+    "floor": "{floor} этаж",
+    "zone": "зона {zone}",
+    "call": "Позвонить",
+    "telegram": "Telegram",
+    "about": "О магазине",
+    "photos": "Фото",
+    "products": "Товары и цены",
+    "currency": "сум",
+    "unavailable": "Нет в наличии",
+    "promotions": "Акции",
+    "until": "до {date}",
+    "photoAlt": "{name}: фото {n}",
+    "notFound": "Магазин не найден",
+    "notFoundLead": "Магазин закрыт или адрес написан с ошибкой."
   }
 }

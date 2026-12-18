@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Missing store pages: accept HTTP 200 + `noindex` (Next.js streaming behavior), not a true 404
+Why: all 24 store pages (12 stores x 2 languages) are prerendered; an unknown slug streams the shared shell first, so `notFound()` can no longer change the status. Next.js adds `<meta name="robots" content="noindex">` (verified with curl), so search engines do not index it, and the visitor sees the localized 404 page.
+Rejected: checking the slug in `proxy.ts` before rendering (needs an API call on every store request, which wakes the sleeping Render server and slows real store pages).
+Revisit when: an SEO audit flags soft 404s, or the store list becomes available to the proxy without an API call.
+
 ## 2026-12-19 — Catalog typo search: the browser calls Django directly, allowed by CORS (django-cors-headers 4.9.0)
 Why: the catalog filters the prerendered list in the browser; only when nothing matches (e.g. "pasoo") does it ask `GET /api/v1/stores?q=`. A direct call keeps Django's per-IP rate limit (120/min) per visitor. CORS is limited to `/api/`, GET/OPTIONS and the site's own origin (`DJANGO_CORS_ALLOWED_ORIGINS`; localhost:3000 by default). The API address is public anyway, so `NEXT_PUBLIC_API_URL` holds no secret. Checked: OPTIONS from localhost:3000 gets the header, another origin does not (3 tests); in a 360 px emulated browser "pasoo" shows Passo.
 Rejected: a Next.js route handler as a proxy (no CORS needed, but every visitor would reach Django from Vercel's few IPs and share one rate limit, see the 2026-12-18 throttle entry).

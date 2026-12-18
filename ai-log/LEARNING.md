@@ -228,4 +228,4 @@
 - **Nega:** Bu brauzerning himoyasi: begona sayt sizning brauzeringiz nomidan boshqa saytga so'rov yuborib, javobni o'qiy olmasligi uchun. Ruxsat ro'yxati qancha tor bo'lsa, shuncha xavfsiz. `CORS_ALLOW_ALL_ORIGINS = True` ishlaydi, lekin istalgan sayt API ni o'z sahifasidan chaqira oladi.
 - **Muqobil:** Next.js orqali proxy (brauzer faqat o'z saytiga murojaat qiladi, CORS kerak emas). Lekin unda hamma mehmon Django ga Vercel ning bir nechta IP sidan keladi va rate limit hammaga bitta bo'lib qoladi.
 - **Tekshiruv savoli:** `curl` bilan API ni istalgan joydan chaqirish mumkin. Unda CORS nimani himoya qiladi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-19: to'g'ri — brauzerdagi foydalanuvchini himoya qiladi; aniqlik: serverni rate limit va login himoya qiladi, CORS emas)

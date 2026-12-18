@@ -14,3 +14,7 @@ export function formatDayMonth(iso: string, locale: Locale): string {
 
 /** "+998 71 000 00 01" -> "tel:+998710000001". */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+/** 650000 -> "650 000" (spaces between thousands, the way prices are written in Uzbekistan). */
+export const formatPrice = (amount: number) =>
+  String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");

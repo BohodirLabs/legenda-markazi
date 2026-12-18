@@ -49,5 +49,24 @@
     "searching": "Qidirilmoqda…",
     "serverBusy": "Server hozir javob bermadi. Birozdan keyin qayta urinib ko'ring.",
     "filters": "Filtrlar"
+  },
+  "store": {
+    "back": "Do'konlar",
+    "hours": "Ish vaqti",
+    "location": "Joylashuvi",
+    "floor": "{floor}-qavat",
+    "zone": "{zone} zona",
+    "call": "Qo'ng'iroq",
+    "telegram": "Telegram",
+    "about": "Do'kon haqida",
+    "photos": "Suratlar",
+    "products": "Mahsulotlar va narxlar",
+    "currency": "so'm",
+    "unavailable": "Hozir yo'q",
+    "promotions": "Aksiyalar",
+    "until": "{date} gacha",
+    "photoAlt": "{name}: surat {n}",
+    "notFound": "Do'kon topilmadi",
+    "notFoundLead": "Bu do'kon yopilgan yoki manzil noto'g'ri yozilgan."
   }
 }
