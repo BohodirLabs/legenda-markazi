@@ -181,3 +181,11 @@
 - **Muqobil:** `fields = "__all__"`: yozish tez, lekin yangi maydon (masalan maxfiy ma'lumot) avtomatik API ga chiqib ketadi.
 - **Tekshiruv savoli:** `select_related` va `prefetch_related` farqi nima va qaysi biri "qavat → zonalar" uchun kerak?
 - **Holat:** understood (2026-12-18: to'g'ri javob; aniqlik: prefetch ikkinchi alohida so'rov yuboradi)
+
+## 2026-12-18 — Management command va idempotentlik
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `python manage.py seed_demo` buyrug'i yozildi (`mall/management/commands/`). U `update_or_create` ishlatadi, shuning uchun uni necha marta ishga tushirsangiz ham natija bir xil: 12 ta do'kon, dublikatlar yo'q. Hammasi bitta tranzaksiyada (`@transaction.atomic`) bajariladi.
+- **Nega:** Bunday xususiyat **idempotentlik** deyiladi: bir amalni qayta bajarish natijani o'zgartirmaydi. Seed dev, test va prod bazada bir necha marta ishlatiladi; har safar dublikat qo'shsa, demo buziladi. Tranzaksiya o'rtada xato chiqsa yarim to'ldirilgan baza qolmasligini ta'minlaydi. Admin panelda o'zgartirilgan majmua ma'lumoti saqlanib qoladi (faqat yo'q bo'lsa yaratiladi).
+- **Muqobil:** Django fixture (`loaddata demo.json`): oddiy, lekin sanalar qotib qoladi (aksiya "bugundan 14 kun" bo'lolmaydi) va bog'lanishlar (zona → do'kon) ni qo'lda id bilan yozish kerak.
+- **Tekshiruv savoli:** Seed buyrug'i nega `create` emas, `update_or_create` ishlatadi?
+- **Holat:** understood (2026-12-18: to'g'ri; qo'shimcha: mavjud yozuvning `defaults` maydonlari yangilanadi)
