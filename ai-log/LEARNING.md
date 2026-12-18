@@ -173,3 +173,11 @@
 - **Muqobil:** Oddiy `JsonResponse` view lar: API 2–3 ta endpointdan iborat bo'lsa yetadi, lekin bizda 7 ta endpoint, filtrlar va ichma-ich ma'lumot bor.
 - **Tekshiruv savoli:** Nega `/health` bazaga so'rov yubormaydi va buning qanday kamchiligi bor?
 - **Holat:** needs review
+
+## 2026-12-18 — Serializer, Prefetch va assertNumQueries
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `mall/serializers.py` modelni JSON ga aylantiradi. `/api/v1/floors` qavat va zonalarni `prefetch_related(Prefetch("zones", ...select_related("store")))` bilan oladi. Test `assertNumQueries(2)` bilan so'rovlar soni oshmasligini tekshiradi.
+- **Nega:** Serializer API "shartnomasi": qaysi maydonlar tashqariga chiqishini aniq aytadi (masalan `search_text` va `is_hidden` chiqmaydi). `select_related` bitta bog'liq obyektni (zona → do'kon) JOIN bilan oladi. `prefetch_related` esa ko'p bog'liq obyektlarni (qavat → zonalar) ikkinchi so'rov bilan oladi. `assertNumQueries` kelajakda kimdir N+1 ni qaytarib qo'ysa, testni qizil qiladi.
+- **Muqobil:** `fields = "__all__"`: yozish tez, lekin yangi maydon (masalan maxfiy ma'lumot) avtomatik API ga chiqib ketadi.
+- **Tekshiruv savoli:** `select_related` va `prefetch_related` farqi nima va qaysi biri "qavat → zonalar" uchun kerak?
+- **Holat:** needs review

@@ -1,0 +1,11 @@
+from django.urls import path
+
+from . import api
+
+app_name = "api"
+
+urlpatterns = [
+    path("mall", api.MallInfoView.as_view(), name="mall"),
+    path("categories", api.CategoryListView.as_view(), name="categories"),
+    path("floors", api.FloorListView.as_view(), name="floors"),
+]

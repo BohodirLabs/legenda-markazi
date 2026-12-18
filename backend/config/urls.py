@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 
 from .views import health
 
@@ -11,6 +11,7 @@ admin.site.index_title = "Boshqaruv"
 
 urlpatterns = [
     path("health", health, name="health"),
+    path("api/v1/", include("mall.urls")),
     path("admin/", admin.site.urls),
 ]
 

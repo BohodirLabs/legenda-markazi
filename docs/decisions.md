@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — API returns both languages (`*_uz` and `*_ru`) in one response; no ?lang= parameter
+Why: Next.js caches each page once and switches uz/ru on the client; one response per URL keeps one cache entry. The data is small (1 floor, ~12 stores), so the extra language costs a few KB. Paths follow ARCHITECTURE.md section 4 (`/api/v1/...`, no trailing slash).
+Rejected: `?lang=uz|ru` (two cache entries per URL and two calls from the bot); the `Accept-Language` header (caches and CDNs often ignore it).
+Revisit when: content grows to hundreds of stores or a third language is added.
+
 ## 2026-12-18 — GET /health does not touch the database; public API throttled at 120 requests/min per IP
 Why: Render and uptime pings hit /health every few minutes; a DB query would keep Neon awake and burn the free compute hours. The version comes from the repo VERSION file, so it cannot drift. 120/min per anonymous IP is far above one visitor's use (a page makes ~3 calls) but stops a simple scraper or loop from exhausting Neon and Render.
 Rejected: a DB check in /health (honest "DB is up" signal, but costs compute; can be added as a separate /health/db later); no throttling (AGENTS.md requires rate limits on public endpoints).
