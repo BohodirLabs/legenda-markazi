@@ -32,6 +32,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/legenda
       DJANGO_SECRET_KEY: ci-only-not-a-real-key
       DJANGO_DEBUG: "False"
+      # The test client speaks plain HTTP; the redirect itself is tested in config/tests.py.
+      DJANGO_SECURE_SSL_REDIRECT: "False"
 
     defaults:
       run:
