@@ -3,12 +3,35 @@
     "title": "Legenda Mall — магазины, карта и акции",
     "description": "Найдите магазин в торговом центре Legenda Mall: поиск, карта этажа и действующие акции."
   },
-  "brand": { "name": "LEGENDA", "tagline": "торговый центр" },
-  "nav": { "home": "Главная", "stores": "Магазины", "map": "Карта", "promotions": "Акции" },
+  "brand": {
+    "name": "LEGENDA",
+    "tagline": "торговый центр"
+  },
+  "nav": {
+    "home": "Главная",
+    "stores": "Магазины",
+    "map": "Карта",
+    "promotions": "Акции"
+  },
   "home": {
     "welcome": "Добро пожаловать",
-    "lead": "Найдите нужный магазин за несколько секунд: по названию, категории или этажу."
+    "lead": "Найдите нужный магазин за несколько секунд: по названию, категории или этажу.",
+    "hours": "Время работы",
+    "searchLabel": "Поиск магазина",
+    "searchPlaceholder": "Название · латиница / кириллица",
+    "categories": "Категории",
+    "storeCount": "Магазинов: {count}",
+    "promotions": "Акции",
+    "noPromotions": "Сейчас действующих акций нет.",
+    "until": "до {date}",
+    "contacts": "Адрес и контакты",
+    "call": "Позвонить",
+    "telegram": "Telegram",
+    "allStores": "Все магазины"
   },
-  "language": { "label": "Язык", "switchTo": "O'zbekcha" },
+  "language": {
+    "label": "Язык",
+    "switchTo": "O'zbekcha"
+  },
   "demo": "Демо: название и все данные вымышлены."
 }

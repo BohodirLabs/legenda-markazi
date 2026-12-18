@@ -213,3 +213,11 @@
 - **Muqobil:** Brauzerdan to'g'ridan-to'g'ri Django ga so'rov (`useEffect` + `fetch`): oddiyroq ko'rinadi, lekin Render uxlasa sahifa bo'sh turadi, Google bo'sh sahifani ko'radi va CORS kerak bo'ladi.
 - **Tekshiruv savoli:** Nega API manzili `NEXT_PUBLIC_API_URL` emas, `API_URL` deb nomlangan? Agar unga maxfiy kalit qo'shsak va `NEXT_PUBLIC_` qilsak nima bo'ladi?
 - **Holat:** understood (2026-12-19: to'g'ri — `NEXT_PUBLIC_` brauzer kodiga tushadi, `API_URL` serverda qoladi)
+
+## 2026-12-19 — Client Component faqat kerak joyda; GET forma JavaScript siz ishlaydi
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Bosh sahifa Server Component. Faqat ikkita kichik qism `"use client"`: `BottomNav` (hozirgi manzilni bilish kerak, `usePathname`) va `ActiveUntil` (brauzer soatiga qarab tugagan aksiyani yashiradi, `useSyncExternalStore`). Qidiruv oddiy `<form method="get">`: JavaScript yuklanmasa ham `/uz/stores?q=...` ga olib boradi.
+- **Nega:** Client Component kodi brauzerga yuklanadi va telefonni sekinlashtiradi; shuning uchun faqat brauzer kerak bo'lgan joyda ishlatiladi. `useSyncExternalStore` serverda bitta qiymat (aksiya ko'rinadi), brauzerda boshqasini (vaqt o'tdimi?) beradi va React "hydration" xatosisiz almashtiradi. Oddiy HTML forma — "progressive enhancement": sekin internetda ham ishlaydi.
+- **Muqobil:** Butun sahifani `"use client"` qilish (React da odatiy, lekin ko'p JavaScript, SEO yomonroq); qidiruvni `onSubmit` + `router.push` bilan qilish (JS yuklanmaguncha ishlamaydi).
+- **Tekshiruv savoli:** Nega `BottomNav` Client Component, bosh sahifaning o'zi esa Server Component?
+- **Holat:** needs review

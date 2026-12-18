@@ -1,6 +1,6 @@
 ## Now
-Phase 4: Stage 1 released as 0.1.0 (backend, read API, seed_demo, CI green).
-Next: Stage 2 — Next.js site and the first test deploy (0.2.0).
+Phase 4, Stage 2 — Site and test deploy (0.2.0): Next.js skeleton, API client, TS transliteration and the home page are done.
+Next: catalog page (filters + in-browser search), then store page, then deploy to Render + Vercel.
 Developer: reset the Neon password, create your own superuser.
 
 ## Open
@@ -8,6 +8,9 @@ Developer: reset the Neon password, create your own superuser.
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
+- [ ] Stage 2: catalog page with category/floor filters and in-browser search
+- [ ] Stage 2: store page (photos, products, phone, Telegram)
+- [ ] Stage 2: test deploy: Render, Vercel, Neon prod
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -37,3 +40,6 @@ Developer: reset the Neon password, create your own superuser.
 - [x] Stage 1: seed_demo command, 1 floor, 12 invented stores, 54 tests (0.1.0)
 - [x] Stage 1: tests on GitHub Actions, first run green (0.1.0)
 - [x] Stage 1 released: backend foundation (0.1.0)
+- [x] Stage 2: Next.js skeleton, uz/ru routes, design tokens (0.1.0)
+- [x] Stage 2: API client, TS transliteration, shared tests (0.1.0)
+- [x] Stage 2: home page: hours, search, categories, promotions, contacts (0.1.0)

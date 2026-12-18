@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { BottomNav } from "@/components/BottomNav";
+import { BagIcon, HomeIcon, TagIcon } from "@/components/icons";
 import { getDictionary, getLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -22,9 +24,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/[locale]">) {
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
+  // The map tab is added in Stage 3, when the map page exists.
+  const nav = [
+    { href: `/${locale}`, label: t.nav.home, icon: <HomeIcon />, exact: true },
+    { href: `/${locale}/stores`, label: t.nav.stores, icon: <BagIcon /> },
+    { href: `/${locale}#promotions`, label: t.nav.promotions, icon: <TagIcon />, exact: true },
+  ];
   return (
-    <html lang={await getLocale()} className={`${cormorant.variable} ${jost.variable} antialiased`}>
-      <body className="min-h-dvh font-sans">{children}</body>
+    <html lang={locale} className={`${cormorant.variable} ${jost.variable} antialiased`}>
+      <body className="min-h-dvh font-sans">
+        {children}
+        <BottomNav items={nav} />
+      </body>
     </html>
   );
 }

@@ -57,11 +57,38 @@ jobs:
 
   frontend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
+    # The site is prerendered at build time from the real API, so this job
+    # starts Django with the demo data first. It also checks that the API and
+    # the site agree (an end-to-end check).
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: legenda
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/legenda
+      DJANGO_SECRET_KEY: ci-only-not-a-real-key
+      DJANGO_DEBUG: "False"
+      API_URL: http://127.0.0.1:8000
+
     steps:
       - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
 
       - uses: actions/setup-node@v5
         with:
@@ -69,16 +96,30 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
+      - name: Start the API with demo data
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python manage.py migrate --noinput
+          python manage.py seed_demo
+          python manage.py runserver 127.0.0.1:8000 --noreload &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 1; done
+          echo "API did not start" && exit 1
+
       - name: Install dependencies
+        working-directory: frontend
         run: npm ci
 
       - name: Lint
+        working-directory: frontend
         run: npm run lint
 
       # Includes shared/translit-cases.json: must agree with the Python tests.
       - name: Unit tests
+        working-directory: frontend
         run: npm test
 
-      # The build also type-checks and prerenders /uz and /ru.
+      # Type-checks and prerenders /uz and /ru from the API.
       - name: Build
+        working-directory: frontend
         run: npm run build

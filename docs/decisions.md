@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — CI builds the site against a real Django API with demo data
+Why: pages are prerendered at build time from the API (`use cache`), so `next build` needs a running API. The frontend job starts postgres:18, runs `migrate` + `seed_demo` + `runserver`, waits for `/health`, then lints, tests and builds. This also catches a mismatch between the API shape and the site before deploy.
+Rejected: mocking the API in CI (faster, but a renamed API field would pass CI and break the live site); making data pages fully dynamic (no prerender, so the site would wait for a sleeping Render server).
+Revisit when: the build needs data that the demo seed does not create, or CI time grows past a few minutes.
+
 ## 2026-12-19 — Site data cache: refresh after 1 hour in the background, keep the old copy up to 30 days
 Why: Render Free sleeps after 15 minutes and wakes in ~1 minute (ARCHITECTURE 5.1). With the built-in `hours` profile (expire 1 day) the first visitor after a quiet day would wait for the API. `cacheLife({ stale: 300, revalidate: 3600, expire: 30 days })` always serves a saved copy and refreshes it behind the scenes; a failed refresh throws, so an error is never cached over good data. Tags (`stores`, `store:<slug>`, ...) let Django refresh one store at once in Stage 4.
 Rejected: no cache / `fetch` on every request (blank page while Render wakes); the `max` profile (30-day revalidate: an edited price would show only after the Stage 4 webhook, with no hourly safety net).
