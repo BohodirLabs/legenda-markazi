@@ -165,3 +165,11 @@
 - **Muqobil:** Full-text search (uzun matnlar uchun yaxshi, lekin nomdagi xatoni kechirmaydi); Meilisearch kabi alohida qidiruv serveri (minglab yozuvda kuchli, bizga ortiqcha xizmat).
 - **Tekshiruv savoli:** Nega "Адидас" va "adidaz" ikkalasi ham "Adidas" ni topadi, lekin "televizor" hech narsani topmaydi?
 - **Holat:** needs review
+
+## 2026-12-18 — Django REST Framework, /health va rate limit
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `djangorestframework` qo'shildi. `/health` oddiy Django view: bazaga murojaat qilmaydi, `{"status": "ok", "version": ...}` qaytaradi. API uchun `AnonRateThrottle` bor: bitta IP dan daqiqasiga 120 ta so'rov.
+- **Nega:** DRF modelni JSON ga aylantirishni (serializer), sahifalash va throttling ni tayyor beradi. `/health` ni Render har bir necha daqiqada tekshiradi. Agar u bazaga so'rov yuborsa, Neon hech qachon "uxlamaydi" va bepul soatlar tugaydi. Rate limit esa bitta odam yoki skript serverni so'rovlar bilan to'ldirib yuborishiga yo'l qo'ymaydi.
+- **Muqobil:** Oddiy `JsonResponse` view lar: API 2–3 ta endpointdan iborat bo'lsa yetadi, lekin bizda 7 ta endpoint, filtrlar va ichma-ich ma'lumot bor.
+- **Tekshiruv savoli:** Nega `/health` bazaga so'rov yubormaydi va buning qanday kamchiligi bor?
+- **Holat:** needs review

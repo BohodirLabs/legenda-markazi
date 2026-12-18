@@ -53,10 +53,15 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.postgres",  # trigram search (pg_trgm)
+    "rest_framework",  # read API for the website and the bot
     # Project apps
     "accounts",
     "mall",
 ]
+
+# App version, shown by GET /health. VERSION in the repo root is the single source.
+_version_file = REPO_DIR / "VERSION"
+APP_VERSION = _version_file.read_text(encoding="utf-8").strip() if _version_file.exists() else "unknown"
 
 # Custom user model (accounts.User). Must be set before the first migration.
 AUTH_USER_MODEL = "accounts.User"
@@ -142,3 +147,15 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# REST API (Django REST Framework): public, read-only.
+# The browsable HTML API is only on in DEBUG; production returns JSON only.
+# Anonymous requests are rate limited per IP (AGENTS.md: rate limit public endpoints).
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"]
+    + (["rest_framework.renderers.BrowsableAPIRenderer"] if DEBUG else []),
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
+    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
+    "DEFAULT_THROTTLE_RATES": {"anon": "120/min"},
+}

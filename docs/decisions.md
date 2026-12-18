@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — GET /health does not touch the database; public API throttled at 120 requests/min per IP
+Why: Render and uptime pings hit /health every few minutes; a DB query would keep Neon awake and burn the free compute hours. The version comes from the repo VERSION file, so it cannot drift. 120/min per anonymous IP is far above one visitor's use (a page makes ~3 calls) but stops a simple scraper or loop from exhausting Neon and Render.
+Rejected: a DB check in /health (honest "DB is up" signal, but costs compute; can be added as a separate /health/db later); no throttling (AGENTS.md requires rate limits on public endpoints).
+Revisit when: Next.js server-side calls all come from one Render/Vercel IP and hit the limit; then exempt that IP or use a key for the site.
+
 ## 2026-12-18 — Search: normalize to Uzbek Latin, then substring match or pg_trgm word similarity >= 0.4
 Why: Uzbek Latin is the site's main script, so Cyrillic is mapped to it (ў->o, қ->q, х->x, apostrophes dropped: "Ўзбекистон" = "O'zbekiston" = "ozbekiston"). Measured word_similarity: one-letter typos 0.56-0.71 ("adidaz", "addidas", "zarra"), unrelated words 0.00, so 0.4 separates them. 30 tests pass.
 Rejected: Russian-style transliteration (х->kh, ж->zh; does not match how Uzbek Latin writes the same words); PostgreSQL full-text search (made for long texts and word stems, not short names with typos); Meilisearch/Elasticsearch (another service to host for 12-50 stores).
