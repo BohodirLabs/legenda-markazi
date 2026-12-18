@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Catalog typo search: the browser calls Django directly, allowed by CORS (django-cors-headers 4.9.0)
+Why: the catalog filters the prerendered list in the browser; only when nothing matches (e.g. "pasoo") does it ask `GET /api/v1/stores?q=`. A direct call keeps Django's per-IP rate limit (120/min) per visitor. CORS is limited to `/api/`, GET/OPTIONS and the site's own origin (`DJANGO_CORS_ALLOWED_ORIGINS`; localhost:3000 by default). The API address is public anyway, so `NEXT_PUBLIC_API_URL` holds no secret. Checked: OPTIONS from localhost:3000 gets the header, another origin does not (3 tests); in a 360 px emulated browser "pasoo" shows Passo.
+Rejected: a Next.js route handler as a proxy (no CORS needed, but every visitor would reach Django from Vercel's few IPs and share one rate limit, see the 2026-12-18 throttle entry).
+Revisit when: the API needs a secret key, or the site and API move under one domain.
+
 ## 2026-12-19 — CI builds the site against a real Django API with demo data
 Why: pages are prerendered at build time from the API (`use cache`), so `next build` needs a running API. The frontend job starts postgres:18, runs `migrate` + `seed_demo` + `runserver`, waits for `/health`, then lints, tests and builds. This also catches a mismatch between the API shape and the site before deploy.
 Rejected: mocking the API in CI (faster, but a renamed API field would pass CI and break the live site); making data pages fully dynamic (no prerender, so the site would wait for a sleeping Render server).

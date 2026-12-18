@@ -33,5 +33,21 @@
     "label": "Til",
     "switchTo": "Русский"
   },
-  "demo": "Demo: nom va barcha ma'lumotlar o'ylab topilgan."
+  "demo": "Demo: nom va barcha ma'lumotlar o'ylab topilgan.",
+  "catalog": {
+    "title": "Do'konlar",
+    "searchLabel": "Do'kon qidirish",
+    "searchPlaceholder": "Do'kon nomi · lotin / кирилл",
+    "allFloors": "Barcha qavatlar",
+    "allCategories": "Barchasi",
+    "withPromotions": "Aksiyalar",
+    "count": "{count} ta do'kon",
+    "floor": "{floor}-qavat",
+    "nothing": "Hech narsa topilmadi.",
+    "reset": "Filtrlarni tozalash",
+    "didYouMean": "Balki shuni qidirgandirsiz:",
+    "searching": "Qidirilmoqda…",
+    "serverBusy": "Server hozir javob bermadi. Birozdan keyin qayta urinib ko'ring.",
+    "filters": "Filtrlar"
+  }
 }

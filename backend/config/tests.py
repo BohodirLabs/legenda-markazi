@@ -13,3 +13,26 @@ class HealthTests(SimpleTestCase):
 
     def test_health_rejects_post(self):
         self.assertEqual(self.client.post("/health").status_code, 405)
+
+
+class CorsTests(SimpleTestCase):
+    """Protects the typo search: the site may call the API from a browser, other sites may not."""
+
+    def test_health_has_no_cors_header(self):
+        response = self.client.get("/health", headers={"Origin": "http://localhost:3000"})
+        # /health is outside /api/, so no CORS header there.
+        self.assertNotIn("access-control-allow-origin", response.headers)
+
+    def test_api_allows_the_site(self):
+        response = self.client.options(
+            "/api/v1/categories",
+            headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "GET"},
+        )
+        self.assertEqual(response.headers.get("access-control-allow-origin"), "http://localhost:3000")
+
+    def test_api_refuses_other_sites(self):
+        response = self.client.options(
+            "/api/v1/categories",
+            headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"},
+        )
+        self.assertNotIn("access-control-allow-origin", response.headers)

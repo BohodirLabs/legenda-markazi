@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-19 — A headless screenshot with `--virtual-time-budget` showed the typo search stuck on "Searching…": virtual time does not wait for a real network answer → Rule: check network-driven UI with a real wait (CDP script: navigate, sleep, read innerText), not with virtual time.
 - 2026-12-19 — create-next-app's own `.gitignore` has `.env*`, which silently hid `frontend/.env.example` from git → Rule: after scaffolding a tool, run `git status` and check that every new `.env.example` is listed.
 - 2026-12-18 — AI wrote guessed times in the session journal (00:05 instead of the real 23:13) → Rule: take the time from `date` or the raw log, never estimate it.
 - 2026-12-17 — Django tests failed at teardown through Neon's "-pooler" host: PgBouncer kept a connection to the test database → Rule: run local work and tests on the direct (non-pooler) host.

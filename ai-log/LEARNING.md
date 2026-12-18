@@ -220,4 +220,12 @@
 - **Nega:** Client Component kodi brauzerga yuklanadi va telefonni sekinlashtiradi; shuning uchun faqat brauzer kerak bo'lgan joyda ishlatiladi. `useSyncExternalStore` serverda bitta qiymat (aksiya ko'rinadi), brauzerda boshqasini (vaqt o'tdimi?) beradi va React "hydration" xatosisiz almashtiradi. Oddiy HTML forma — "progressive enhancement": sekin internetda ham ishlaydi.
 - **Muqobil:** Butun sahifani `"use client"` qilish (React da odatiy, lekin ko'p JavaScript, SEO yomonroq); qidiruvni `onSubmit` + `router.push` bilan qilish (JS yuklanmaguncha ishlamaydi).
 - **Tekshiruv savoli:** Nega `BottomNav` Client Component, bosh sahifaning o'zi esa Server Component?
+- **Holat:** understood (2026-12-19: to'g'ri; aniqlik: BottomNav brauzerdagi `usePathname` uchun client bo'lishi shart, shuning uchun client qismi kichik saqlanadi)
+
+## 2026-12-19 — CORS (Cross-Origin Resource Sharing)
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Sayt (`localhost:3000`, keyin Vercel) va API (`127.0.0.1:8000`, keyin Render) — har xil "origin". Brauzer boshqa origin ga JavaScript so'rovini faqat server ruxsat bersa bajaradi. `django-cors-headers` faqat `/api/` uchun, faqat GET va faqat bizning sayt manziliga ruxsat beradi.
+- **Nega:** Bu brauzerning himoyasi: begona sayt sizning brauzeringiz nomidan boshqa saytga so'rov yuborib, javobni o'qiy olmasligi uchun. Ruxsat ro'yxati qancha tor bo'lsa, shuncha xavfsiz. `CORS_ALLOW_ALL_ORIGINS = True` ishlaydi, lekin istalgan sayt API ni o'z sahifasidan chaqira oladi.
+- **Muqobil:** Next.js orqali proxy (brauzer faqat o'z saytiga murojaat qiladi, CORS kerak emas). Lekin unda hamma mehmon Django ga Vercel ning bir nechta IP sidan keladi va rate limit hammaga bitta bo'lib qoladi.
+- **Tekshiruv savoli:** `curl` bilan API ni istalgan joydan chaqirish mumkin. Unda CORS nimani himoya qiladi?
 - **Holat:** needs review

@@ -33,5 +33,21 @@
     "label": "Язык",
     "switchTo": "O'zbekcha"
   },
-  "demo": "Демо: название и все данные вымышлены."
+  "demo": "Демо: название и все данные вымышлены.",
+  "catalog": {
+    "title": "Магазины",
+    "searchLabel": "Поиск магазина",
+    "searchPlaceholder": "Название · латиница / кириллица",
+    "allFloors": "Все этажи",
+    "allCategories": "Все",
+    "withPromotions": "Акции",
+    "count": "Магазинов: {count}",
+    "floor": "{floor} этаж",
+    "nothing": "Ничего не найдено.",
+    "reset": "Сбросить фильтры",
+    "didYouMean": "Возможно, вы искали:",
+    "searching": "Ищем…",
+    "serverBusy": "Сервер сейчас не ответил. Попробуйте чуть позже.",
+    "filters": "Фильтры"
+  }
 }
