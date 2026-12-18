@@ -191,7 +191,8 @@ CORS_ALLOW_METHODS = ["GET", "OPTIONS"]
 # forwards plain HTTP, telling Django the original scheme in X-Forwarded-Proto.
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SECURE_SSL_REDIRECT = True
+    # On by default; CI turns it off because its local API has no TLS.
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", "True")
     SECURE_REDIRECT_EXEMPT = [r"^health$"]  # Render's health check calls plain HTTP
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

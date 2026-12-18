@@ -79,6 +79,8 @@ jobs:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/legenda
       DJANGO_SECRET_KEY: ci-only-not-a-real-key
       DJANGO_DEBUG: "False"
+      # The local API has no HTTPS; production keeps the redirect on.
+      DJANGO_SECURE_SSL_REDIRECT: "False"
       API_URL: http://127.0.0.1:8000
 
     steps:
