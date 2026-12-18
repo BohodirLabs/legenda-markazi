@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — CI tests run on GitHub Actions against a throwaway postgres:18 service, not Neon
+Why: a service container is created and dropped for each run, needs no secret in GitHub, and keeps CI from touching Neon's compute hours. Locally the 4 seed tests took 188 s against Neon over the internet; a local container removes that network delay. Postgres 18 and Python 3.14 match Neon dev and the local venv. `makemigrations --check` fails the run if a model change has no migration.
+Rejected: a Neon "ci" branch (needs a DATABASE_URL secret in GitHub and uses free compute hours); SQLite in CI (no pg_trgm, so the search tests could not run).
+Revisit when: tests need Neon-only features, or the deploy pipeline (Stage 2) should block on this check.
+
 ## 2026-12-18 — Store list has no pagination and includes `search_text`
 Why: the demo has ~12 stores (~3 KB of JSON); the site loads the whole list once and searches it in the browser (ARCHITECTURE 5.2). Sending the server-built `search_text` means the browser only normalizes the query, so Python stays the single place that builds a store's search text. `?q=` empty means "no search", not "no results".
 Rejected: page-number pagination (the browser search would see only one page); sending `keywords` and rebuilding the text in TypeScript (a second copy of the logic that could drift).

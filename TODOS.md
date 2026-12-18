@@ -1,11 +1,11 @@
 ## Now
 Phase 4, Stage 1 — Backend foundation (0.1.0): models, admin, search, read API (7 endpoints, /health) and seed_demo are done; 54 tests pass.
-Next: tests in GitHub Actions, then release 0.1.0 (README run steps, CHANGELOG, tag).
+GitHub Actions workflow written; it runs after the next push. Next: see it green, then release 0.1.0 (README run steps, CHANGELOG, tag).
 Developer: reset the Neon password, create your own superuser, push when ready.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: tests in GitHub Actions
+- [ ] Stage 1: push and see the GitHub Actions tests pass
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name

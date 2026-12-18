@@ -189,3 +189,11 @@
 - **Muqobil:** Django fixture (`loaddata demo.json`): oddiy, lekin sanalar qotib qoladi (aksiya "bugundan 14 kun" bo'lolmaydi) va bog'lanishlar (zona → do'kon) ni qo'lda id bilan yozish kerak.
 - **Tekshiruv savoli:** Seed buyrug'i nega `create` emas, `update_or_create` ishlatadi?
 - **Holat:** understood (2026-12-18: to'g'ri; qo'shimcha: mavjud yozuvning `defaults` maydonlari yangilanadi)
+
+## 2026-12-18 — CI (Continuous Integration) va GitHub Actions
+- **Faza / stage:** 4 (Stage 1)
+- **Qaror / vaziyat:** `.github/workflows/tests.yml`: har push va pull request da GitHub o'z serverida Postgres 18 ni ishga tushiradi, kutubxonalarni o'rnatadi, migratsiya unutilmaganini tekshiradi va 54 ta testni ishlatadi.
+- **Nega:** CI "mening kompyuterimda ishlayapti" muammosini yo'q qiladi: testlar toza muhitda, har safar avtomatik o'tadi. Qizil belgi = kod buzilgan, merge va deploy qilinmaydi. Vaqtinchalik baza (service container) maxfiy kalit talab qilmaydi va Neon ga tegmaydi.
+- **Muqobil:** Testlarni faqat qo'lda ishga tushirish: unutiladi. Neon da alohida CI bazasi: haqiqiyroq, lekin GitHub ga maxfiy kalit berish va bepul soatlarni sarflash kerak.
+- **Tekshiruv savoli:** Nega CI dagi `DJANGO_SECRET_KEY` ni ochiq yozish mumkin, lekin `.env` dagisini yo'q?
+- **Holat:** needs review
