@@ -8,7 +8,9 @@ services:
     region: frankfurt # closest Render region to Tashkent; cannot be changed later
     rootDir: backend
     buildCommand: ./build.sh
-    startCommand: gunicorn config.wsgi:application
+    # One process, 4 threads: the rate limit counter (in-process cache) is then
+    # shared by all requests. Measured 2026-12-19: 3 workers let ~350/min through.
+    startCommand: gunicorn config.wsgi:application --workers 1 --threads 4
     healthCheckPath: /health
     # Deploy only after GitHub Actions passes (AGENTS.md: no deploy with failing tests).
     autoDeployTrigger: checksPass

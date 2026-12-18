@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — gunicorn on Render: 1 worker x 4 threads, so the 120/min rate limit is real
+Why: measured on the live API (https://legenda-api.onrender.com): with Render's default workers, 600 parallel requests got 347 x 200 before 429s started, i.e. ~120 x 3 workers, because DRF's throttle counts in each process's own memory (LocMemCache). With fake X-Forwarded-For on every request: 301 x 200 / 299 x 429, so `NUM_PROXIES=1` is right and spoofing does not help. Threads share one process and one counter; the free instance (512 MB) also fits one process better.
+Rejected: DatabaseCache or Redis for the counter (shared across processes, but an extra DB write per request on Neon Free, or another service); lowering the rate to 40/min per worker (requests are not spread evenly, so the real limit would be unpredictable).
+Revisit when: one process cannot keep up (paid plan with more CPU), then move the throttle cache to Redis/Key Value.
+
 ## 2026-12-19 — Render deploy: Blueprint (`render.yaml`), gunicorn + WhiteNoise, migrations and `seed_demo --if-empty` in the build, Frankfurt, deploy only after CI passes
 Why: Render Free has no pre-deploy step and no shell (render.com/docs/free, checked 2026-12-19), so `build.sh` runs collectstatic, migrate and the seed; `--if-empty` keeps admin edits on later deploys. WhiteNoise serves the admin's CSS/JS without a separate static host. `autoDeployTrigger: checksPass` blocks a deploy when GitHub Actions fails (AGENTS.md release rule). Frankfurt is the closest Render region to Tashkent and cannot be changed later. `buildFilter` includes `VERSION`, so a release that only bumps it still redeploys. `check --deploy`: no issues (HSTS subdomains/preload silenced: onrender.com is not our domain). 60 backend tests pass.
 Rejected: Render dashboard setup by hand (not repeatable, not reviewable in git); running migrations at app start (two workers could race; a failed migration would crash-loop instead of failing the build).

@@ -4,7 +4,7 @@
 > Holat: **sinov deploy (Stage 2) tayyorlanmoqda**, hali jonli emas. Render hujjatlari 2026-12-19 da tekshirildi.
 
 - **Jonli havola:** — (deploydan keyin yoziladi)
-- **API:** — (`https://legenda-api.onrender.com` ko'rinishida)
+- **API:** https://legenda-api.onrender.com (2026-12-19 dan)
 - **Hosting:** Render Free (Django API) · Vercel Hobby (Next.js sayt) · Neon Free (PostgreSQL, `prod` branch). Narx: $0.
 - **Environment o'zgaruvchilar:** `.env.example` va `frontend/.env.example` da. Haqiqiy qiymatlar faqat Render va Vercel sozlamalarida turadi, git ga yozilmaydi.
 
@@ -77,7 +77,12 @@ $env:DATABASE_URL = "<Neon prod satri>"; .venv/Scripts/python manage.py createsu
 ```bash
 for i in $(seq 1 125); do curl -s -o /dev/null -w "%{http_code} " -H "X-Forwarded-For: 10.0.0.$i" https://<api>/api/v1/categories; done
 ```
-Oxirida `429` chiqishi kerak. Hammasi `200` bo'lsa, soxta sarlavha limitni aylanib o'tyapti: `DJANGO_NUM_PROXIES` ni tekshiring (decisions.md).
+Oxirida `429` chiqishi kerak. Ketma-ket so'rovlar 60 soniyadan uzoq cho'zilsa limit oynasi yangilanadi, shuning uchun parallel yuboring:
+
+```bash
+seq 1 200 | xargs -P 15 -I{} sh -c 'curl -s -o /dev/null -w "%{http_code}\n" -H "X-Forwarded-For: 10.9.0.$(({}%250))" https://<api>/api/v1/categories' | sort | uniq -c
+```
+Kutilgan: ~120 ta `200`, qolgani `429`. Hammasi `200` bo'lsa: `DJANGO_NUM_PROXIES` yoki gunicorn worker soni noto'g'ri (decisions.md, 2026-12-19).
 
 ## Yangi versiya chiqarish
 
