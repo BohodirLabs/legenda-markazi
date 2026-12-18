@@ -196,4 +196,4 @@
 - **Nega:** CI "mening kompyuterimda ishlayapti" muammosini yo'q qiladi: testlar toza muhitda, har safar avtomatik o'tadi. Qizil belgi = kod buzilgan, merge va deploy qilinmaydi. Vaqtinchalik baza (service container) maxfiy kalit talab qilmaydi va Neon ga tegmaydi.
 - **Muqobil:** Testlarni faqat qo'lda ishga tushirish: unutiladi. Neon da alohida CI bazasi: haqiqiyroq, lekin GitHub ga maxfiy kalit berish va bepul soatlarni sarflash kerak.
 - **Tekshiruv savoli:** Nega CI dagi `DJANGO_SECRET_KEY` ni ochiq yozish mumkin, lekin `.env` dagisini yo'q?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-18: to'g'ri — CI kaliti vaqtinchalik soxta muhit uchun, `.env` da haqiqiy ma'lumot)

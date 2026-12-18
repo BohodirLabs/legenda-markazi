@@ -24,21 +24,22 @@
 Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi · VERSION, CHANGELOG, TODOS yangilandi · git tag · dasturchi 1–2 savolga javob berdi.
 
 ## Stage 1 — Backend asosi · 0.1.0
+**Holat:** tugadi, 0.1.0 (2026-12-18).
 **Maqsad:** demo ma'lumot bazada turadi, admin panelda tahrirlanadi va API orqali o'qiladi.
 **Vazifalar:**
-- [ ] Neon hisobi va `dev` bazasi
-- [ ] Django loyihasi, `.env` va `.env.example`
-- [ ] `User` modeli va 4 ta rol (birinchi migratsiyadan oldin)
-- [ ] Modellar: majmua, qavat, zona, kategoriya, do'kon, rasm, mahsulot, aksiya
-- [ ] Admin panel
-- [ ] Transliteratsiya, `search_text`, `pg_trgm` qidiruv
-- [ ] O'qish API si va `/health`
-- [ ] `seed_demo` buyrug'i: 1 qavat, 12 ta o'ylab topilgan do'kon (uz/ru)
-- [ ] GitHub Actions da testlar
+- [x] Neon hisobi va `dev` bazasi
+- [x] Django loyihasi, `.env` va `.env.example`
+- [x] `User` modeli va 4 ta rol (birinchi migratsiyadan oldin)
+- [x] Modellar: majmua, qavat, zona, kategoriya, do'kon, rasm, mahsulot, aksiya
+- [x] Admin panel
+- [x] Transliteratsiya, `search_text`, `pg_trgm` qidiruv
+- [x] O'qish API si va `/health`
+- [x] `seed_demo` buyrug'i: 1 qavat, 12 ta o'ylab topilgan do'kon (uz/ru)
+- [x] GitHub Actions da testlar
 
 **Tayyor:**
-- [ ] Bitta do'kon lotin, kirill va bitta xato harf bilan yozilganda ham topiladi (test)
-- [ ] Muddati o'tgan aksiya va yashirilgan do'kon API da chiqmaydi (test)
+- [x] Bitta do'kon lotin, kirill va bitta xato harf bilan yozilganda ham topiladi (test)
+- [x] Muddati o'tgan aksiya va yashirilgan do'kon API da chiqmaydi (test)
 
 ## Stage 2 — Sayt va sinov deploy · 0.2.0
 **Maqsad:** mehmon telefonda do'konni topib, kartochkasini ko'radi.

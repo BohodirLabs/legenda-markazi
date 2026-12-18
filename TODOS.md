@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): models, admin, search, read API (7 endpoints, /health) and seed_demo are done; 54 tests pass.
-GitHub Actions workflow written; it runs after the next push. Next: see it green, then release 0.1.0 (README run steps, CHANGELOG, tag).
-Developer: reset the Neon password, create your own superuser, push when ready.
+Phase 4: Stage 1 released as 0.1.0 (backend, read API, seed_demo, CI green).
+Next: Stage 2 — Next.js site and the first test deploy (0.2.0).
+Developer: reset the Neon password, create your own superuser.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: push and see the GitHub Actions tests pass
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -34,5 +33,7 @@ Developer: reset the Neon password, create your own superuser, push when ready.
 - [x] Stage 1: mall models, User.store link, 17 tests (0.0.0)
 - [x] Stage 1: admin panel for mall models, 21 tests (0.0.0)
 - [x] Stage 1: transliteration, search_text, pg_trgm search, 30 tests (0.0.0)
-- [x] Stage 1: read API (DRF) and /health, 50 tests (0.0.0)
-- [x] Stage 1: seed_demo command, 1 floor, 12 invented stores, 54 tests (0.0.0)
+- [x] Stage 1: read API (DRF) and /health, 50 tests (0.1.0)
+- [x] Stage 1: seed_demo command, 1 floor, 12 invented stores, 54 tests (0.1.0)
+- [x] Stage 1: tests on GitHub Actions, first run green (0.1.0)
+- [x] Stage 1 released: backend foundation (0.1.0)

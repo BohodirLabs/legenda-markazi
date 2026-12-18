@@ -2,10 +2,11 @@
 
 <p align="center">
   Savdo majmuasi uchun raqamli portal: xaridor kerakli do'konni sayt, xarita yoki Telegram bot orqali tez topadi.<br>
-  <sub>Versiya 0.0.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
+  <sub>Versiya 0.1.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
 </p>
 
-> **Hozirgi holat:** rejalashtirish tugadi, kod hali yozilmagan va jonli havola yo'q.
+> **Hozirgi holat (0.1.0):** backend tayyor: ma'lumotlar bazasi, admin panel, qidiruv va o'qish API si.
+> Sayt (Next.js) va jonli havola hali yo'q, ular 0.2.0 da.
 > «Legenda Mall» o'ylab topilgan nom, loyihadagi barcha ma'lumot demo.
 
 ---
@@ -41,9 +42,38 @@ Sayt ikki tilda bo'ladi: o'zbek (lotin) va rus. Dizayn eskizlari: [docs/design](
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Ishga tushirish
+## Ishga tushirish (backend)
 
-Hozircha ishga tushiradigan kod yo'q. Yo'riqnoma 0.1.0 versiya bilan qo'shiladi.
+Kerak: Python 3.14, PostgreSQL 18 bazasi ([Neon](https://neon.tech) bepul rejasi yetadi; `pg_trgm` kengaytmasi migratsiya bilan yoqiladi).
+
+```bash
+git clone https://github.com/BohodirLabs/legenda-markazi.git
+cd legenda-markazi
+cp .env.example .env          # DATABASE_URL, DJANGO_SECRET_KEY, DJANGO_DEBUG=True ni to'ldiring
+
+cd backend
+python -m venv .venv
+.venv/Scripts/activate        # Windows; macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+python manage.py migrate
+python manage.py seed_demo        # demo: 1 qavat, 12 do'kon, 3 aksiya (qayta ishga tushirsa bo'ladi)
+python manage.py createsuperuser  # admin panel uchun
+python manage.py runserver
+```
+
+Keyin oching:
+
+| Manzil | Nima |
+|---|---|
+| http://127.0.0.1:8000/admin/ | Admin panel |
+| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.1.0"}` |
+| http://127.0.0.1:8000/api/v1/stores?q=pasoo | Do'kon qidiruvi (lotin, kirill, xato harf bilan) |
+
+API manzillari: `mall`, `categories`, `floors`, `stores` (`?q=&category=&floor=`), `stores/<slug>`, `promotions`;
+hammasi `/api/v1/` ostida, faqat o'qish uchun. Batafsil: [ARCHITECTURE.md, 4-bo'lim](docs/ARCHITECTURE.md).
+
+**Testlar:** `python manage.py test` (54 ta). Har push da GitHub Actions ham ishga tushiradi.
 
 ## Hujjatlar
 
