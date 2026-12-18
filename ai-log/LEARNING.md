@@ -205,3 +205,11 @@
 - **Muqobil:** next-intl kutubxonasi (ko'p funksiya, lekin yana bitta bog'liqlik) yoki tilni cookie da saqlash (manzil bitta bo'ladi, Google ikki tilni alohida ko'rmaydi).
 - **Tekshiruv savoli:** Server Component bilan Client Component ning farqi nima va nega tarjima matnlari serverda o'qiladi?
 - **Holat:** needs review
+
+## 2026-12-19 — `"use cache"`, `server-only` va maxfiy bo'lmagan env o'zgaruvchilar
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** `frontend/lib/api.ts` dagi har funksiya `"use cache"` bilan belgilangan: natija keshda saqlanadi, 1 soatdan keyin fonda yangilanadi, 30 kungacha o'chmaydi. Fayl boshida `import "server-only"`: uni brauzer kodiga qo'shib bo'lmaydi. API manzili `API_URL` (prefikssiz), `NEXT_PUBLIC_API_URL` emas.
+- **Nega:** Kesh mehmonga darhol javob beradi, Render uxlasa ham. `NEXT_PUBLIC_` bilan boshlangan o'zgaruvchi brauzerga yuboriladi va hamma ko'radi; serverda qoladigan qiymatlar uchun prefiks qo'yilmaydi. `server-only` xato bilan "bu kod brauzerga tushib qolmasin" degan qoidani avtomatik tekshiradi.
+- **Muqobil:** Brauzerdan to'g'ridan-to'g'ri Django ga so'rov (`useEffect` + `fetch`): oddiyroq ko'rinadi, lekin Render uxlasa sahifa bo'sh turadi, Google bo'sh sahifani ko'radi va CORS kerak bo'ladi.
+- **Tekshiruv savoli:** Nega API manzili `NEXT_PUBLIC_API_URL` emas, `API_URL` deb nomlangan? Agar unga maxfiy kalit qo'shsak va `NEXT_PUBLIC_` qilsak nima bo'ladi?
+- **Holat:** understood (2026-12-19: to'g'ri — `NEXT_PUBLIC_` brauzer kodiga tushadi, `API_URL` serverda qoladi)

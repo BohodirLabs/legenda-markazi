@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Site data cache: refresh after 1 hour in the background, keep the old copy up to 30 days
+Why: Render Free sleeps after 15 minutes and wakes in ~1 minute (ARCHITECTURE 5.1). With the built-in `hours` profile (expire 1 day) the first visitor after a quiet day would wait for the API. `cacheLife({ stale: 300, revalidate: 3600, expire: 30 days })` always serves a saved copy and refreshes it behind the scenes; a failed refresh throws, so an error is never cached over good data. Tags (`stores`, `store:<slug>`, ...) let Django refresh one store at once in Stage 4.
+Rejected: no cache / `fetch` on every request (blank page while Render wakes); the `max` profile (30-day revalidate: an edited price would show only after the Stage 4 webhook, with no hourly safety net).
+Revisit when: the site moves to a backend that does not sleep, or data must be fresher than 1 hour without the webhook.
+
 ## 2026-12-18 — uz/ru on the site with Next.js built-ins (`app/[locale]`, `next/root-params`, JSON dictionaries), not next-intl (supersedes the next-intl line in ARCHITECTURE.md section 2)
 Why: Next.js 16.5.3 (checked with `npm view` on 2026-12-18) documents this pattern in its own i18n guide and ships `next/root-params`, so any server component can read the language without a library. The site has 2 languages and ~30 UI strings; no plurals or ICU formats are needed yet. One dependency fewer means nothing to break with Cache Components, which create-next-app 16.5 turns on by default. Build checked: /uz and /ru prerender as static pages.
 Rejected: next-intl 4.17.4 (more features: plurals, formatting, typed keys, client hooks; another library to learn and keep compatible with each Next.js release).

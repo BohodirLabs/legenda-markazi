@@ -75,6 +75,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Includes shared/translit-cases.json: must agree with the Python tests.
+      - name: Unit tests
+        run: npm test
+
       # The build also type-checks and prerenders /uz and /ru.
       - name: Build
         run: npm run build
