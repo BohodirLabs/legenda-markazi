@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Store list has no pagination and includes `search_text`
+Why: the demo has ~12 stores (~3 KB of JSON); the site loads the whole list once and searches it in the browser (ARCHITECTURE 5.2). Sending the server-built `search_text` means the browser only normalizes the query, so Python stays the single place that builds a store's search text. `?q=` empty means "no search", not "no results".
+Rejected: page-number pagination (the browser search would see only one page); sending `keywords` and rebuilding the text in TypeScript (a second copy of the logic that could drift).
+Revisit when: the mall has more than ~200 stores or the list grows past ~50 KB.
+
 ## 2026-12-18 — API returns both languages (`*_uz` and `*_ru`) in one response; no ?lang= parameter
 Why: Next.js caches each page once and switches uz/ru on the client; one response per URL keeps one cache entry. The data is small (1 floor, ~12 stores), so the extra language costs a few KB. Paths follow ARCHITECTURE.md section 4 (`/api/v1/...`, no trailing slash).
 Rejected: `?lang=uz|ru` (two cache entries per URL and two calls from the bot); the `Accept-Language` header (caches and CDNs often ignore it).

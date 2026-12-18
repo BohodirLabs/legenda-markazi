@@ -180,4 +180,4 @@
 - **Nega:** Serializer API "shartnomasi": qaysi maydonlar tashqariga chiqishini aniq aytadi (masalan `search_text` va `is_hidden` chiqmaydi). `select_related` bitta bog'liq obyektni (zona → do'kon) JOIN bilan oladi. `prefetch_related` esa ko'p bog'liq obyektlarni (qavat → zonalar) ikkinchi so'rov bilan oladi. `assertNumQueries` kelajakda kimdir N+1 ni qaytarib qo'ysa, testni qizil qiladi.
 - **Muqobil:** `fields = "__all__"`: yozish tez, lekin yangi maydon (masalan maxfiy ma'lumot) avtomatik API ga chiqib ketadi.
 - **Tekshiruv savoli:** `select_related` va `prefetch_related` farqi nima va qaysi biri "qavat → zonalar" uchun kerak?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-18: to'g'ri javob; aniqlik: prefetch ikkinchi alohida so'rov yuboradi)

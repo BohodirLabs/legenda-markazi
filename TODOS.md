@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 1 — Backend foundation (0.1.0): models, roles, admin and search are done; 30 tests pass on Neon dev.
-Next session: the read API (DRF) and `/health`, then seed_demo and GitHub Actions; then release 0.1.0.
-Developer: create your own superuser, reset the Neon password, push when ready.
+Phase 4, Stage 1 — Backend foundation (0.1.0): models, admin, search and the read API (7 endpoints, /health) are done; 50 tests pass.
+Next: seed_demo, then tests in GitHub Actions, then release 0.1.0.
+Developer: reset the Neon password, create your own superuser, push when ready.
 
 ## Open
 - [ ] Reset the Neon password and update DATABASE_URL in .env (developer)
-- [ ] Stage 1: read API and /health
 - [ ] Stage 1: seed_demo command: 1 floor, 12 invented stores (uz/ru)
 - [ ] Stage 1: tests in GitHub Actions
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
@@ -36,3 +35,4 @@ Developer: create your own superuser, reset the Neon password, push when ready.
 - [x] Stage 1: mall models, User.store link, 17 tests (0.0.0)
 - [x] Stage 1: admin panel for mall models, 21 tests (0.0.0)
 - [x] Stage 1: transliteration, search_text, pg_trgm search, 30 tests (0.0.0)
+- [x] Stage 1: read API (DRF) and /health, 50 tests (0.0.0)
