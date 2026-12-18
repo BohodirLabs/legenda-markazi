@@ -54,6 +54,11 @@ jobs:
       - name: Check that no migration is missing
         run: python manage.py makemigrations --check --dry-run
 
+      # Same step as build.sh: with DEBUG=False the admin pages need the
+      # WhiteNoise manifest that collectstatic writes.
+      - name: Collect static files
+        run: python manage.py collectstatic --no-input
+
       - name: Run tests
         run: python manage.py test --verbosity 2
 
