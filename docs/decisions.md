@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — uz/ru on the site with Next.js built-ins (`app/[locale]`, `next/root-params`, JSON dictionaries), not next-intl (supersedes the next-intl line in ARCHITECTURE.md section 2)
+Why: Next.js 16.5.3 (checked with `npm view` on 2026-12-18) documents this pattern in its own i18n guide and ships `next/root-params`, so any server component can read the language without a library. The site has 2 languages and ~30 UI strings; no plurals or ICU formats are needed yet. One dependency fewer means nothing to break with Cache Components, which create-next-app 16.5 turns on by default. Build checked: /uz and /ru prerender as static pages.
+Rejected: next-intl 4.17.4 (more features: plurals, formatting, typed keys, client hooks; another library to learn and keep compatible with each Next.js release).
+Revisit when: client components need many translations, or plural/number formatting rules grow beyond a few strings.
+
 ## 2026-12-18 — CI tests run on GitHub Actions against a throwaway postgres:18 service, not Neon
 Why: a service container is created and dropped for each run, needs no secret in GitHub, and keeps CI from touching Neon's compute hours. Locally the 4 seed tests took 188 s against Neon over the internet; a local container removes that network delay. Postgres 18 and Python 3.14 match Neon dev and the local venv. `makemigrations --check` fails the run if a model change has no migration.
 Rejected: a Neon "ci" branch (needs a DATABASE_URL secret in GitHub and uses free compute hours); SQLite in CI (no pg_trgm, so the search tests could not run).

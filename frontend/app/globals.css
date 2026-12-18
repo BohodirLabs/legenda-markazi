@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Design tokens from docs/design (direction A, "Klassik"; decisions.md 2026-12-1x).
+   Copper text uses the darker #95594A for 4.5:1 contrast on light backgrounds. */
+@theme {
+  --color-navy: #1a212f;
+  --color-copper: #bc7d6b;
+  --color-copper-text: #95594a;
+  --color-blush: #f7f2f0;
+  --color-sand: #e6dcd7;
+  --color-sand-dark: #d9ccc5;
+  --color-muted: #5f6470;
+  --color-danger: #d92d20;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-blush);
+  color: var(--color-navy);
+}

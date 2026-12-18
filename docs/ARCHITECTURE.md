@@ -28,7 +28,7 @@ Uchta qism, bitta baza:
 | Qatlam | Texnologiya | Nega |
 |---|---|---|
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 | SEO uchun serverda render; dasturchi React ni o'rganadi |
-| Tarjima (uz/ru) | next-intl, manzillar `/uz/...` va `/ru/...` | Har til o'z manziliga ega, SEO uchun yaxshi |
+| Tarjima (uz/ru) | Next.js ning o'zi: `app/[locale]`, `next/root-params`, `messages/*.json` (2026-12-18 da next-intl o'rniga, decisions.md), manzillar `/uz/...` va `/ru/...` | Har til o'z manziliga ega, SEO uchun yaxshi |
 | Xarita | O'z SVG komponentimiz + react-zoom-pan-pinch | TZ "SVG zonalar" deydi; zoom tayyor kutubxonadan |
 | Backend | Python 3.14, Django 5.2 LTS, Django REST Framework | Dasturchi Django ni biladi; LTS uzoq qo'llanadi |
 | Bot | aiogram 3, webhook | Django bilan bitta loyiha |
@@ -142,7 +142,8 @@ backend/
 frontend/
   app/[locale]/  sahifalar
   components/    xarita, kartochka, qidiruv
-  lib/           API, transliteratsiya
+  lib/           API, transliteratsiya, i18n
+  proxy.ts       "/" ni /uz yoki /ru ga yo'naltiradi
   messages/      uz.json, ru.json
 shared/
   translit-cases.json   ikkala test uchun umumiy misollar

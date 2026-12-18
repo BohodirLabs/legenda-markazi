@@ -197,3 +197,11 @@
 - **Muqobil:** Testlarni faqat qo'lda ishga tushirish: unutiladi. Neon da alohida CI bazasi: haqiqiyroq, lekin GitHub ga maxfiy kalit berish va bepul soatlarni sarflash kerak.
 - **Tekshiruv savoli:** Nega CI dagi `DJANGO_SECRET_KEY` ni ochiq yozish mumkin, lekin `.env` dagisini yo'q?
 - **Holat:** understood (2026-12-18: to'g'ri — CI kaliti vaqtinchalik soxta muhit uchun, `.env` da haqiqiy ma'lumot)
+
+## 2026-12-18 — Next.js: Server Components, `[locale]` papkasi va proxy
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Sahifalar `app/[locale]/` ichida. `[locale]` — dinamik qism: `/uz` da u "uz", `/ru` da "ru". `proxy.ts` "/" ni brauzer tiliga qarab `/uz` yoki `/ru` ga yo'naltiradi. Matnlar `messages/uz.json` va `ru.json` da, `getDictionary()` ularni serverda o'qiydi. `generateStaticParams` ikkala tildagi sahifani build paytida oldindan tayyorlaydi.
+- **Nega:** Next.js da komponentlar odatda **Server Component**: ular serverda ishlaydi va brauzerga tayyor HTML ketadi, JavaScript emas. Shuning uchun tarjima fayllari brauzerga yuklanmaydi va sahifa tez ochiladi. Oldindan tayyorlangan (static) sahifa Render uxlab qolsa ham ochiladi — bu Stage 2 ning "tayyor" sharti.
+- **Muqobil:** next-intl kutubxonasi (ko'p funksiya, lekin yana bitta bog'liqlik) yoki tilni cookie da saqlash (manzil bitta bo'ladi, Google ikki tilni alohida ko'rmaydi).
+- **Tekshiruv savoli:** Server Component bilan Client Component ning farqi nima va nega tarjima matnlari serverda o'qiladi?
+- **Holat:** needs review

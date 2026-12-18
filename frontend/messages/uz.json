@@ -1,0 +1,14 @@
+{
+  "meta": {
+    "title": "Legenda Mall — do'konlar, xarita va aksiyalar",
+    "description": "Legenda Mall savdo majmuasidagi do'konni toping: qidiruv, qavat xaritasi va amaldagi aksiyalar."
+  },
+  "brand": { "name": "LEGENDA", "tagline": "savdo majmuasi" },
+  "nav": { "home": "Bosh", "stores": "Do'konlar", "map": "Xarita", "promotions": "Aksiyalar" },
+  "home": {
+    "welcome": "Xush kelibsiz",
+    "lead": "Kerakli do'konni bir necha soniyada toping: nomi, kategoriyasi yoki qavati bo'yicha."
+  },
+  "language": { "label": "Til", "switchTo": "Русский" },
+  "demo": "Demo: nom va barcha ma'lumotlar o'ylab topilgan."
+}
