@@ -18,6 +18,7 @@
 | 2026-12-15 | Claude Code / Claude Opus 5.5 (+ Haiku 5.5) | 1–3 | ~2.6 (21:24–00:00) | 651K + 7.12M / 115K | 5.79 | Bepul hosting tadqiqoti, Legenda Mall nomi, Faza 1 qayta tekshiruvi, PRD v0.3, Faza 2 yopildi |
 | 2026-12-16 | Claude Code / Claude Opus 5.5 | 3 | ~0.4 (00:00–00:21) | 131K + 2.39M / 16K | 1.85 | `saqla`, commit va push, `baho`; 01:54 va 20:55 dagi qisqa suhbatlar vaqti hisobga kirmagan. Qator 2026-12-17 da qo'shildi |
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | 3–4 | ~6.3 (00:34–03:34 va 20:40–24:00) | 709K + 14.53M / 142K | 11.42 | Faza 3 yopildi; Stage 1: Django loyihasi, Neon ulanish, User va 4 rol, do'kon modellari, admin panel. Kechki qism kun oxirida qo'shildi |
-| 2026-12-18 | Claude Code / Claude Opus 5.5 | 4 | ~1.1 (00:00–01:05) | 18K + 1.77M / 15K | 0.81 | Transliteratsiya va qidiruv, `saqla`. 01:05 dagi hisob |
+| 2026-12-18 | Claude Code / Claude Opus 5.5 | 4 | ~2.9 (00:00–01:05 va 22:10–24:00) | 330K + 15.90M / 109K | 7.99 | Qidiruv; o'qish API si, `/health`, `seed_demo`, GitHub Actions, **0.1.0 relizi**; Stage 2: Next.js skeleti. Kechki qism 2026-12-19 da qo'shildi |
+| 2026-12-19 | Claude Code / Claude Opus 5.5 | 4 | ~1.2 (00:00–01:12) | 105K + 15.29M / 77K | 5.45 | Stage 2: API client, TS transliteratsiya, bosh sahifa, katalog (CORS), do'kon sahifasi; Neon qarori; `saqla`. 01:12 dagi hisob |
 
-**Jami:** ~11.6 soat · 1.54M + 26.05M / 291K token · $20.18 (API narxida; 2026-12-13 dagi 3 ta bulut sessiyasi kirmagan, ularning tokenlari noma'lum)
+**Jami:** ~14.6 soat · 1.95M + 55.47M / 462K token · $32.82 (API narxida, `scripts/token_usage.py` 2026-12-19 01:12; 2026-12-13 dagi 3 ta bulut sessiyasi kirmagan, ularning tokenlari noma'lum)

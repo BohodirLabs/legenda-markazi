@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Neon password is not reset; the Neon account is deleted after the project (developer's decision, overrides the open TODO)
+Why: developer: the database holds only invented demo data, and the account will be deleted when the work is done. Checked before closing the TODO: the real connection string is in no commit (`git log --all -p`: no Neon host, no `npg_` password) and not in `ai-log/` or `docs/`, so it was never published in the public repo.
+Rejected: resetting the password now (AGENTS.md rule "if a secret was ever committed, rotate it" does not apply: it was never committed).
+Revisit when: the connection string is ever pasted into a committed file or chat log, or real (non-demo) data is stored in Neon.
+
 ## 2026-12-19 — Missing store pages: accept HTTP 200 + `noindex` (Next.js streaming behavior), not a true 404
 Why: all 24 store pages (12 stores x 2 languages) are prerendered; an unknown slug streams the shared shell first, so `notFound()` can no longer change the status. Next.js adds `<meta name="robots" content="noindex">` (verified with curl), so search engines do not index it, and the visitor sees the localized 404 page.
 Rejected: checking the slug in `proxy.ts` before rendering (needs an API call on every store request, which wakes the sleeping Render server and slows real store pages).
