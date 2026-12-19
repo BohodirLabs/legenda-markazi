@@ -5,7 +5,7 @@ import { getDictionary, getLocale } from "@/lib/i18n";
 export default async function NotFound() {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
   return (
-    <main className="mx-auto max-w-md px-4 pt-16 pb-28 text-center">
+    <main className="page-container pt-16 pb-28 text-center md:pb-16">
       <p className="font-display text-6xl font-semibold text-copper-text">404</p>
       <h1 className="mt-4 font-display text-3xl font-semibold">{t.store.notFound}</h1>
       <p className="mt-2 text-muted">{t.store.notFoundLead}</p>

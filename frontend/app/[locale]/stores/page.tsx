@@ -31,7 +31,7 @@ export default async function StoresPage() {
   };
 
   return (
-    <main className="mx-auto max-w-md px-4 pt-6 pb-28">
+    <main className="page-container pt-6 pb-28 md:pb-16">
       <h1 className="text-center font-display text-4xl font-semibold">{t.catalog.title}</h1>
       <div className="mt-5">
         {/* The prerendered HTML shows every store; the browser then applies ?q=&category=... */}

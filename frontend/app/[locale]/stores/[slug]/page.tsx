@@ -38,13 +38,16 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
   ].filter(Boolean).join(" · ");
 
   return (
-    <main className="mx-auto max-w-md px-4 pt-5 pb-28">
+    <main className="page-container pt-5 pb-28 md:pb-16">
       <Link href={`/${locale}/stores`} className="inline-flex items-center gap-2 text-sm text-muted hover:text-navy">
         <ArrowIcon width={16} height={16} className="rotate-180" /> {s.back}
       </Link>
 
+      {/* Phone and tablet: one column. Desktop (lg): name card on the left stays in view,
+          promotions, description, photos and prices on the right. */}
+      <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-8">
       {/* Name block (logo when the tenant uploads one) */}
-      <section className="mt-4 rounded-3xl bg-white p-3">
+      <section className="rounded-3xl bg-white p-3 lg:sticky lg:top-20">
         <div className="flex aspect-[16/9] items-center justify-center overflow-hidden rounded-2xl bg-blush">
           {store.logo ? (
             // Plain <img>: tenant images move to Cloudflare R2 in Stage 4; next/image is set up then.
@@ -102,6 +105,7 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
         </div>
       </section>
 
+      <div className="lg:[&>section:first-child]:mt-0">
       {store.promotions.length > 0 && (
         <section className="mt-8" aria-labelledby="promotions">
           <h2 id="promotions" className="font-display text-2xl font-semibold">{s.promotions}</h2>
@@ -138,9 +142,9 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
       {store.photos.length > 0 && (
         <section className="mt-8" aria-labelledby="photos">
           <h2 id="photos" className="font-display text-2xl font-semibold">{s.photos}</h2>
-          <ul className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+          <ul className="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
             {store.photos.map((photo, i) => (
-              <li key={photo.image} className="w-4/5 shrink-0 snap-start">
+              <li key={photo.image} className="w-4/5 shrink-0 snap-start sm:w-1/2">
                 {/* eslint-disable-next-line @next/next/no-img-element -- see the logo note above */}
                 <img
                   src={photo.image} alt={fill(s.photoAlt, { name: store.name, n: i + 1 })} loading="lazy"
@@ -170,6 +174,8 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
           </ul>
         </section>
       )}
+      </div>
+      </div>
     </main>
   );
 }

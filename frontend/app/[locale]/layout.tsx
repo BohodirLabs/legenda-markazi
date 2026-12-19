@@ -33,9 +33,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   ];
   return (
     <html lang={locale} className={`${cormorant.variable} ${jost.variable} antialiased`}>
-      <body className="min-h-dvh font-sans">
+      <body className="flex min-h-dvh flex-col font-sans">
         {children}
-        <BottomNav items={nav} />
+        <BottomNav items={nav} brand={t.brand.name} homeHref={`/${locale}`} />
       </body>
     </html>
   );

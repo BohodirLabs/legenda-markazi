@@ -66,7 +66,7 @@ export function StoreCatalog({
 
   return (
     <>
-      <div className="-mx-4 bg-navy px-4 py-4">
+      <div className="-mx-4 bg-navy px-4 py-4 md:mx-0 md:rounded-3xl md:px-6">
         <form
           role="search" className="relative"
           onSubmit={(e) => {
@@ -85,7 +85,7 @@ export function StoreCatalog({
         </form>
       </div>
 
-      <div role="group" aria-label={labels.filters} className="-mx-4 mt-3 space-y-2">
+      <div role="group" aria-label={labels.filters} className="-mx-4 mt-3 space-y-2 md:mx-0">
         <Chips>
           <Chip active={!filter.category} onClick={() => update({ category: "" })}>{labels.allCategories}</Chip>
           {categories.map((c) => (
@@ -118,7 +118,7 @@ export function StoreCatalog({
       )}
 
       {results.length > 0 ? (
-        <ul className="mt-3 grid grid-cols-2 gap-3">{results.map(card)}</ul>
+        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{results.map(card)}</ul>
       ) : (
         <div className="mt-4" aria-live="polite">
           {typo.status === "loading" && <p className="text-sm text-muted">{labels.searching}</p>}
@@ -126,7 +126,7 @@ export function StoreCatalog({
           {typo.status === "done" && typo.stores.length > 0 && (
             <>
               <p className="text-sm">{labels.didYouMean}</p>
-              <ul className="mt-3 grid grid-cols-2 gap-3">{typo.stores.map(card)}</ul>
+              <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{typo.stores.map(card)}</ul>
             </>
           )}
           {(typo.status === "idle" || (typo.status === "done" && typo.stores.length === 0)) && (
@@ -187,7 +187,7 @@ function useTypoSearch(apiUrl: string, filter: CatalogFilter, enabled: boolean):
 }
 
 function Chips({ children }: { children: ReactNode }) {
-  return <div className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">{children}</div>;
+  return <div className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible md:px-0">{children}</div>;
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {

@@ -19,7 +19,7 @@ export default async function HomePage() {
   const shownCategories = categories.filter((c) => countIn(c.slug) > 0);
 
   return (
-    <main className="mx-auto max-w-md px-4 pt-5 pb-28">
+    <main className="page-container pt-5 pb-28 md:pb-16">
       {/* Header: language, logo, search (mockup A, screen 01) */}
       <header className="grid grid-cols-[3rem_1fr_3rem] items-center">
         <Link
@@ -28,7 +28,8 @@ export default async function HomePage() {
         >
           {other}
         </Link>
-        <div className="text-center">
+        {/* From md the brand is in the top menu, so it is hidden here (space is kept for the grid). */}
+        <div className="text-center md:invisible">
           <p className="font-display text-3xl font-semibold tracking-[0.25em]">{t.brand.name}</p>
           <p className="text-[0.65rem] tracking-[0.3em] text-muted uppercase">{t.brand.tagline}</p>
         </div>
@@ -48,16 +49,16 @@ export default async function HomePage() {
       )}
 
       {/* Hero: photo / drone video goes here when the mall provides it (OPEN_QUESTIONS #9) */}
-      <section className="mt-4 flex min-h-64 flex-col justify-end rounded-3xl bg-gradient-to-br from-sand via-sand-dark to-copper/60 p-3">
-        <div className="rounded-2xl bg-white/95 px-4 py-4">
-          <h1 className="font-display text-3xl font-semibold">{t.home.welcome}</h1>
+      <section className="mt-4 flex min-h-64 flex-col justify-end rounded-3xl bg-gradient-to-br from-sand via-sand-dark to-copper/60 p-3 md:min-h-80 md:p-6 lg:min-h-96">
+        <div className="rounded-2xl bg-white/95 px-4 py-4 md:max-w-lg md:px-6 md:py-5">
+          <h1 className="font-display text-3xl font-semibold md:text-4xl lg:text-5xl">{t.home.welcome}</h1>
           <p className="mt-1 text-sm text-muted">
             {mall ? pick(mall, "address", locale) : t.home.lead}
           </p>
         </div>
       </section>
 
-      <div className="mt-5">
+      <div className="mt-5 md:mx-auto md:max-w-xl">
         <SearchForm
           action={`/${locale}/stores`} label={t.home.searchLabel} placeholder={t.home.searchPlaceholder}
         />
@@ -66,7 +67,7 @@ export default async function HomePage() {
       {shownCategories.length > 0 && (
         <section className="mt-8" aria-labelledby="categories">
           <h2 id="categories" className="font-display text-2xl font-semibold">{t.home.categories}</h2>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {shownCategories.map((category) => (
               <li key={category.slug}>
                 <Link
@@ -89,19 +90,19 @@ export default async function HomePage() {
           </ul>
           <Link
             href={`/${locale}/stores`}
-            className="mt-3 flex h-12 items-center justify-center rounded-full bg-navy text-sm text-white hover:bg-navy/90"
+            className="mt-3 flex h-12 items-center justify-center rounded-full bg-navy px-8 text-sm text-white hover:bg-navy/90 sm:mx-auto sm:w-fit"
           >
             {t.home.allStores} · {stores.length}
           </Link>
         </section>
       )}
 
-      <section id="promotions" className="mt-10 scroll-mt-4" aria-labelledby="promotions-title">
+      <section id="promotions" className="mt-10 scroll-mt-4 md:scroll-mt-20" aria-labelledby="promotions-title">
         <h2 id="promotions-title" className="font-display text-2xl font-semibold">{t.home.promotions}</h2>
         {promotions.length === 0 ? (
           <p className="mt-3 text-sm text-muted">{t.home.noPromotions}</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {promotions.map((promo) => (
               <ActiveUntil key={promo.id} endsAt={promo.ends_at}>
                 <li className="flex gap-4 rounded-2xl bg-white px-4 py-4">
@@ -125,7 +126,7 @@ export default async function HomePage() {
       {mall && (
         <section className="mt-10" aria-labelledby="contacts">
           <h2 id="contacts" className="font-display text-2xl font-semibold">{t.home.contacts}</h2>
-          <div className="mt-3 space-y-3 rounded-2xl bg-white p-4 text-sm">
+          <div className="mt-3 space-y-3 rounded-2xl bg-white p-4 text-sm md:max-w-xl">
             <p className="flex items-start gap-3">
               <PinIcon className="mt-0.5 shrink-0 text-copper-text" />
               {pick(mall, "address", locale)}
