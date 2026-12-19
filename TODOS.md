@@ -1,7 +1,7 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): API live at https://legenda-api.onrender.com, site live at https://legenda-mall.vercel.app; site made responsive (phone, tablet, desktop), not pushed yet.
-Next: push and check the live site on 3 screens, then CORS (DEPLOY.md step 4), superadmin (step 5); find why the API rate limit lets ~350/min through.
-Developer: decide on the temporary /debug/client-ip endpoint; create your own superuser.
+Phase 4, Stage 2 (0.2.0): API live (legenda-api.onrender.com), site live and responsive (legenda-mall.vercel.app); typo search on the live site fails until CORS is set.
+Next: CORS (DEPLOY.md step 4), superadmin (step 5), then the rate limit (~350/min instead of 120) and the "Render asleep" check; then release 0.2.0.
+Developer: set DJANGO_CORS_ALLOWED_ORIGINS on Render; decide on the temporary /debug/client-ip endpoint; show the desktop layout to the customer.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
