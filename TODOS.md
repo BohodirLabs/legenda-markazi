@@ -1,13 +1,13 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): API is live at https://legenda-api.onrender.com (checks 1–4 pass); the site is not deployed yet.
-Next: deploy the site on Vercel (DEPLOY.md step 3), set CORS (step 4), superadmin (step 5); find why the API rate limit lets ~350/min through.
+Phase 4, Stage 2 (0.2.0): API live at https://legenda-api.onrender.com, site live at https://legenda-mall.vercel.app; site made responsive (phone, tablet, desktop), not pushed yet.
+Next: push and check the live site on 3 screens, then CORS (DEPLOY.md step 4), superadmin (step 5); find why the API rate limit lets ~350/min through.
 Developer: decide on the temporary /debug/client-ip endpoint; create your own superuser.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
-- [ ] Stage 2: Vercel deploy, CORS, superadmin (DEPLOY.md steps 3–5)
+- [ ] Stage 2: CORS and superadmin (DEPLOY.md steps 4–5)
 - [ ] Stage 2: rate limit on Render lets ~350/min through instead of 120: measure where the client IP comes from
 
 ## Phases
@@ -46,3 +46,5 @@ Developer: decide on the temporary /debug/client-ip endpoint; create your own su
 - [x] Neon password: not reset, never committed; account deleted after the project (developer, 0.1.0)
 - [x] Stage 2: deploy files: render.yaml, build.sh, gunicorn, WhiteNoise, HTTPS settings, DEPLOY.md with rollback (0.1.0)
 - [x] Stage 2: Neon prod branch and Render API live, post-deploy checks 1–4 pass (0.1.0)
+- [x] Stage 2: site deployed on Vercel (0.1.0)
+- [x] Stage 2: responsive layout for tablet and desktop, menu on top from 768 px (0.1.0)

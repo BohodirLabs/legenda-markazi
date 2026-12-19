@@ -79,7 +79,7 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 | F19 | Do'kon sahifasi ichida mahsulot kategoriyalari; sahifaga kirganda avval aksiyadagi mahsulotlar chiqadi | Could (keyingi bosqich, #24) | Dasturchi, 2026-12-15 |
 
 ## 6. Nofunksional talablar
-- **Responsive:** 360 px dan boshlab, asosiy brauzerlar; mobile-first.
+- **Responsive:** 360 px dan boshlab telefon, planshet (768 px) va kompyuter (1280 px+) ekranlari, asosiy brauzerlar; mobile-first (buyurtmachi talabi, dasturchi orqali 2026-12-19).
 - **Tillar:** o'zbek (lotin) va rus; foydalanuvchi tilni istalgan payt almashtiradi. Kirill faqat qidiruvda. Ingliz tili keyin qo'shiladi, shuning uchun matnlar til qo'shishga tayyor saqlanadi (#27).
 - **Dizayn:** zamonaviy, minimalistik, premium, chalg'itmaydigan.
 - **Tezlik:** mobil Lighthouse Performance ≥ 80; rasmlarni siqish, lazy loading; mobil internetda yengil sahifalar.

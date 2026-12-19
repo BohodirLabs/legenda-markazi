@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — Site is responsive: phone 1 column, tablet (md, 768 px) 2–3 columns, desktop (lg, 1024 px) up to 1152 px wide; the menu moves from the bottom to a top bar from md
+Why: the customer's request (developer, 2026-12-19) is phone, tablet and computer; PRD said "responsive, mobile-first", but the code capped every page at `max-w-md` (448 px). A top menu is where desktop users look; the bottom tab bar stays on phones where the thumb reaches it.
+Rejected: a separate desktop design or a second set of components (twice the code for 4 pages); keeping the bottom bar on desktop (unusual on a 1440 px screen, wastes height).
+Revisit when: the customer sends desktop mockups, or Stage 3 adds the map tab (it may need a wider desktop layout).
+
 ## 2026-12-19 — gunicorn on Render: 1 worker x 4 threads, so the 120/min rate limit is real
 Why: measured on the live API (https://legenda-api.onrender.com): with Render's default workers, 600 parallel requests got 347 x 200 before 429s started, i.e. ~120 x 3 workers, because DRF's throttle counts in each process's own memory (LocMemCache). With fake X-Forwarded-For on every request: 301 x 200 / 299 x 429, so `NUM_PROXIES=1` is right and spoofing does not help. Threads share one process and one counter; the free instance (512 MB) also fits one process better.
 Rejected: DatabaseCache or Redis for the counter (shared across processes, but an extra DB write per request on Neon Free, or another service); lowering the rate to 40/min per worker (requests are not spread evenly, so the real limit would be unpredictable).

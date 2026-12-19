@@ -53,6 +53,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 
 **Tayyor:**
 - [ ] 360 px ekranda ishlaydi, asosiy ma'lumot 2–3 bosishda ochiladi
+- [ ] Planshet (768 px) va kompyuter (1280 px+) ekranlariga moslashadi: kenglik, ustunlar, menyu tepada (buyurtmachi talabi, 2026-12-19)
 - [ ] Render uxlab turganda ham sahifalar ochiladi
 - [ ] Transliteratsiya testi Python va TypeScript da bir xil misollar bilan o'tadi
 

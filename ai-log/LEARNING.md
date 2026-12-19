@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-19 — Responsive dizayn: breakpoint va mobile-first
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Sayt faqat telefon kengligida (448 px) chiqayotgan edi. Tailwind breakpoint lari qo'shildi: oddiy klass telefon uchun, `md:` 768 px dan (planshet), `lg:` 1024 px dan (kompyuter). Umumiy kenglik `page-container` utility'da (`globals.css`). Menyu telefonda pastda, `md:` dan tepada.
+- **Nega:** Mobile-first: avval eng kichik ekran uchun yoziladi, keyin `md:`/`lg:` "kengroq bo'lsa, buni o'zgartir" deydi. Shunda telefon kodi o'zgarmaydi (skrinshot bilan tekshirildi), faqat kengroq ekranlarga qo'shimcha qoida qo'shiladi. Kenglik bitta joyda: keyin o'zgartirish uchun 4 faylni emas, 1 joyni tuzatamiz.
+- **Muqobil:** Desktop-first (avval katta ekran, keyin `max-width` bilan kichraytirish) yoki har ekranga alohida komponent. Desktop-first saytning asosiy foydalanuvchisi kompyuterda bo'lsa qulay; bizda mehmonlar asosan telefonda.
+- **Tekshiruv savoli:** `grid-cols-2 sm:grid-cols-3 lg:grid-cols-4` 1000 px li planshetda nechta ustun ko'rsatadi va nega?
+- **Holat:** needs review
+
 ## 2026-12-13 — MVP va funksiyalarni prioritetlash (MoSCoW)
 - **Faza / stage:** 1 (Brainstorm)
 - **Qaror / vaziyat:** Funksiyalar Must / Should / Could ga bo'lindi va build tartibi tuzildi: sayt asosi → xarita → admin → aksiyalar → bot (do'kon) → bot (xaridor) → to'lov → marshrut.
