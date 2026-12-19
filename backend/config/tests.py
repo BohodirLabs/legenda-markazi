@@ -49,3 +49,18 @@ class HttpsRedirectTests(SimpleTestCase):
 
     def test_health_is_not_redirected(self):
         self.assertEqual(self.client.get("/health").status_code, 200)
+
+
+class DebugClientIpTests(SimpleTestCase):
+    """Protects the TEMPORARY measuring endpoint: hidden unless switched on, shows only the caller's IP data."""
+
+    def test_off_by_default(self):
+        self.assertEqual(self.client.get("/debug/client-ip").status_code, 404)
+
+    @override_settings(DEBUG_CLIENT_IP=True)
+    def test_shows_caller_headers_and_throttle_key(self):
+        response = self.client.get("/debug/client-ip", headers={"X-Forwarded-For": "203.0.113.7, 10.0.0.1"})
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertEqual(data["headers"]["HTTP_X_FORWARDED_FOR"], "203.0.113.7, 10.0.0.1")
+        self.assertEqual(set(data), {"headers", "throttle_ident", "num_proxies"})
