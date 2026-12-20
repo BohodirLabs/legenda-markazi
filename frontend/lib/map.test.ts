@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateStore, pinHead, pinPath, sortFloors, startFloor, viewBox } from "./map";
+import { locateStore, mapHref, pinHead, pinPath, sortFloors, startFloor, viewBox } from "./map";
 import type { Floor, Zone } from "./types";
 
 // The demo stores in seed_demo order: two rows of 6 shops (A-1..A-6, B-1..B-6).
@@ -92,5 +92,16 @@ describe("pinPath", () => {
     const head = pinHead(500, 300, 40);
     expect(head.cy - head.r).toBeGreaterThan(260);
     expect(head.cy + head.r).toBeLessThan(300);
+  });
+});
+
+describe("mapHref", () => {
+  it("opens the map on the store in the current language", () => {
+    expect(mapHref("uz", "passo")).toBe("/uz/map?store=passo");
+    expect(mapHref("ru", "optika-2020")).toBe("/ru/map?store=optika-2020");
+  });
+
+  it("escapes a slug that is not URL-safe", () => {
+    expect(mapHref("uz", "a&b c")).toBe("/uz/map?store=a%26b%20c");
   });
 });

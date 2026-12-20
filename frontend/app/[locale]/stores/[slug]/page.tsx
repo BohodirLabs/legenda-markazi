@@ -5,6 +5,7 @@ import { ActiveUntil } from "@/components/ActiveUntil";
 import { ArrowIcon, ClockIcon, PhoneIcon, PinIcon, SendIcon, TagIcon } from "@/components/icons";
 import { getMall, getStore, getStores } from "@/lib/api";
 import { fill, formatDayMonth, formatPrice, telHref } from "@/lib/format";
+import { mapHref } from "@/lib/map";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/pick";
 
@@ -82,6 +83,15 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
               </div>
             )}
           </dl>
+          {/* Only a store with a zone can be shown on the map. */}
+          {store.zone && (
+            <Link
+              href={mapHref(locale, store.slug)}
+              className="mt-4 flex h-11 items-center justify-center gap-2 rounded-full bg-navy text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+            >
+              <PinIcon width={18} height={18} /> {s.showOnMap}
+            </Link>
+          )}
           {(store.phone || store.telegram) && (
             <div className="mt-4 flex gap-2">
               {store.phone && (

@@ -67,7 +67,8 @@
     "until": "{date} gacha",
     "photoAlt": "{name}: surat {n}",
     "notFound": "Do'kon topilmadi",
-    "notFoundLead": "Bu do'kon yopilgan yoki manzil noto'g'ri yozilgan."
+    "notFoundLead": "Bu do'kon yopilgan yoki manzil noto'g'ri yozilgan.",
+    "showOnMap": "Xaritada ko'rish"
   },
   "map": {
     "title": "Xarita",

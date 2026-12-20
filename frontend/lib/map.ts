@@ -29,6 +29,9 @@ export function startFloor(floors: Floor[], slug: string | null | undefined): nu
   return sortFloors(floors)[0]?.number ?? null;
 }
 
+/** Link that opens the map on a store: its floor, zone painted, red pin (ARCHITECTURE.md 5.3). */
+export const mapHref = (locale: string, slug: string) => `/${locale}/map?store=${encodeURIComponent(slug)}`;
+
 /** SVG viewBox for a floor: its plan size from the admin ("0 0 width height"). */
 export const viewBox = (floor: Pick<Floor, "width" | "height">) => `0 0 ${floor.width} ${floor.height}`;
 
