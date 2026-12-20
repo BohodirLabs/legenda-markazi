@@ -7,6 +7,7 @@ Locally they are read from the `.env` file in the repository root
 """
 
 import os
+from datetime import timedelta
 from pathlib import Path
 
 import dj_database_url
@@ -63,6 +64,7 @@ INSTALLED_APPS = [
     "accounts",
     "mall",
     "audit",  # who changed what (PRD F11)
+    "axes",  # login lockout after repeated wrong passwords (Stage 4)
 ]
 
 # App version, shown by GET /health. VERSION in the repo root is the single source.
@@ -82,6 +84,14 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "axes.middleware.AxesMiddleware",  # last, as django-axes requires
+]
+
+# AxesStandaloneBackend comes first: it refuses a locked-out login before the
+# password is even checked. ModelBackend then does the normal check.
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -210,3 +220,15 @@ if not DEBUG:
 # arrives as "client, Cloudflare, Render load balancer" (decisions.md). Checked after deploy: docs/DEPLOY.md.
 if os.environ.get("DJANGO_NUM_PROXIES"):
     REST_FRAMEWORK["NUM_PROXIES"] = int(os.environ["DJANGO_NUM_PROXIES"])
+
+# Login lockout (django-axes), decisions.md 2026-12-21.
+# 5 wrong passwords for the same username from the same IP -> that pair waits
+# 15 minutes. The pair, not the IP alone: tenants often share the mall's Wi-Fi,
+# and one person's typos must not lock out the others. Not the username alone:
+# then anyone could lock a tenant out of their own account on purpose.
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=15)
+AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
+AXES_RESET_ON_SUCCESS = True  # a correct login clears the earlier mistakes
+AXES_CLIENT_IP_CALLABLE = "config.client_ip.client_ip"  # same proxy rule as the API rate limit
+AXES_COOLOFF_MESSAGE = "Juda ko'p noto'g'ri urinish. 15 daqiqadan keyin qayta urinib ko'ring."
