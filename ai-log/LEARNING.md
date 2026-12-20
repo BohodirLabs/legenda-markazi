@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — "Stretched link": bitta plitkada ikki havola
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Katalog plitkasi oldin butunlay `<a>` edi. Unga xarita havolasini qo'shish uchun plitka `<article>` bo'ldi: do'kon nomi asosiy havola, uning `::after` qatlami (`after:absolute after:inset-0`) butun plitkani qoplaydi. Qavat belgisi (`1-qavat · A-2`) `relative z-10` bilan shu qatlam ustida turadi va xaritani ochadi. Chrome'da haqiqiy sichqoncha bosishi bilan tekshirildi.
+- **Nega:** HTML `<a>` ichida `<a>` bo'lishini taqiqlaydi: brauzer bunday kodni o'zicha "tuzatib", sahifa tuzilishini buzadi, ekran o'quvchi chalkashadi. Stretched link bilan har havola alohida, lekin foydalanuvchi uchun plitkaning istalgan joyini bosish avvalgidek do'kon sahifasini ochadi. Ekran o'quvchi uchun belgi "1-qavat · A-2: xaritada ko'rish" deb o'qiladi (`sr-only` matn).
+- **Muqobil:** Plitkani JavaScript `onClick` bilan bosiladigan qilish (havola emas: yangi tabda ochib bo'lmaydi, klaviatura bilan ishlamaydi) yoki plitka ostiga alohida tugma qo'yish (joy ko'p oladi).
+- **Tekshiruv savoli:** Qavat belgisidan `relative z-10` ni olib tashlasak, uni bosganda nima ochiladi va nega?
+- **Holat:** needs review
+
 ## 2026-12-20 — `history.replaceState` va `pushState`: "orqaga" tugmasi nimani ko'rsatadi
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Xaritada do'kon bosilsa, manzil `?store=<slug>` ga **almashtiriladi** (`replaceState`). "Keldim" bosilsa, `?store=` olib tashlanadi, keyin do'kon sahifasi ochiladi. Chrome'ni DevTools protokoli orqali boshqarib tekshirildi: ochish → boshqa do'konni bosish → "Keldim" → orqaga; har qadamda URL va belgi kutilganidek.

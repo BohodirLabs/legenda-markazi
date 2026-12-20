@@ -65,7 +65,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Demo qavat rejasi (SVG) va zonalar
 - [x] Xarita komponenti: qavat tanlash, bosish, zoom
 - [x] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
-- [ ] Katalog va kartochkadan xaritaga o'tish
+- [x] Katalog va kartochkadan xaritaga o'tish
 - [ ] Klaviatura bilan tanlash
 
 **Tayyor:**
