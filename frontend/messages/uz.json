@@ -48,7 +48,8 @@
     "didYouMean": "Balki shuni qidirgandirsiz:",
     "searching": "Qidirilmoqda…",
     "serverBusy": "Server hozir javob bermadi. Birozdan keyin qayta urinib ko'ring.",
-    "filters": "Filtrlar"
+    "filters": "Filtrlar",
+    "showOnMap": "xaritada ko'rish"
   },
   "store": {
     "back": "Do'konlar",

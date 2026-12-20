@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { mapHref } from "@/lib/map";
 import { emptyFilter, filterFromParams, filterStores, filterToQuery, type CatalogFilter } from "@/lib/catalog";
 import { normalize } from "@/lib/translit";
 import type { StoreListItem } from "@/lib/types";
@@ -11,7 +12,7 @@ import { StoreCard } from "./StoreCard";
 export type CatalogLabels = {
   searchLabel: string; searchPlaceholder: string; allFloors: string; allCategories: string;
   withPromotions: string; count: string; floor: string; nothing: string; reset: string;
-  didYouMean: string; searching: string; serverBusy: string; filters: string;
+  didYouMean: string; searching: string; serverBusy: string; filters: string; showOnMap: string;
 };
 
 type Props = {
@@ -60,6 +61,8 @@ export function StoreCatalog({
         store={s} href={`/${locale}/stores/${s.slug}`}
         categoryName={s.categories.map((c) => categoryName.get(c)).filter(Boolean).join(", ")}
         floorLabel={floorLabel(s)}
+        mapHref={s.zone ? mapHref(locale, s.slug) : undefined}
+        mapLabel={labels.showOnMap}
       />
     </li>
   );
