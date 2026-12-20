@@ -1,9 +1,10 @@
 ## Now
-Phase 4: Stage 2 done, release 0.2.0 prepared (tag not made yet). Live: https://legenda-mall.vercel.app and https://legenda-api.onrender.com.
-Next: Stage 3 — map (docs/STAGES.md): restate its goal and tasks with the developer before starting.
-Developer: show the desktop layout to the customer; still open: floors and floor plans (OPEN_QUESTIONS #4), needed for the map.
+Phase 4: Stage 3 (map) in progress. 0.2.0 tagged and live. Map page /uz/map: floor plan from the API, click selects a store, ?store= opens it.
+Next: zoom with react-zoom-pan-pinch (texts are small on phones), then red marker and "Keldim".
+Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); floor plans still open (#4).
 
 ## Open
+- [ ] Delete the stray zone A-02 in the live admin (developer)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -51,3 +52,4 @@ Developer: show the desktop layout to the customer; still open: floors and floor
 - [x] Stage 2: DJANGO_DEBUG_IP removed on Render (0.2.0)
 - [x] Stage 2: site opens while Render sleeps, measured (0.2.0)
 - [x] Stage 2 released: public site and first deploy (0.2.0)
+- [x] Stage 3: map page, floor plan SVG from the API, store selection, 9 map tests (0.2.0)

@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Xarita: sof mantiq alohida, SVG `viewBox` va grid ustunining kengligi
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Xarita ikkiga bo'lindi: `lib/map.ts` (do'konning qavati va zonasini topish, qaysi qavatni ochish) va `components/FloorMap.tsx` (chizish va bosish). Reja API dagi `width`/`height` dan `viewBox` qilib chiziladi. Telefonda xarita ekrandan chiqib ketmasligi uchun ustun `minmax(0,1fr)` qilindi.
+- **Nega:** Sof funksiyani (React siz) brauzersiz test qilish oson va tez: Stage 3 dagi "har bir demo do'kon to'g'ri zonani ko'rsatadi" sharti `lib/map.test.ts` da tekshiriladi. `viewBox` SVG ga o'z koordinatalarini beradi (1000 × 600), `width: 100%` esa uni istalgan ekranga cho'zadi: admin zonani bir marta chizadi, telefon ham, kompyuter ham bir xil ko'rsatadi. Grid ustuni sukut bo'yicha ichidagi kontentdan torroq bo'lolmaydi, `minmax(0,1fr)` unga "torayishga ruxsat" beradi.
+- **Muqobil:** Hammasini bitta komponentga yozish (kichik loyihada tezroq, lekin test uchun brauzer kerak bo'ladi). Rejani `<canvas>` da chizish (minglab obyektda tezroq, lekin bosish, klaviatura va ekran o'quvchi uchun hammasini o'zimiz yozishimiz kerak; SVG da `<g role="button">` tayyor).
+- **Tekshiruv savoli:** Admin qavat rejasini 2000 × 1200 qilib o'zgartirsa, telefondagi xarita kattalashadimi? Nega?
+- **Holat:** needs review
+
 ## 2026-12-20 — X-Forwarded-For va proxy zanjiri
 - **Faza / stage:** 4 (Stage 2)
 - **Qaror / vaziyat:** Rate limit 120/min o'rniga ~350/min o'tkazardi. Vaqtinchalik `/debug/client-ip` bilan o'lchadik: so'rov bizgacha 2 ta proxy orqali keladi (Cloudflare, keyin Render load balancer), har biri `X-Forwarded-For` oxiriga oldingi IP ni qo'shadi: `mijoz, cloudflare, render_lb`. `NUM_PROXIES=1` oxirgi IP ni (load balancer) olardi → `NUM_PROXIES=3`.

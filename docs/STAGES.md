@@ -62,7 +62,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 ## Stage 3 — Xarita · 0.3.0
 **Maqsad:** tanlangan do'kon xaritada aniq ko'rinadi.
 **Vazifalar:**
-- [ ] Demo qavat rejasi (SVG) va zonalar
+- [x] Demo qavat rejasi (SVG) va zonalar
 - [ ] Xarita komponenti: qavat tanlash, bosish, zoom
 - [ ] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
 - [ ] Katalog va kartochkadan xaritaga o'tish
