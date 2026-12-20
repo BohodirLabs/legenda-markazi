@@ -70,7 +70,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 
 **Tayyor:**
 - [x] Har bir demo do'kon to'g'ri zonani ko'rsatadi (test: frontend/lib/map.test.ts)
-- [ ] Telefonda bosish va zoom ishlaydi
+- [x] Telefonda bosish va zoom ishlaydi (dasturchi telefonda sinadi, 2026-12-20)
 
 ## Stage 4 — Ijarachi kabineti va aksiyalar · 0.4.0
 **Maqsad:** ijarachi o'z narxini o'zgartiradi va u saytda darhol chiqadi.

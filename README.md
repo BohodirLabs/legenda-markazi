@@ -2,13 +2,13 @@
 
 <p align="center">
   Savdo majmuasi uchun raqamli portal: xaridor kerakli do'konni sayt, xarita yoki Telegram bot orqali tez topadi.<br>
-  <sub>Versiya 0.2.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
+  <sub>Versiya 0.3.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
 </p>
 
 <p align="center"><a href="https://legenda-mall.vercel.app"><b>Jonli sayt</b></a> · <a href="https://legenda-api.onrender.com/api/v1/stores">API</a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> **Hozirgi holat (0.2.0):** sayt jonli: bosh sahifa, do'konlar katalogi, qidiruv va do'kon sahifasi (o'zbek va rus tilida,
-> telefon, planshet va kompyuterda). Xarita, ijarachi kabineti va Telegram bot keyingi versiyalarda.
+> **Hozirgi holat (0.3.0):** sayt jonli: bosh sahifa, do'konlar katalogi, qidiruv, do'kon sahifasi va interaktiv qavat xaritasi
+> (o'zbek va rus tilida, telefon, planshet va kompyuterda). Ijarachi kabineti va Telegram bot keyingi versiyalarda.
 > «Legenda Mall» o'ylab topilgan nom, loyihadagi barcha ma'lumot demo.
 
 ---
@@ -21,9 +21,11 @@ Savdo majmuasiga kelgan odam kerakli do'kon qaysi qavatda ekanini bilmaydi va qi
 Aksiyalar bir joyda e'lon qilinmaydi, do'konlar o'z ma'lumotini o'zi yangilay olmaydi,
 ma'muriyat esa xaridorlar nimani qidirayotganini ko'rmaydi.
 
-## Hozir ishlaydi (0.2.0)
+## Hozir ishlaydi (0.3.0)
 
 - **Do'kon topish:** nom bo'yicha (lotin yoki kirill, bitta harf xato bo'lsa ham), kategoriya, qavat va aksiya filtri.
+- **Interaktiv xarita:** do'konni bosing yoki katalog va do'kon sahifasidan "Xaritada ko'rish": zona bo'yaladi, qizil belgi tushadi,
+  xarita shu do'konga yaqinlashadi. Telefonda ikki barmoq bilan zoom, kompyuterda tugmalar va klaviatura. "Keldim" do'kon sahifasini ochadi.
 - **Do'kon sahifasi:** joylashuv, ish vaqti, aksiyalar, mahsulot va narxlar, qo'ng'iroq va Telegram tugmalari.
 - **Bosh sahifa:** ish vaqti, kategoriyalar, amaldagi aksiyalar, manzil va aloqa.
 - **Ikki til:** o'zbek (lotin) va rus.
@@ -32,7 +34,9 @@ ma'muriyat esa xaridorlar nimani qidirayotganini ko'rmaydi.
 <p align="center">
   <img src="docs/readme/phone-home.png" alt="Telefonda bosh sahifa: ish vaqti, qidiruv, kategoriyalar" width="24%">
   <img src="docs/readme/phone-store.png" alt="Telefonda Passo do'koni sahifasi: joylashuv, qo'ng'iroq, narxlar" width="24%">
+  <img src="docs/readme/phone-map.png" alt="Telefonda xarita: Passo zonasiga yaqinlashtirilgan, qizil belgi va Keldim tugmasi" width="24%">
 </p>
+<img src="docs/readme/desktop-map.png" alt="Kompyuterda qavat xaritasi: 12 do'kon, Passo tanlangan va qizil belgi bilan, yon panelda Keldim" width="100%">
 <img src="docs/readme/desktop-catalog.png" alt="Kompyuterda do'konlar katalogi: qidiruv, kategoriya filtri, 4 ustunli ro'yxat" width="100%">
 
 <sub>Skrinshotlar jonli saytdan, demo ma'lumot bilan (2026-12-20).</sub>
@@ -85,7 +89,7 @@ Keyin oching:
 | Manzil | Nima |
 |---|---|
 | http://127.0.0.1:8000/admin/ | Admin panel |
-| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.2.0"}` |
+| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.3.0"}` |
 | http://127.0.0.1:8000/api/v1/stores?q=pasoo | Do'kon qidiruvi (lotin, kirill, xato harf bilan) |
 
 API manzillari: `mall`, `categories`, `floors`, `stores` (`?q=&category=&floor=`), `stores/<slug>`, `promotions`;
@@ -101,10 +105,10 @@ Kerak: Node.js 24 (CI dagidek) va ishlab turgan backend (yuqoridagi `runserver`)
 cd frontend
 cp .env.example .env.local    # API_URL va NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
 npm install
-npm run dev                   # http://localhost:3000/uz yoki /ru
+npm run dev                   # http://localhost:3000/uz yoki /ru, xarita: /uz/map
 ```
 
-**Testlar:** `npm test` (40 ta, transliteratsiya va katalog filtri), `npm run lint`.
+**Testlar:** `npm test` (57 ta: transliteratsiya, katalog filtri, xarita mantiqi), `npm run lint`.
 
 ## Deploy
 

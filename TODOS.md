@@ -1,11 +1,9 @@
 ## Now
-Phase 4: Stage 3 (map) all tasks built; 0.2.0 is live, map work pushed up to the pin. Left for "done": developer tests tap and pinch on a real phone.
-Next: release 0.3.0 (VERSION, CHANGELOG, README screenshots, tag).
-Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); floor plans still open (#4).
+Phase 4: Stage 3 released as 0.3.0 (interactive map), prepared; tag not made yet.
+Next: Stage 4 — tenant cabinet and promotions (docs/STAGES.md): restate its goal and tasks with the developer before starting.
+Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
-- [ ] Test tap, pinch and zoom on the map on a real phone (developer, Stage 3 done criterion)
-- [ ] Delete the stray zone A-02 in the live admin (developer)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -60,3 +58,6 @@ Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); fl
 - [x] Stage 3: "Xaritada ko'rish" on the store page, mapHref tests, click test in Chrome (0.2.0)
 - [x] Stage 3: catalog floor chip opens the map (stretched link), mouse click test (0.2.0)
 - [x] Stage 3: keyboard on the map: one Tab stop, arrows, Enter/Space, view follows focus (0.2.0)
+- [x] Stray zone A-02 deleted in the live admin (developer, 0.2.0)
+- [x] Stage 3: tap and pinch tested on a real phone (developer, 0.3.0)
+- [x] Stage 3 released: interactive floor map (0.3.0)

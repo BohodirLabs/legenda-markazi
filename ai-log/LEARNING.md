@@ -20,7 +20,7 @@
 - **Nega:** `role="button"` faqat ekran o'quvchiga "bu tugma" deydi; fokus va Enter/Space ni o'zimiz qo'shishimiz kerak (haqiqiy `<button>` buni tekin beradi, lekin SVG ichida `<button>` yo'q). Har zona alohida Tab bo'lsa, 12 do'kondan o'tish uchun 12 marta Tab bosish kerak; 100 do'konli markazda bu imkonsiz. WAI-ARIA "roving tabindex" naqshi: guruhga bitta kirish, ichida strelkalar. `nextZone` yo'nalish bo'yicha masofani 1 marta, yon og'ishni 2 marta hisoblaydi, shuning uchun "o'ngga" qatordagi keyingi do'konni tanlaydi.
 - **Muqobil:** Har zona `tabIndex=0` (oddiyroq, lekin ko'p Tab) yoki `aria-activedescendant` (fokus bitta joyda qoladi; ekran o'quvchilarda SVG bilan qo'llab-quvvatlash notekis).
 - **Tekshiruv savoli:** Nega strelka bosilganda `event.preventDefault()` chaqiramiz? U bo'lmasa nima bo'lardi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-20: "preventDefault brauzerning sahifani aylantirishini to'xtatadi, strelka faqat xaritada do'kon tanlaydi" — to'g'ri)
 
 ## 2026-12-20 — "Stretched link": bitta plitkada ikki havola
 - **Faza / stage:** 4 (Stage 3)
@@ -36,7 +36,7 @@
 - **Nega:** `pushState` tarixga yangi qadam qo'shadi, `replaceState` joriy qadamni almashtiradi. Har bosishda `pushState` qilsak, 5 ta do'kon bosgan odam xaritadan chiqish uchun "orqaga"ni 5 marta bosishi kerak bo'lardi. `replaceState` bilan havola har doim tanlangan do'konni ko'rsatadi (nusxalab yuborsa bo'ladi), tarix esa toza qoladi. "Keldim" dan keyin orqaga qaytilsa, ajratish yo'q: PRD dagi "ajratish o'chadi" shu.
 - **Muqobil:** URL ga umuman tegmaslik (oddiyroq, lekin nusxalangan havola noto'g'ri do'konni ochadi) yoki `router.push` (har bosish tarixga yoziladi).
 - **Tekshiruv savoli:** Agar do'kon bosilganda `pushState` ishlatganimizda, Passo → Volta → Nota bosib, keyin "orqaga" bossak nima ko'rinardi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-20: "pushState har safar qadam qo'shadi, orqaga eski do'konlarga qaytib yuradi; replaceState tarixni to'ldirmaydi, havola esa to'g'ri do'konni ochadi" — to'g'ri)
 
 ## 2026-12-20 — Qizil belgi: geometriya testi, `aria-hidden` va `prefers-reduced-motion`
 - **Faza / stage:** 4 (Stage 3)
