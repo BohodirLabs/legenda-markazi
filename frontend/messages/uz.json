@@ -83,7 +83,7 @@
     "zoomIn": "Yaqinlashtirish",
     "zoomOut": "Uzoqlashtirish",
     "zoomReset": "Butun qavatni ko'rsatish",
-    "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari.",
+    "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari. Klaviatura: Tab bilan rejaga kiring, strelkalar bilan yuring, Enter bilan tanlang.",
     "arrived": "Keldim",
     "arrivedHint": "Belgi o'chadi va do'kon sahifasi ochiladi."
   }

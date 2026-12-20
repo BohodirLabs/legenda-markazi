@@ -57,3 +57,35 @@ export function pinPath(x: number, y: number, size: number): string {
 
 /** Centre of the pin's round head, for the white dot inside it. */
 export const pinHead = (x: number, y: number, size: number) => ({ cx: x, cy: round(y - size * 0.65), r: round(size * 0.14) });
+
+export type Direction = "left" | "right" | "up" | "down";
+
+/**
+ * Arrow-key navigation on the plan: the zone whose marker lies in that direction
+ * and is closest, preferring zones in the same row (or column). Null at the edge.
+ * Distance along the arrow counts once, the sideways offset twice, so "right"
+ * picks the next shop in the row rather than a nearer one in the row below.
+ */
+export function nextZone<T extends Pick<Zone, "code" | "marker_x" | "marker_y">>(
+  zones: T[], from: T, direction: Direction,
+): T | null {
+  let best: T | null = null;
+  let bestScore = Infinity;
+  for (const z of zones) {
+    if (z.code === from.code) continue;
+    const dx = z.marker_x - from.marker_x;
+    const dy = z.marker_y - from.marker_y;
+    const [along, aside] =
+      direction === "right" ? [dx, dy] : direction === "left" ? [-dx, dy]
+      : direction === "down" ? [dy, dx] : [-dy, dx];
+    if (along <= 0) continue; // not in that direction
+    const score = along + 2 * Math.abs(aside);
+    if (score < bestScore) { best = z; bestScore = score; }
+  }
+  return best;
+}
+
+/** Reading order (top row first, then left to right): where Tab enters the plan. */
+export function firstZone<T extends Pick<Zone, "marker_x" | "marker_y">>(zones: T[]): T | null {
+  return [...zones].sort((a, b) => a.marker_y - b.marker_y || a.marker_x - b.marker_x)[0] ?? null;
+}

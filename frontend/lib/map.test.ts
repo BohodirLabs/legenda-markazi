@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateStore, mapHref, pinHead, pinPath, sortFloors, startFloor, viewBox } from "./map";
+import { firstZone, locateStore, mapHref, nextZone, pinHead, pinPath, sortFloors, startFloor, viewBox } from "./map";
 import type { Floor, Zone } from "./types";
 
 // The demo stores in seed_demo order: two rows of 6 shops (A-1..A-6, B-1..B-6).
@@ -103,5 +103,38 @@ describe("mapHref", () => {
 
   it("escapes a slug that is not URL-safe", () => {
     expect(mapHref("uz", "a&b c")).toBe("/uz/map?store=a%26b%20c");
+  });
+});
+
+describe("nextZone (arrow keys)", () => {
+  // The demo grid from seed_demo: A-1..A-6 on top (y 130), B-1..B-6 below (y 470), 155 apart.
+  const grid = DEMO.map((slug, i) => ({
+    code: demoCode(i), marker_x: 112.5 + (i % 6) * 155, marker_y: i < 6 ? 130 : 470,
+  }));
+  const at = (code: string) => grid.find((z) => z.code === code)!;
+  const go = (code: string, dir: "left" | "right" | "up" | "down") => nextZone(grid, at(code), dir)?.code ?? null;
+
+  it("moves along a row and between rows", () => {
+    expect(go("A-1", "right")).toBe("A-2");
+    expect(go("A-3", "left")).toBe("A-2");
+    expect(go("A-1", "down")).toBe("B-1");
+    expect(go("B-4", "up")).toBe("A-4");
+  });
+
+  it("stays in the row instead of jumping to a nearer shop in the other row", () => {
+    expect(go("A-6", "left")).toBe("A-5");
+    expect(go("B-1", "right")).toBe("B-2");
+  });
+
+  it("stops at the edge of the plan", () => {
+    expect(go("A-6", "right")).toBeNull();
+    expect(go("B-1", "left")).toBeNull();
+    expect(go("A-2", "up")).toBeNull();
+    expect(go("B-5", "down")).toBeNull();
+  });
+
+  it("enters the plan at the top-left shop", () => {
+    expect(firstZone([...grid].reverse())?.code).toBe("A-1");
+    expect(firstZone([])).toBeNull();
   });
 });

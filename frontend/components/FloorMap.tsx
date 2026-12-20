@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
-import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import { locateStore, pinHead, pinPath, sortFloors, startFloor, viewBox } from "@/lib/map";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { TransformComponent, TransformWrapper, type ReactZoomPanPinchContentRef } from "react-zoom-pan-pinch";
+import {
+  firstZone, locateStore, nextZone, pinHead, pinPath, sortFloors, startFloor, viewBox, type Direction,
+} from "@/lib/map";
 import type { Floor, Zone } from "@/lib/types";
 
 export type MapLabels = {
@@ -23,6 +25,10 @@ type Props = {
 
 // A DOM id for a zone, so the zoom library can find it ("zone-1-A-2").
 const zoneId = (floor: number, code: string) => `zone-${floor}-${code}`;
+
+const ARROWS: Record<string, Direction> = {
+  ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
+};
 
 // Zoom limits: 1 = the whole floor fits the box; 4 = shop names readable on a phone.
 const MAX_SCALE = 4;
@@ -44,7 +50,11 @@ export function FloorMapFromUrl(props: Omit<Props, "initialStore">) {
  * Zoom: pinch and drag on phones, +/- buttons, Ctrl + wheel on computers
  * (a plain wheel keeps scrolling the page). Opening with ?store= zooms to the store.
  * The selected store gets a red pin on its marker point; its name moves below the pin.
- * "Keldim" clears the highlight and opens the store page. Keyboard arrows come next.
+ * "Keldim" clears the highlight and opens the store page.
+ *
+ * Keyboard ("roving tabindex", WAI-ARIA pattern): the plan is ONE Tab stop, so
+ * Tab does not walk through every shop. Inside it the arrows move between shops
+ * (nextZone), Enter or Space selects. When zoomed in, the view follows the focus.
  */
 export function FloorMap({ locale, floors, storeNames, labels, initialStore = null }: Props) {
   const ordered = useMemo(() => sortFloors(floors), [floors]);
@@ -53,6 +63,8 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
   );
   const [floorNumber, setFloorNumber] = useState<number | null>(startFloor(floors, initialStore));
   const floor = ordered.find((f) => f.number === floorNumber) ?? ordered[0];
+  const [focusCode, setFocusCode] = useState<string | null>(null);
+  const zoomRef = useRef<ReactZoomPanPinchContentRef>(null);
 
   if (!floor) return <p className="text-center text-muted">{labels.noFloors}</p>;
 
@@ -68,6 +80,31 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
   // The pin shows only on the floor being viewed.
   const pinZone = location && location.floor.number === floor.number ? location.zone : null;
   const name = (z: Zone) => (z.store ? storeNames[z.store] : undefined);
+
+  // Shops that can be selected on this floor, and the one that holds the Tab stop:
+  // the last focused, else the selected store, else the top-left shop.
+  const shops = floor.zones.filter((z) => name(z));
+  const tabStop =
+    shops.find((z) => z.code === focusCode) ?? shops.find((z) => z.code === pinZone?.code) ?? firstZone(shops);
+
+  function onZoneKey(event: KeyboardEvent, z: Zone) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault(); // Space would scroll the page
+      select(z.store);
+      return;
+    }
+    const direction = ARROWS[event.key];
+    if (!direction) return;
+    event.preventDefault(); // arrows would scroll the page
+    const next = nextZone(shops, z, direction);
+    if (!next) return;
+    setFocusCode(next.code);
+    document.getElementById(`${zoneId(floor.number, next.code)}-btn`)?.focus();
+    // Zoomed in: bring the shop into view, keeping the zoom level.
+    const zoom = zoomRef.current;
+    const scale = zoom?.instance.getContext().state.scale ?? 1;
+    if (zoom && scale > 1.01) zoom.zoomToElement(zoneId(floor.number, next.code), scale, 200);
+  }
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -92,6 +129,7 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
           {/* key: a new floor starts unzoomed. */}
           <TransformWrapper
             key={floor.number}
+            ref={zoomRef}
             minScale={1}
             maxScale={MAX_SCALE}
             disablePadding
@@ -144,11 +182,15 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
               return (
                 <g
                   key={z.code}
+                  id={`${zoneId(floor.number, z.code)}-btn`}
                   role="button"
+                  tabIndex={z.code === tabStop?.code ? 0 : -1}
                   aria-pressed={isSelected}
                   aria-label={`${storeName}, ${fill(labels.zone, { zone: z.code })}`}
                   onClick={() => select(z.store)}
-                  className="group cursor-pointer"
+                  onKeyDown={(e) => onZoneKey(e, z)}
+                  onFocus={() => setFocusCode(z.code)}
+                  className="group cursor-pointer outline-none"
                 >
                   <path
                     id={zoneId(floor.number, z.code)}
@@ -158,7 +200,7 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
                       isSelected
                         ? "fill-copper stroke-copper-text"
                         : "fill-sand stroke-sand-dark group-hover:fill-sand-dark"
-                    }`}
+                    } group-focus-visible:stroke-navy group-focus-visible:[stroke-width:5]`}
                   />
                   <text
                     x={z.marker_x}
