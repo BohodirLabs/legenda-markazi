@@ -9,7 +9,7 @@ import type { Floor, Zone } from "@/lib/types";
 
 export type MapLabels = {
   floor: string; floors: string; choose: string; chooseLead: string;
-  openCard: string; zone: string; noFloors: string; planLabel: string;
+  arrived: string; arrivedHint: string; zone: string; noFloors: string; planLabel: string;
   zoomIn: string; zoomOut: string; zoomReset: string; zoomHint: string;
 };
 
@@ -44,7 +44,7 @@ export function FloorMapFromUrl(props: Omit<Props, "initialStore">) {
  * Zoom: pinch and drag on phones, +/- buttons, Ctrl + wheel on computers
  * (a plain wheel keeps scrolling the page). Opening with ?store= zooms to the store.
  * The selected store gets a red pin on its marker point; its name moves below the pin.
- * "Keldim" and keyboard arrows come in the next steps of Stage 3.
+ * "Keldim" clears the highlight and opens the store page. Keyboard arrows come next.
  */
 export function FloorMap({ locale, floors, storeNames, labels, initialStore = null }: Props) {
   const ordered = useMemo(() => sortFloors(floors), [floors]);
@@ -57,6 +57,14 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
   if (!floor) return <p className="text-center text-muted">{labels.noFloors}</p>;
 
   const location = locateStore(floors, selected);
+  // Keep ?store= in step with the selection (replace, not push: "back" leaves the map),
+  // so a copied link opens the same store.
+  function select(slug: string | null) {
+    setSelected(slug);
+    const url = slug ? `${window.location.pathname}?store=${encodeURIComponent(slug)}` : window.location.pathname;
+    window.history.replaceState(null, "", url);
+  }
+
   // The pin shows only on the floor being viewed.
   const pinZone = location && location.floor.number === floor.number ? location.zone : null;
   const name = (z: Zone) => (z.store ? storeNames[z.store] : undefined);
@@ -139,7 +147,7 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
                   role="button"
                   aria-pressed={isSelected}
                   aria-label={`${storeName}, ${fill(labels.zone, { zone: z.code })}`}
-                  onClick={() => setSelected(z.store)}
+                  onClick={() => select(z.store)}
                   className="group cursor-pointer"
                 >
                   <path
@@ -193,12 +201,17 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
             <p className="mt-1 text-sm text-muted">
               {fill(labels.floor, { floor: location.floor.number })} · {fill(labels.zone, { zone: location.zone.code })}
             </p>
+            {/* "Keldim" (PRD F4, #26): the visitor is at the store. Clear the highlight and
+                drop ?store= from this history entry, so "back" shows a clean map; the
+                link then opens the store page. */}
             <Link
               href={`/${locale}/stores/${selected}`}
-              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-sm text-white hover:bg-navy/90"
+              onClick={() => select(null)}
+              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-navy px-6 text-sm font-medium text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
             >
-              {labels.openCard}
+              {labels.arrived}
             </Link>
+            <p className="mt-2 text-xs text-muted">{labels.arrivedHint}</p>
           </>
         ) : (
           <>

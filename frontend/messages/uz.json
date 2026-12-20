@@ -75,13 +75,14 @@
     "floors": "Qavatlar",
     "choose": "Do'konni tanlang",
     "chooseLead": "Rejadagi do'konni bosing: u bo'yaladi va qayerdaligi shu yerda chiqadi.",
-    "openCard": "Do'kon sahifasi",
     "zone": "{zone} zona",
     "noFloors": "Qavat rejasi hali qo'shilmagan.",
     "planLabel": "{floor}-qavat rejasi",
     "zoomIn": "Yaqinlashtirish",
     "zoomOut": "Uzoqlashtirish",
     "zoomReset": "Butun qavatni ko'rsatish",
-    "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari."
+    "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari.",
+    "arrived": "Keldim",
+    "arrivedHint": "Belgi o'chadi va do'kon sahifasi ochiladi."
   }
 }
