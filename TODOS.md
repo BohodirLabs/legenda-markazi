@@ -1,14 +1,13 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): API live (legenda-api.onrender.com), site live and responsive (legenda-mall.vercel.app); typo search on the live site fails until CORS is set.
-Next: CORS (DEPLOY.md step 4), superadmin (step 5), then the rate limit (~350/min instead of 120) and the "Render asleep" check; then release 0.2.0.
-Developer: set DJANGO_CORS_ALLOWED_ORIGINS on Render; decide on the temporary /debug/client-ip endpoint; show the desktop layout to the customer.
+Phase 4, Stage 2 (0.2.0): API and site live, responsive, CORS and superadmin done. Rate limit cause found: Render's X-Forwarded-For is "client, Cloudflare, load balancer", fix NUM_PROXIES=3 (not deployed yet).
+Next: deploy NUM_PROXIES=3, confirm with /debug/client-ip and DEPLOY.md check 6, remove the debug endpoint; "Render asleep" check; release 0.2.0.
+Developer: show the desktop layout to the customer.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
-- [ ] Stage 2: CORS and superadmin (DEPLOY.md steps 4–5)
-- [ ] Stage 2: rate limit on Render lets ~350/min through instead of 120: measure where the client IP comes from
+- [ ] Stage 2: rate limit: confirm NUM_PROXIES=3 live, then remove DJANGO_DEBUG_IP and /debug/client-ip
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -48,3 +47,4 @@ Developer: set DJANGO_CORS_ALLOWED_ORIGINS on Render; decide on the temporary /d
 - [x] Stage 2: Neon prod branch and Render API live, post-deploy checks 1–4 pass (0.1.0)
 - [x] Stage 2: site deployed on Vercel (0.1.0)
 - [x] Stage 2: responsive layout for tablet and desktop, menu on top from 768 px (0.1.0)
+- [x] Stage 2: CORS for the live site, superadmin created (0.1.0)

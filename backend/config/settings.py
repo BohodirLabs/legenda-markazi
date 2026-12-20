@@ -205,7 +205,8 @@ if not DEBUG:
 
 # How many proxies sit in front of Django. The rate limit then takes the client
 # IP from X-Forwarded-For instead of trusting the whole header (which a client
-# can fake). Unset locally (no proxy); 1 on Render. Checked after deploy: docs/DEPLOY.md.
+# can fake). Unset locally (no proxy). 3 on Render: measured 2026-12-20, the header
+# arrives as "client, Cloudflare, Render load balancer" (decisions.md). Checked after deploy: docs/DEPLOY.md.
 if os.environ.get("DJANGO_NUM_PROXIES"):
     REST_FRAMEWORK["NUM_PROXIES"] = int(os.environ["DJANGO_NUM_PROXIES"])
 

@@ -1,7 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 
 from django.core.cache import cache
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 from rest_framework.request import Request
 from rest_framework.test import APIRequestFactory
 
@@ -30,3 +30,23 @@ class AnonThrottleTests(SimpleTestCase):
             self.allow("203.0.113.5")
         self.assertFalse(self.allow("203.0.113.5"))
         self.assertTrue(self.allow("198.51.100.7"))
+
+
+# The real X-Forwarded-For shape on Render, measured 2026-12-20 with /debug/client-ip:
+# "<client>, <Cloudflare edge>, <Render load balancer>". Edge and balancer IPs change
+# between requests; with NUM_PROXIES=1 the limit counted the balancer, not the visitor.
+@override_settings(REST_FRAMEWORK={"NUM_PROXIES": 3})
+class RenderProxyChainTests(SimpleTestCase):
+    """Protects the per-visitor limit behind Render: count the visitor, not the proxies."""
+
+    def ident(self, xff):
+        request = Request(APIRequestFactory().get("/", HTTP_X_FORWARDED_FOR=xff, REMOTE_ADDR="127.0.0.1"))
+        return AnonRateThrottle().get_ident(request)
+
+    def test_visitor_ip_is_the_key_whatever_proxy_served_it(self):
+        self.assertEqual(self.ident("198.51.100.4, 172.71.0.1, 10.29.0.1"), "198.51.100.4")
+        self.assertEqual(self.ident("198.51.100.4, 172.68.0.9, 10.29.0.7"), "198.51.100.4")
+
+    def test_fake_header_from_the_visitor_is_ignored(self):
+        # A client's own X-Forwarded-For is put in front; the real IP stays third from the end.
+        self.assertEqual(self.ident("203.0.113.9, 198.51.100.4, 172.68.0.9, 10.29.0.7"), "198.51.100.4")

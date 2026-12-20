@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — X-Forwarded-For va proxy zanjiri
+- **Faza / stage:** 4 (Stage 2)
+- **Qaror / vaziyat:** Rate limit 120/min o'rniga ~350/min o'tkazardi. Vaqtinchalik `/debug/client-ip` bilan o'lchadik: so'rov bizgacha 2 ta proxy orqali keladi (Cloudflare, keyin Render load balancer), har biri `X-Forwarded-For` oxiriga oldingi IP ni qo'shadi: `mijoz, cloudflare, render_lb`. `NUM_PROXIES=1` oxirgi IP ni (load balancer) olardi → `NUM_PROXIES=3`.
+- **Nega:** Server faqat o'ziga eng yaqin proxy ni ko'radi. Mijoz IP si sarlavha ichida, va qaysi o'rinda turishini **proxy soni** belgilaydi. Mijoz sarlavhani soxtalashtirsa, uning yozgani boshiga tushadi, oxiridan 3-o'rin esa baribir haqiqiy IP. Avval o'lchab, keyin tuzatdik: kechagi ikki taxmin (worker, thread) noto'g'ri chiqqan edi.
+- **Muqobil:** Cloudflare `CF-Connecting-IP` sarlavhasi. Ishonchli, lekin maxsus kod kerak va Cloudflare ni chetlab o'tib bo'lmasligini isbotlay olmaymiz.
+- **Tekshiruv savoli:** Agar Render yana bitta proxy qo'shsa, `NUM_PROXIES=3` bilan limit kimni hisoblaydi?
+- **Holat:** needs review
+
 ## 2026-12-19 — Responsive dizayn: breakpoint va mobile-first
 - **Faza / stage:** 4 (Stage 2)
 - **Qaror / vaziyat:** Sayt faqat telefon kengligida (448 px) chiqayotgan edi. Tailwind breakpoint lari qo'shildi: oddiy klass telefon uchun, `md:` 768 px dan (planshet), `lg:` 1024 px dan (kompyuter). Umumiy kenglik `page-container` utility'da (`globals.css`). Menyu telefonda pastda, `md:` dan tepada.

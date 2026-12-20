@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — `NUM_PROXIES=3` on Render (supersedes 2026-12-19 "NUM_PROXIES=1")
+Why: measured with the temporary `/debug/client-ip` (15 requests): X-Forwarded-For arrives as "client, Cloudflare edge (172.68/69/71.x), Render load balancer (10.29.x)". With 1 the limit counted the load balancer: 3 different keys in 15 requests, which explains ~350/min (3 x 120) and means all visitors shared those few counters. A fake header goes in front ("fake, client, edge, lb"), so the 3rd from the end is still the real client. Cloudflare's `CF-Connecting-IP` also holds the client IP.
+Rejected: reading `CF-Connecting-IP` / `True-Client-IP` (needs custom throttle code, and we cannot prove a client can never send it past Render); DatabaseCache/Redis (would not help: the key itself was wrong).
+Revisit when: Render changes its proxy chain (the DEPLOY.md check 6 then fails) or the API moves behind a custom domain/CDN.
+
 ## 2026-12-19 — Site is responsive: phone 1 column, tablet (md, 768 px) 2–3 columns, desktop (lg, 1024 px) up to 1152 px wide; the menu moves from the bottom to a top bar from md
 Why: the customer's request (developer, 2026-12-19) is phone, tablet and computer; PRD said "responsive, mobile-first", but the code capped every page at `max-w-md` (448 px). A top menu is where desktop users look; the bottom tab bar stays on phones where the thumb reaches it.
 Rejected: a separate desktop design or a second set of components (twice the code for 4 pages); keeping the bottom bar on desktop (unusual on a 1440 px screen, wastes height).

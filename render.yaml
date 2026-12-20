@@ -30,7 +30,7 @@ services:
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_NUM_PROXIES
-        value: "1"
+        value: "3"  # client, Cloudflare, Render LB: measured 2026-12-20 (decisions.md)
       # Asked once, when the Blueprint is created; never stored in git.
       - key: DATABASE_URL
         sync: false
