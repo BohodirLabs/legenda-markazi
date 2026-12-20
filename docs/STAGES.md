@@ -63,13 +63,13 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 **Maqsad:** tanlangan do'kon xaritada aniq ko'rinadi.
 **Vazifalar:**
 - [x] Demo qavat rejasi (SVG) va zonalar
-- [ ] Xarita komponenti: qavat tanlash, bosish, zoom
-- [ ] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
+- [x] Xarita komponenti: qavat tanlash, bosish, zoom
+- [x] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
 - [ ] Katalog va kartochkadan xaritaga o'tish
 - [ ] Klaviatura bilan tanlash
 
 **Tayyor:**
-- [ ] Har bir demo do'kon to'g'ri zonani ko'rsatadi (test)
+- [x] Har bir demo do'kon to'g'ri zonani ko'rsatadi (test: frontend/lib/map.test.ts)
 - [ ] Telefonda bosish va zoom ishlaydi
 
 ## Stage 4 — Ijarachi kabineti va aksiyalar · 0.4.0

@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — `history.replaceState` va `pushState`: "orqaga" tugmasi nimani ko'rsatadi
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Xaritada do'kon bosilsa, manzil `?store=<slug>` ga **almashtiriladi** (`replaceState`). "Keldim" bosilsa, `?store=` olib tashlanadi, keyin do'kon sahifasi ochiladi. Chrome'ni DevTools protokoli orqali boshqarib tekshirildi: ochish → boshqa do'konni bosish → "Keldim" → orqaga; har qadamda URL va belgi kutilganidek.
+- **Nega:** `pushState` tarixga yangi qadam qo'shadi, `replaceState` joriy qadamni almashtiradi. Har bosishda `pushState` qilsak, 5 ta do'kon bosgan odam xaritadan chiqish uchun "orqaga"ni 5 marta bosishi kerak bo'lardi. `replaceState` bilan havola har doim tanlangan do'konni ko'rsatadi (nusxalab yuborsa bo'ladi), tarix esa toza qoladi. "Keldim" dan keyin orqaga qaytilsa, ajratish yo'q: PRD dagi "ajratish o'chadi" shu.
+- **Muqobil:** URL ga umuman tegmaslik (oddiyroq, lekin nusxalangan havola noto'g'ri do'konni ochadi) yoki `router.push` (har bosish tarixga yoziladi).
+- **Tekshiruv savoli:** Agar do'kon bosilganda `pushState` ishlatganimizda, Passo → Volta → Nota bosib, keyin "orqaga" bossak nima ko'rinardi?
+- **Holat:** needs review
+
 ## 2026-12-20 — Qizil belgi: geometriya testi, `aria-hidden` va `prefers-reduced-motion`
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Belgi (tomchi shaklidagi pin) SVG `path` bo'lib, uni `pinPath(x, y, size)` sof funksiyasi chizadi: uchi aynan admin bergan nuqtada, boshi tepada. Test uchi shu nuqtada ekanini va shakl undan pastga tushmasligini tekshiradi. Belgi `aria-hidden`, chunki do'kon qayerdaligini yon panel matn bilan aytadi. Tushish animatsiyasi faqat `motion-safe:` bilan ishlaydi.
