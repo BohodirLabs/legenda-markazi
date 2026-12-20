@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Map zoom: react-zoom-pan-pinch 4.4.0, mouse wheel zooms only with Ctrl
+Why: pinch, drag, double-tap and zoom-to-element come ready (ARCHITECTURE.md picked it); version pinned exactly, MIT, peer React "*", released 2026-11-19 (over 2 weeks old). A plain wheel over the map would trap page scrolling on desktop, so the wheel zooms only with Ctrl/Cmd (trackpad pinch sends Ctrl + wheel); +/- buttons are always there. `releaseAtBounds` gives a one-finger drag back to the page when the map is not zoomed.
+Rejected: svg-pan-zoom (not React, we would sync its state by hand); our own pinch code (touch gestures are easy to get wrong on phones); wheel zoom without a key (page scroll gets stuck on the map).
+Revisit when: users on the real phone test say the gestures feel wrong, or the library stops being maintained.
+
 ## 2026-12-20 — `NUM_PROXIES=3` on Render (supersedes 2026-12-19 "NUM_PROXIES=1")
 Why: measured with the temporary `/debug/client-ip` (15 requests): X-Forwarded-For arrives as "client, Cloudflare edge (172.68/69/71.x), Render load balancer (10.29.x)". With 1 the limit counted the load balancer: 3 different keys in 15 requests, which explains ~350/min (3 x 120) and means all visitors shared those few counters. A fake header goes in front ("fake, client, edge, lb"), so the 3rd from the end is still the real client. Cloudflare's `CF-Connecting-IP` also holds the client IP.
 Rejected: reading `CF-Connecting-IP` / `True-Client-IP` (needs custom throttle code, and we cannot prove a client can never send it past Render); DatabaseCache/Redis (would not help: the key itself was wrong).

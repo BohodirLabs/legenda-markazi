@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Zoom: kutubxona tanlash va "scroll tuzog'i"
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Xaritaga `react-zoom-pan-pinch` 4.4.0 qo'shildi (`--save-exact`). Telefonda ikki barmoq bilan, kompyuterda Ctrl + g'ildirak yoki +/− tugmalari bilan zoom qilinadi. `?store=` bilan ochilganda xarita shu do'konga yaqinlashadi (`zoomToElement`). Boshqa qavatga o'tilsa, zoom `key` orqali boshidan boshlanadi.
+- **Nega:** Kutubxonani tanlashdan oldin `npm view` bilan tekshirdik: oxirgi versiya, litsenziya (MIT), qaysi React bilan ishlashi (peer), chiqqan sanasi (2 haftadan eski bo'lsa, yangi xatolari allaqachon topilgan bo'ladi). Versiyani aniq qotirdik, toki `npm install` uni o'zicha yangilab yubormasin. Oddiy g'ildirak bilan zoom qilinsa, sichqoncha xarita ustida turganda sahifa pastga aylanmay qoladi ("scroll tuzog'i"). Shuning uchun Ctrl so'raladi; Google Maps ham saytlarga qo'yilganda shunday qiladi.
+- **Muqobil:** `svg-pan-zoom` (React emas, holatni qo'lda moslashtirish kerak) yoki o'zimiz yozish (touch hodisalarida xato qilish oson). Kichik loyihada tayyor, ko'p ishlatilgan kutubxona arzonroq.
+- **Tekshiruv savoli:** `TransformWrapper` ga `key={floor.number}` nega berildi? U bo'lmasa, 2-qavatga o'tganda nima bo'lardi?
+- **Holat:** understood (2026-12-20: "key bo'lmasa TransformWrapper qayta yaratilmaydi, 2-qavat 1-qavatdagi zoom bilan qoladi" — to'g'ri)
+
 ## 2026-12-20 — Xarita: sof mantiq alohida, SVG `viewBox` va grid ustunining kengligi
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Xarita ikkiga bo'lindi: `lib/map.ts` (do'konning qavati va zonasini topish, qaysi qavatni ochish) va `components/FloorMap.tsx` (chizish va bosish). Reja API dagi `width`/`height` dan `viewBox` qilib chiziladi. Telefonda xarita ekrandan chiqib ketmasligi uchun ustun `minmax(0,1fr)` qilindi.

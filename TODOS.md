@@ -1,6 +1,6 @@
 ## Now
 Phase 4: Stage 3 (map) in progress. 0.2.0 tagged and live. Map page /uz/map: floor plan from the API, click selects a store, ?store= opens it.
-Next: zoom with react-zoom-pan-pinch (texts are small on phones), then red marker and "Keldim".
+Zoom added (pinch, +/- buttons, Ctrl + wheel, zoom to ?store=). Next: test pinch on a real phone, then red marker and "Keldim".
 Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); floor plans still open (#4).
 
 ## Open
@@ -53,3 +53,4 @@ Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); fl
 - [x] Stage 2: site opens while Render sleeps, measured (0.2.0)
 - [x] Stage 2 released: public site and first deploy (0.2.0)
 - [x] Stage 3: map page, floor plan SVG from the API, store selection, 9 map tests (0.2.0)
+- [x] Stage 3: zoom with react-zoom-pan-pinch, zoom to the selected store (0.2.0)
