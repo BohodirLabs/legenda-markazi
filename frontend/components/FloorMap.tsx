@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
 import { locateStore, sortFloors, startFloor, viewBox } from "@/lib/map";
 import type { Floor, Zone } from "@/lib/types";
 
 export type MapLabels = {
   floor: string; floors: string; choose: string; chooseLead: string;
   openCard: string; zone: string; noFloors: string; planLabel: string;
+  zoomIn: string; zoomOut: string; zoomReset: string; zoomHint: string;
 };
 
 type Props = {
@@ -18,6 +20,13 @@ type Props = {
   labels: MapLabels;
   initialStore?: string | null;
 };
+
+// A DOM id for a zone, so the zoom library can find it ("zone-1-A-2").
+const zoneId = (floor: number, code: string) => `zone-${floor}-${code}`;
+
+// Zoom limits: 1 = the whole floor fits the box; 4 = shop names readable on a phone.
+const MAX_SCALE = 4;
+const STORE_SCALE = 2.5; // how close to come when the map opens on a store
 
 const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
@@ -31,7 +40,9 @@ export function FloorMapFromUrl(props: Omit<Props, "initialStore">) {
 /**
  * Floor plan drawn as SVG from the API zones (ARCHITECTURE.md 5.3).
  * A zone with a store is a button: click or tap selects it and paints it copper.
- * Zoom, the red marker and keyboard arrows come in the next steps of Stage 3.
+ * Zoom: pinch and drag on phones, +/- buttons, Ctrl + wheel on computers
+ * (a plain wheel keeps scrolling the page). Opening with ?store= zooms to the store.
+ * The red marker and keyboard arrows come in the next steps of Stage 3.
  */
 export function FloorMap({ locale, floors, storeNames, labels, initialStore = null }: Props) {
   const ordered = useMemo(() => sortFloors(floors), [floors]);
@@ -65,7 +76,42 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
           </div>
         )}
 
-        <div className="rounded-2xl border border-sand bg-white p-2 md:p-3">
+        <div className="relative overflow-hidden rounded-2xl border border-sand bg-white p-2 md:p-3">
+          {/* key: a new floor starts unzoomed. */}
+          <TransformWrapper
+            key={floor.number}
+            minScale={1}
+            maxScale={MAX_SCALE}
+            disablePadding
+            wheel={{ activationKeys: ["Control", "Meta"] }}
+            panning={{ releaseAtBounds: true }}
+            doubleClick={{ step: 0.7 }}
+            onInit={(ref) => {
+              const start = locateStore([floor], selected);
+              if (start) ref.zoomToElement(zoneId(floor.number, start.zone.code), STORE_SCALE, 0);
+            }}
+          >
+            {({ zoomIn, zoomOut, resetTransform }) => (
+              <>
+                <div className="absolute top-3 right-3 z-10 flex flex-col overflow-hidden rounded-xl border border-sand-dark bg-white/95 shadow-sm md:top-4 md:right-4">
+                  {[
+                    { label: labels.zoomIn, text: "+", run: () => zoomIn(0.7) },
+                    { label: labels.zoomOut, text: "\u2212", run: () => zoomOut(0.7) },
+                    { label: labels.zoomReset, text: "\u2922", run: () => resetTransform() },
+                  ].map((b) => (
+                    <button
+                      key={b.label}
+                      type="button"
+                      aria-label={b.label}
+                      title={b.label}
+                      onClick={b.run}
+                      className="flex size-11 items-center justify-center text-xl text-navy not-last:border-b not-last:border-sand hover:bg-blush focus-visible:outline-2 focus-visible:outline-copper"
+                    >
+                      {b.text}
+                    </button>
+                  ))}
+                </div>
+                <TransformComponent wrapperStyle={{ width: "100%" }} contentStyle={{ width: "100%" }}>
           <svg
             viewBox={viewBox(floor)}
             role="group"
@@ -93,6 +139,7 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
                   className="group cursor-pointer"
                 >
                   <path
+                    id={zoneId(floor.number, z.code)}
                     d={z.svg_path}
                     strokeWidth={2}
                     className={`transition-colors motion-reduce:transition-none ${
@@ -111,7 +158,12 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
               );
             })}
           </svg>
+                </TransformComponent>
+              </>
+            )}
+          </TransformWrapper>
         </div>
+        <p className="mt-2 text-center text-xs text-muted">{labels.zoomHint}</p>
       </div>
 
       <aside aria-live="polite" className="self-start rounded-2xl border border-sand bg-white p-4">

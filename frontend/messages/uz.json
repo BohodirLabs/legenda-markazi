@@ -78,6 +78,10 @@
     "openCard": "Do'kon sahifasi",
     "zone": "{zone} zona",
     "noFloors": "Qavat rejasi hali qo'shilmagan.",
-    "planLabel": "{floor}-qavat rejasi"
+    "planLabel": "{floor}-qavat rejasi",
+    "zoomIn": "Yaqinlashtirish",
+    "zoomOut": "Uzoqlashtirish",
+    "zoomReset": "Butun qavatni ko'rsatish",
+    "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari."
   }
 }
