@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Qizil belgi: geometriya testi, `aria-hidden` va `prefers-reduced-motion`
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Belgi (tomchi shaklidagi pin) SVG `path` bo'lib, uni `pinPath(x, y, size)` sof funksiyasi chizadi: uchi aynan admin bergan nuqtada, boshi tepada. Test uchi shu nuqtada ekanini va shakl undan pastga tushmasligini tekshiradi. Belgi `aria-hidden`, chunki do'kon qayerdaligini yon panel matn bilan aytadi. Tushish animatsiyasi faqat `motion-safe:` bilan ishlaydi.
+- **Nega:** Belgining uchi nuqtani ko'rsatadi; agar shakl nuqtaning o'rtasida tursa, "do'kon shu yerda" deyish noaniq bo'ladi. Buni ko'z bilan emas, test bilan ushlab turamiz. Ekran o'quvchi (ko'zi ojizlar uchun) ma'nosiz shaklni o'qimasligi uchun `aria-hidden`. Ba'zi odamlarda harakat bosh aylanishi chaqiradi va ular tizimda "harakatni kamaytirish"ni yoqadi. `motion-safe:` ularga animatsiyani ko'rsatmaydi.
+- **Muqobil:** Belgini HTML `div` qilib xarita ustiga qo'yish. Bu holda zoom qilinganda uning joyini o'zimiz hisoblashimiz kerak bo'ladi; SVG ichida u zona bilan birga o'z-o'zidan kattalashadi.
+- **Tekshiruv savoli:** Nega belgi SVG ichida chizildi, xarita ustiga qo'yilgan alohida rasm emas?
+- **Holat:** needs review
+
 ## 2026-12-20 — Zoom: kutubxona tanlash va "scroll tuzog'i"
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Xaritaga `react-zoom-pan-pinch` 4.4.0 qo'shildi (`--save-exact`). Telefonda ikki barmoq bilan, kompyuterda Ctrl + g'ildirak yoki +/− tugmalari bilan zoom qilinadi. `?store=` bilan ochilganda xarita shu do'konga yaqinlashadi (`zoomToElement`). Boshqa qavatga o'tilsa, zoom `key` orqali boshidan boshlanadi.
