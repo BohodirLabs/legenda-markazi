@@ -1,13 +1,14 @@
-"""Admin pages for mall content (superadmin and content manager).
+"""Admin pages for mall content: superadmin, content manager and tenants.
 
-Tenant restrictions ("only my own store") come in Stage 4; until then only
-staff users with model permissions can open these pages.
+Tenants (Stage 4) see only their own store, its photos, products and
+promotions: see tenancy.py for how that is enforced.
 """
 
 from django.contrib import admin
 from django.utils import timezone
 
 from .models import Category, Floor, MallInfo, Product, Promotion, Store, StorePhoto, Zone
+from .tenancy import TenantScopedMixin, _is_tenant
 
 
 @admin.register(MallInfo)
@@ -56,19 +57,20 @@ class CategoryAdmin(admin.ModelAdmin):
     prepopulated_fields = {"slug": ("name_uz",)}
 
 
-class StorePhotoInline(admin.TabularInline):
+class StorePhotoInline(TenantScopedMixin, admin.TabularInline):
     model = StorePhoto
+    tenant_readonly_fields = ()  # a photo has no is_hidden; the tenant manages their photos
     extra = 0
 
 
-class ProductInline(admin.TabularInline):
+class ProductInline(TenantScopedMixin, admin.TabularInline):
     model = Product
     extra = 0
     fields = ("name_uz", "name_ru", "price", "is_available", "image", "is_hidden")
     show_change_link = True
 
 
-class PromotionInline(admin.StackedInline):
+class PromotionInline(TenantScopedMixin, admin.StackedInline):
     model = Promotion
     extra = 0
     fields = (("title_uz", "title_ru"), ("starts_at", "ends_at"), "is_hidden")
@@ -76,7 +78,10 @@ class PromotionInline(admin.StackedInline):
 
 
 @admin.register(Store)
-class StoreAdmin(admin.ModelAdmin):
+class StoreAdmin(TenantScopedMixin, admin.ModelAdmin):
+    store_lookup = "pk"
+    # The slug is the store's web address: changing it would break shared links.
+    tenant_readonly_fields = ("slug", "is_hidden")
     list_display = ("name", "floor_and_zone", "phone", "is_hidden", "updated_at")
     list_filter = ("is_hidden", "categories", "zone__floor")
     search_fields = ("name", "keywords", "slug")
@@ -94,6 +99,10 @@ class StoreAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         return super().get_queryset(request).select_related("zone__floor")
 
+    def get_prepopulated_fields(self, request, obj=None):
+        # A read-only slug has no input to fill from the name.
+        return {} if _is_tenant(request) else super().get_prepopulated_fields(request, obj)
+
     @admin.display(description="Floor / zone")
     def floor_and_zone(self, obj):
         zone = getattr(obj, "zone", None)
@@ -101,7 +110,7 @@ class StoreAdmin(admin.ModelAdmin):
 
 
 @admin.register(Product)
-class ProductAdmin(admin.ModelAdmin):
+class ProductAdmin(TenantScopedMixin, admin.ModelAdmin):
     list_display = ("name_uz", "store", "price", "is_available", "is_hidden", "updated_at")
     list_filter = ("is_available", "is_hidden", "store")
     search_fields = ("name_uz", "name_ru", "store__name")
@@ -110,7 +119,7 @@ class ProductAdmin(admin.ModelAdmin):
 
 
 @admin.register(Promotion)
-class PromotionAdmin(admin.ModelAdmin):
+class PromotionAdmin(TenantScopedMixin, admin.ModelAdmin):
     list_display = ("title_uz", "store", "starts_at", "ends_at", "status", "is_hidden")
     list_filter = ("is_hidden", "store")
     search_fields = ("title_uz", "title_ru", "store__name")
