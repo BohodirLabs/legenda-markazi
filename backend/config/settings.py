@@ -209,7 +209,3 @@ if not DEBUG:
 # arrives as "client, Cloudflare, Render load balancer" (decisions.md). Checked after deploy: docs/DEPLOY.md.
 if os.environ.get("DJANGO_NUM_PROXIES"):
     REST_FRAMEWORK["NUM_PROXIES"] = int(os.environ["DJANGO_NUM_PROXIES"])
-
-# TEMPORARY: turns on GET /debug/client-ip to measure the client IP behind Render's
-# proxies. Off by default; remove this and the view once the rate limit is fixed.
-DEBUG_CLIENT_IP = os.environ.get("DJANGO_DEBUG_IP") == "1"

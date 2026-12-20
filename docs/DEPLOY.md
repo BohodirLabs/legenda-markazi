@@ -82,7 +82,7 @@ Oxirida `429` chiqishi kerak. Ketma-ket so'rovlar 60 soniyadan uzoq cho'zilsa li
 ```bash
 seq 1 200 | xargs -P 15 -I{} sh -c 'curl -s -o /dev/null -w "%{http_code}\n" -H "X-Forwarded-For: 10.9.0.$(({}%250))" https://<api>/api/v1/categories' | sort | uniq -c
 ```
-Kutilgan: ~120 ta `200`, qolgani `429`. Hammasi `200` bo'lsa: `DJANGO_NUM_PROXIES` yoki gunicorn worker soni noto'g'ri (decisions.md, 2026-12-19).
+Kutilgan: ~120 ta `200`, qolgani `429`. Hammasi `200` bo'lsa: `DJANGO_NUM_PROXIES` (Render da `3`: mijoz, Cloudflare, load balancer) yoki gunicorn worker soni noto'g'ri (decisions.md, 2026-12-20). 2026-12-20 natijasi: 120 × `200`, qolgani `429`.
 
 ## Yangi versiya chiqarish
 
