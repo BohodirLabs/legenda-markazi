@@ -75,7 +75,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 ## Stage 4 — Ijarachi kabineti va aksiyalar · 0.4.0
 **Maqsad:** ijarachi o'z narxini o'zgartiradi va u saytda darhol chiqadi.
 **Vazifalar:**
-- [ ] Ijarachi faqat o'z do'konini ko'radi va tahrirlaydi
+- [x] Ijarachi faqat o'z do'konini ko'radi va tahrirlaydi
 - [ ] Audit jurnali: kim, qachon, eski va yangi qiymat
 - [ ] Kontent-menejer kontentni yashira oladi
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
@@ -84,7 +84,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [ ] Saqlanganda sayt keshi yangilanadi
 
 **Tayyor:**
-- [ ] Ijarachi boshqa do'konni URL ni o'zgartirib ham ocha olmaydi (test)
+- [x] Ijarachi boshqa do'konni URL ni o'zgartirib ham ocha olmaydi (test: backend/mall/test_tenant.py)
 - [ ] Narx o'zgarishi jurnalda va bir necha soniyada saytda ko'rinadi (Render uyg'oq paytda)
 
 ## Stage 5 — Telegram bot · 0.5.0

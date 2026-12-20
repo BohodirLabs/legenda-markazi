@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Avtorizatsiya: model ruxsati + qator filtri, IDOR va "mutatsiya" bilan testni tekshirish
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Ijarachi admin panelda faqat o'z do'konini ko'radi. Ikki qatlam: (1) `tenant` guruhiga model ruxsatlari (migratsiya 0004): qaysi **turdagi** narsani ko'radi/o'zgartiradi; (2) `TenantScopedMixin` (`mall/tenancy.py`): shu tur ichida faqat **o'z do'koniga** tegishli qatorlar. 13 test ijarachini "hujumchi" qilib o'ynaydi: ro'yxat, URL dagi boshqa id, qo'lda yuborilgan POST, do'kon tanlagich. Keyin filtr ataylab o'chirildi: 10 test yiqildi, demak testlar haqiqatan himoya qiladi.
+- **Nega:** Autentifikatsiya "sen kimsan?" (login), avtorizatsiya "senga nima mumkin?". Faqat model ruxsati bo'lsa, ijarachi `/admin/mall/store/4/change/` deb boshqa do'kon raqamini yozib ocha olardi: bu eng keng tarqalgan xatolardan biri, **IDOR** (Insecure Direct Object Reference) deyiladi. Django admin obyektni `get_queryset()` orqali qidiradi, shuning uchun filtrni shu yerga qo'ysak, boshqa do'kon ijarachi uchun "mavjud emas". Ekranda tugmani yashirish himoya emas: server har so'rovni o'zi tekshirishi kerak (shu sababli POST testi bor). "Mutatsiya" (kodni ataylab buzib, test yiqilishini ko'rish) yashil testning haqiqatan nimanidir tekshirayotganini isbotlaydi.
+- **Muqobil:** Alohida kabinet sahifalari (ko'proq kod va ko'proq xato imkoni) yoki `django-guardian` (har obyekt uchun alohida ruxsat qatori; "bitta ijarachi = bitta do'kon" uchun ortiqcha).
+- **Tekshiruv savoli:** Agar biz faqat menyudan "Do'konlar" havolasini yashirib, `get_queryset` filtrini qo'ymaganimizda, ijarachi boshqa do'konni qanday ochishi mumkin edi?
+- **Holat:** needs review
+
 ## 2026-12-20 — Klaviatura: "roving tabindex" va strelkalar bilan yurish
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Xarita zonalari oldin klaviaturadan umuman yopiq edi (`role="button"` bor, `tabIndex` yo'q). Endi butun reja **bitta** Tab to'xtash joyi: faqat bitta zona `tabIndex=0`, qolganlari `-1`. Ichkarida strelkalar yaqin do'konga o'tadi (`nextZone`, 6 test), Enter/Space tanlaydi, zoom qilingan bo'lsa ko'rinish fokusga ergashadi. Fokusda zona chegarasi qalin to'q rangga o'tadi. Chrome'da haqiqiy tugma hodisalari bilan tekshirildi.

@@ -95,7 +95,7 @@ Keyin oching:
 API manzillari: `mall`, `categories`, `floors`, `stores` (`?q=&category=&floor=`), `stores/<slug>`, `promotions`;
 hammasi `/api/v1/` ostida, faqat o'qish uchun. Batafsil: [ARCHITECTURE.md, 4-bo'lim](docs/ARCHITECTURE.md).
 
-**Testlar:** `python manage.py test --noinput` (64 ta; Neon da bir necha daqiqa oladi). Har push da GitHub Actions ham ishga tushiradi.
+**Testlar:** `python manage.py test --noinput` (77 ta; Neon da bir necha daqiqa oladi). Har push da GitHub Actions ham ishga tushiradi.
 
 ## Ishga tushirish: sayt
 

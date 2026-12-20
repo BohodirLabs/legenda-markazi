@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Tenant access: model permissions plus row scoping in the admin; no deletes except photos
+Why: two layers, each tested: the `tenant` group gets only view/change on Store and view/add/change on Product, Promotion and StorePhoto (+ delete photo), migration 0004; `TenantScopedMixin` filters every admin query to `user.store`, so another store's id in the URL "does not exist". 13 tests; with the filter switched off, 10 of them fail. `is_hidden` and the store slug are read-only for tenants (moderation and shared links stay with staff).
+Rejected: a separate tenant cabinet with its own views (more code to secure, ARCHITECTURE.md chose the admin); django-guardian object permissions (a row per object, overkill for "one tenant, one store"); letting tenants delete products (ASSUMPTION, OPEN_QUESTIONS #33: hiding keeps history for the audit log).
+Revisit when: one tenant runs several stores, or the customer wants tenants to delete products.
+
 ## 2026-12-20 — Map zoom: react-zoom-pan-pinch 4.4.0, mouse wheel zooms only with Ctrl
 Why: pinch, drag, double-tap and zoom-to-element come ready (ARCHITECTURE.md picked it); version pinned exactly, MIT, peer React "*", released 2026-11-19 (over 2 weeks old). A plain wheel over the map would trap page scrolling on desktop, so the wheel zooms only with Ctrl/Cmd (trackpad pinch sends Ctrl + wheel); +/- buttons are always there. `releaseAtBounds` gives a one-finger drag back to the page when the map is not zoomed.
 Rejected: svg-pan-zoom (not React, we would sync its state by hand); our own pinch code (touch gestures are easy to get wrong on phones); wheel zoom without a key (page scroll gets stuck on the map).

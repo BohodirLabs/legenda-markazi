@@ -1,9 +1,10 @@
 ## Now
-Phase 4: Stage 3 released as 0.3.0 (interactive map), prepared; tag not made yet.
-Next: Stage 4 — tenant cabinet and promotions (docs/STAGES.md): restate its goal and tasks with the developer before starting.
+Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
+Stage 4 started: tenant sees only own store (admin scoping + 13 tests). Next: independent review of this diff, then audit log.
 Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
+- [ ] Independent security review of the tenant scoping diff in a fresh session (AGENTS.md section 7)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -61,3 +62,4 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Stray zone A-02 deleted in the live admin (developer, 0.2.0)
 - [x] Stage 3: tap and pinch tested on a real phone (developer, 0.3.0)
 - [x] Stage 3 released: interactive floor map (0.3.0)
+- [x] Stage 4: tenant sees and edits only own store: permissions migration, TenantScopedMixin, 13 tests (0.3.0)
