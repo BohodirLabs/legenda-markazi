@@ -110,6 +110,40 @@ class AuditLogTests(TestCase):
         self.assertEqual(self.client.get(admin_url(AuditLog, "changelist")).status_code, 403)
 
 
+class AuditCoverageTests(TestCase):
+    """Security review 2026-12-21: mall info, floors, zones, categories and users were
+    changed in the admin without a trace. Now they are logged like stores."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.boss = get_user_model().objects.create_superuser("boss", password="x-Long-pass-123")
+
+    def setUp(self):
+        self.client.force_login(self.boss)
+
+    def test_category_rename_is_logged(self):
+        category = Category.objects.create(name_uz="Kiyim", name_ru="Одежда", slug="kiyim", order=1)
+        self.client.post(admin_url(Category, "change", category.pk),
+                         {"name_uz": "Kiyim-kechak", "name_ru": "Одежда", "slug": "kiyim", "order": 1})
+        row = AuditLog.objects.get()
+        self.assertEqual((row.model, row.field, row.old_value, row.new_value),
+                         ("mall.category", "name_uz", "Kiyim", "Kiyim-kechak"))
+
+    def test_role_change_is_logged_without_any_password(self):
+        User = get_user_model()
+        user = User.objects.create_user("zara_owner", password="x-Long-pass-123", is_staff=True)
+        tenant_group = Group.objects.get(name=roles.TENANT)
+        response = self.client.post(admin_url(User, "change", user.pk), {
+            "username": "zara_owner", "is_active": "on", "is_staff": "on",
+            "groups": [tenant_group.pk], "date_joined_0": "2026-12-21", "date_joined_1": "00:00:00",
+        })
+        self.assertEqual(response.status_code, 302, response.content[:500])
+        row = AuditLog.objects.get(field="groups")
+        self.assertEqual((row.model, row.old_value, row.new_value), ("accounts.user", "", tenant_group.name))
+        for value in AuditLog.objects.values_list("old_value", "new_value"):
+            self.assertNotIn("pbkdf2", " ".join(value))
+
+
 class AsTextTests(TestCase):
     def test_values_become_plain_text(self):
         self.assertEqual(as_text(None), "")

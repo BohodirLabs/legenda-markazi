@@ -5,6 +5,7 @@ promotions: see tenancy.py for how that is enforced.
 """
 
 from django.contrib import admin
+from django.db import transaction
 from django.utils import timezone
 
 from audit.admin import AuditedAdminMixin
@@ -18,6 +19,7 @@ from .tenancy import TenantScopedMixin, _is_tenant
 def _set_hidden(hidden: bool):
     """Admin action "Hide" / "Show" for the selected rows, each change written to the audit log."""
 
+    @transaction.atomic  # all rows and their audit rows, or none of them
     def action(modeladmin, request, queryset):
         changed = 0
         for obj in queryset.filter(is_hidden=not hidden):
@@ -48,7 +50,7 @@ class ModerationActionsMixin:
 
 
 @admin.register(MallInfo)
-class MallInfoAdmin(admin.ModelAdmin):
+class MallInfoAdmin(AuditedAdminMixin, admin.ModelAdmin):
     list_display = ("name_uz", "address_uz", "opening_hours", "phone")
 
     # There is exactly one mall: allow adding only once, never deleting.
@@ -67,7 +69,7 @@ class ZoneInline(admin.TabularInline):
 
 
 @admin.register(Floor)
-class FloorAdmin(admin.ModelAdmin):
+class FloorAdmin(AuditedAdminMixin, admin.ModelAdmin):  # its zone inline is logged too
     list_display = ("number", "name_uz", "name_ru", "width", "height", "zone_count")
     inlines = [ZoneInline]
 
@@ -77,7 +79,7 @@ class FloorAdmin(admin.ModelAdmin):
 
 
 @admin.register(Zone)
-class ZoneAdmin(admin.ModelAdmin):
+class ZoneAdmin(AuditedAdminMixin, admin.ModelAdmin):
     list_display = ("code", "floor", "store")
     list_filter = ("floor",)
     search_fields = ("code", "store__name")
@@ -86,7 +88,7 @@ class ZoneAdmin(admin.ModelAdmin):
 
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
+class CategoryAdmin(AuditedAdminMixin, admin.ModelAdmin):  # list_editable saves go through save_model too
     list_display = ("name_uz", "name_ru", "slug", "order")
     list_editable = ("order",)
     search_fields = ("name_uz", "name_ru")

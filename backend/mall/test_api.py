@@ -59,6 +59,12 @@ class ReadOnlyTests(TestCase):
     def test_post_is_rejected(self):
         self.assertEqual(self.client.post("/api/v1/categories", {}).status_code, 405)
 
+    def test_the_api_takes_no_password(self):
+        # Security review 2026-12-21: with DRF's default Basic auth, the API was a
+        # second place to guess passwords. Now any credentials are simply ignored.
+        response = self.client.get("/api/v1/categories", HTTP_AUTHORIZATION="Basic Ym9zczp3cm9uZw==")
+        self.assertEqual(response.status_code, 200)
+
 
 def make_zone(floor, code, store):
     return Zone.objects.create(

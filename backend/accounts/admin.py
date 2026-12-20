@@ -1,11 +1,15 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
+from audit.admin import AuditedAdminMixin
+
 from .models import User
 
 
 @admin.register(User)
-class UserAdmin(DjangoUserAdmin):
+class UserAdmin(AuditedAdminMixin, DjangoUserAdmin):
+    # Role, staff and store changes are logged. The password is changed on its own
+    # page, which does not go through save_model, so no hash ever reaches the log.
     fieldsets = DjangoUserAdmin.fieldsets + (
         ("Store and Telegram", {"fields": ("store", "telegram_id")}),
     )

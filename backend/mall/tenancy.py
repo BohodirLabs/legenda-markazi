@@ -54,6 +54,12 @@ class TenantScopedMixin:
             fields += tuple(f for f in self.tenant_readonly_fields if f not in fields)
         return fields
 
+    def get_list_filter(self, request):
+        # The "store" filter lists every store, hidden ones included: a tenant
+        # only has their own, so the filter is dropped for them.
+        filters = tuple(super().get_list_filter(request))
+        return tuple(f for f in filters if f != "store") if _is_tenant(request) else filters
+
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         # The store picker offers only the tenant's store, and the form rejects
         # any other id sent by hand (the queryset is what the form validates against).

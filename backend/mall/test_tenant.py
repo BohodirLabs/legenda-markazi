@@ -59,6 +59,12 @@ class TenantScopeTests(TestCase):
         response = self.client.get(admin_url(Promotion, "changelist"))
         self.assertNotContains(response, "Volta -10%")
 
+    def test_store_filter_does_not_list_other_stores(self):
+        # Security review 2026-12-21: the sidebar "store" filter named every store.
+        for model in (Product, Promotion):
+            with self.subTest(model=model.__name__):
+                self.assertNotContains(self.client.get(admin_url(model, "changelist")), "Volta")
+
     def test_own_store_page_opens(self):
         self.assertEqual(self.client.get(admin_url(Store, "change", self.own.pk)).status_code, 200)
 
