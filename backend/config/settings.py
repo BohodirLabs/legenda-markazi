@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     # Project apps
     "accounts",
     "mall",
+    "audit",  # who changed what (PRD F11)
 ]
 
 # App version, shown by GET /health. VERSION in the repo root is the single source.

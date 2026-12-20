@@ -7,6 +7,8 @@ promotions: see tenancy.py for how that is enforced.
 from django.contrib import admin
 from django.utils import timezone
 
+from audit.admin import AuditedAdminMixin
+
 from .models import Category, Floor, MallInfo, Product, Promotion, Store, StorePhoto, Zone
 from .tenancy import TenantScopedMixin, _is_tenant
 
@@ -78,7 +80,7 @@ class PromotionInline(TenantScopedMixin, admin.StackedInline):
 
 
 @admin.register(Store)
-class StoreAdmin(TenantScopedMixin, admin.ModelAdmin):
+class StoreAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     store_lookup = "pk"
     # The slug is the store's web address: changing it would break shared links.
     tenant_readonly_fields = ("slug", "is_hidden")
@@ -110,7 +112,7 @@ class StoreAdmin(TenantScopedMixin, admin.ModelAdmin):
 
 
 @admin.register(Product)
-class ProductAdmin(TenantScopedMixin, admin.ModelAdmin):
+class ProductAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     list_display = ("name_uz", "store", "price", "is_available", "is_hidden", "updated_at")
     list_filter = ("is_available", "is_hidden", "store")
     search_fields = ("name_uz", "name_ru", "store__name")
@@ -119,7 +121,7 @@ class ProductAdmin(TenantScopedMixin, admin.ModelAdmin):
 
 
 @admin.register(Promotion)
-class PromotionAdmin(TenantScopedMixin, admin.ModelAdmin):
+class PromotionAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     list_display = ("title_uz", "store", "starts_at", "ends_at", "status", "is_hidden")
     list_filter = ("is_hidden", "store")
     search_fields = ("title_uz", "title_ru", "store__name")
