@@ -79,6 +79,8 @@ Kutib bo'lmasa: superadmin `/admin/axes/accessattempt/` sahifasida shu qatorni o
 | 4 | Sayt: `/uz`, `/ru`, `/uz/stores`, `/uz/stores/passo` | Ochiladi, ma'lumot bor |
 | 5 | Sayt katalogida `pasoo` | "Balki shuni qidirgandirsiz: PASSO" (CORS ishlayapti) |
 | 6 | Rate limit soxta IP bilan aylanib o'tilmaydi (pastda) | 120 dan keyin 429 |
+| 7 | API parol qabul qilmaydi: `curl -H "Authorization: Basic Ym9zczp3cm9uZw==" https://<api>/api/v1/categories` | 200 (401/403 emas) |
+| 8 | Login bloki: mavjud bo'lmagan login (`deploy-check`) bilan admin ga 5 marta noto'g'ri parol | 5-urinishda 429; 15 daqiqada o'zi ochiladi |
 
 **6-tekshiruv** (Render haqiqiy IP ni qaysi sarlavhada berishini hujjatda yozmagan, shuning uchun o'zimiz tekshiramiz):
 
@@ -95,6 +97,7 @@ Kutilgan: ~120 ta `200`, qolgani `429`. Hammasi `200` bo'lsa: `DJANGO_NUM_PROXIE
 ## Yangi versiya chiqarish
 
 1. `main` ga emas, `plot` ga push. GitHub Actions o'tishi shart: Render `autoDeployTrigger: checksPass` bilan faqat yashil commit ni deploy qiladi.
+   CI yashil bo'lgach, deploy haqiqatan boshlanganini tekshiring: `gh api repos/BohodirLabs/legenda-markazi/deployments --jq '.[0].sha'` push qilingan commit bo'lishi kerak. 2026-12-21 da Render push ni (oxirgi commit faqat hujjat edi) jimgina o'tkazib yubordi, Events da yozuv ham yo'q edi: unda Render → Manual Deploy → **Deploy latest commit** ("Deploy a specific commit" emas: u avtomatik deployni o'chiradi).
 2. Vercel har push da o'zi build qiladi.
 3. Yuqoridagi tekshiruvlar.
 
