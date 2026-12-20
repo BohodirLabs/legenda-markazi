@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { locateStore, sortFloors, startFloor, viewBox } from "./map";
+import type { Floor, Zone } from "./types";
+
+// The demo stores in seed_demo order: two rows of 6 shops (A-1..A-6, B-1..B-6).
+const DEMO = [
+  "atelier-nur", "passo", "maison-lune", "nota", "bolajon", "optika-2020",
+  "volta", "sahifa", "yugur-sport", "bezak-home", "asal-desert", "lagan",
+];
+const demoCode = (i: number) => `${"AB"[Math.floor(i / 6)]}-${(i % 6) + 1}`;
+
+const zone = (code: string, store: string | null): Zone => ({
+  code, svg_path: "M0 0 H10 V10 H0 Z", marker_x: 5, marker_y: 5, store,
+});
+const floor = (number: number, zones: Zone[]): Floor => ({
+  number, name_uz: `${number}-qavat`, name_ru: `${number} этаж`, width: 1000, height: 600, zones,
+});
+
+// Same shape as the live API: floor 1 holds the 12 demo zones plus one empty zone.
+const demoFloors = [floor(1, [zone("X-0", null), ...DEMO.map((slug, i) => zone(demoCode(i), slug))])];
+
+describe("locateStore", () => {
+  it("finds the right zone for every demo store (Stage 3 definition of done)", () => {
+    DEMO.forEach((slug, i) => {
+      const found = locateStore(demoFloors, slug);
+      expect(found?.floor.number, slug).toBe(1);
+      expect(found?.zone.code, slug).toBe(demoCode(i));
+    });
+  });
+
+  it("finds a store on another floor", () => {
+    const floors = [floor(1, [zone("A-1", "passo")]), floor(2, [zone("C-3", "nota")])];
+    expect(locateStore(floors, "nota")).toMatchObject({ floor: { number: 2 }, zone: { code: "C-3" } });
+  });
+
+  it("returns null for an unknown, empty or zone-less store", () => {
+    for (const slug of ["no-such-store", "", null, undefined]) {
+      expect(locateStore(demoFloors, slug)).toBeNull();
+    }
+  });
+
+  it("never matches an empty zone (a hidden store's zone has store: null)", () => {
+    expect(locateStore([floor(1, [zone("A-1", null)])], "null")).toBeNull();
+  });
+});
+
+describe("startFloor", () => {
+  const floors = [floor(3, []), floor(1, []), floor(2, [zone("B-1", "volta")])];
+
+  it("opens the selected store's floor", () => {
+    expect(startFloor(floors, "volta")).toBe(2);
+  });
+
+  it("opens the lowest floor when no store is selected or it is not found", () => {
+    expect(startFloor(floors, null)).toBe(1);
+    expect(startFloor(floors, "no-such-store")).toBe(1);
+  });
+
+  it("returns null when there are no floors", () => {
+    expect(startFloor([], "volta")).toBeNull();
+  });
+});
+
+describe("sortFloors and viewBox", () => {
+  it("sorts floors lowest first without changing the input", () => {
+    const input = [floor(2, []), floor(1, [])];
+    expect(sortFloors(input).map((f) => f.number)).toEqual([1, 2]);
+    expect(input.map((f) => f.number)).toEqual([2, 1]);
+  });
+
+  it("uses the floor size as the viewBox", () => {
+    expect(viewBox({ width: 1000, height: 600 })).toBe("0 0 1000 600");
+  });
+});

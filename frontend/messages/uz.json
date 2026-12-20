@@ -68,5 +68,16 @@
     "photoAlt": "{name}: surat {n}",
     "notFound": "Do'kon topilmadi",
     "notFoundLead": "Bu do'kon yopilgan yoki manzil noto'g'ri yozilgan."
+  },
+  "map": {
+    "title": "Xarita",
+    "floor": "{floor}-qavat",
+    "floors": "Qavatlar",
+    "choose": "Do'konni tanlang",
+    "chooseLead": "Rejadagi do'konni bosing: u bo'yaladi va qayerdaligi shu yerda chiqadi.",
+    "openCard": "Do'kon sahifasi",
+    "zone": "{zone} zona",
+    "noFloors": "Qavat rejasi hali qo'shilmagan.",
+    "planLabel": "{floor}-qavat rejasi"
   }
 }
