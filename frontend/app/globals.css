@@ -37,3 +37,13 @@ body {
     padding-inline: 2rem;
   }
 }
+
+/* Map pin: drops onto the selected store (FloorMap). Used as motion-safe:animate-pin-drop,
+   so people who turn motion off in their system settings see it without the drop. */
+@theme {
+  --animate-pin-drop: pin-drop 0.35s cubic-bezier(0.3, 1.4, 0.6, 1) both;
+  @keyframes pin-drop {
+    from { transform: translateY(-24px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}

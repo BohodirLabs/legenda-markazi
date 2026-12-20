@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { TransformComponent, TransformWrapper } from "react-zoom-pan-pinch";
-import { locateStore, sortFloors, startFloor, viewBox } from "@/lib/map";
+import { locateStore, pinHead, pinPath, sortFloors, startFloor, viewBox } from "@/lib/map";
 import type { Floor, Zone } from "@/lib/types";
 
 export type MapLabels = {
@@ -27,6 +27,7 @@ const zoneId = (floor: number, code: string) => `zone-${floor}-${code}`;
 // Zoom limits: 1 = the whole floor fits the box; 4 = shop names readable on a phone.
 const MAX_SCALE = 4;
 const STORE_SCALE = 2.5; // how close to come when the map opens on a store
+const PIN_SIZE = 44; // pin height in plan units (about 33 px on a desktop at scale 1)
 
 const fill = (text: string, values: Record<string, string | number>) =>
   text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
@@ -42,7 +43,8 @@ export function FloorMapFromUrl(props: Omit<Props, "initialStore">) {
  * A zone with a store is a button: click or tap selects it and paints it copper.
  * Zoom: pinch and drag on phones, +/- buttons, Ctrl + wheel on computers
  * (a plain wheel keeps scrolling the page). Opening with ?store= zooms to the store.
- * The red marker and keyboard arrows come in the next steps of Stage 3.
+ * The selected store gets a red pin on its marker point; its name moves below the pin.
+ * "Keldim" and keyboard arrows come in the next steps of Stage 3.
  */
 export function FloorMap({ locale, floors, storeNames, labels, initialStore = null }: Props) {
   const ordered = useMemo(() => sortFloors(floors), [floors]);
@@ -55,6 +57,8 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
   if (!floor) return <p className="text-center text-muted">{labels.noFloors}</p>;
 
   const location = locateStore(floors, selected);
+  // The pin shows only on the floor being viewed.
+  const pinZone = location && location.floor.number === floor.number ? location.zone : null;
   const name = (z: Zone) => (z.store ? storeNames[z.store] : undefined);
 
   return (
@@ -149,7 +153,11 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
                     }`}
                   />
                   <text
-                    x={z.marker_x} y={z.marker_y} textAnchor="middle" dominantBaseline="middle"
+                    x={z.marker_x}
+                    // Selected: under the pin's tip, so the pin does not cover the name.
+                    y={isSelected ? z.marker_y + 8 : z.marker_y}
+                    textAnchor="middle"
+                    dominantBaseline={isSelected ? "hanging" : "middle"}
                     className={`pointer-events-none text-[15px] font-medium ${isSelected ? "fill-white" : "fill-navy"}`}
                   >
                     {storeName}
@@ -157,6 +165,18 @@ export function FloorMap({ locale, floors, storeNames, labels, initialStore = nu
                 </g>
               );
             })}
+            {pinZone && (
+              // key: a new store replays the drop animation. Decorative: the side panel says where it is.
+              <g key={pinZone.code} aria-hidden="true" className="pointer-events-none motion-safe:animate-pin-drop">
+                <path
+                  d={pinPath(pinZone.marker_x, pinZone.marker_y, PIN_SIZE)}
+                  className="fill-danger stroke-white"
+                  strokeWidth={2.5}
+                  strokeLinejoin="round"
+                />
+                <circle {...pinHead(pinZone.marker_x, pinZone.marker_y, PIN_SIZE)} className="fill-white" />
+              </g>
+            )}
           </svg>
                 </TransformComponent>
               </>

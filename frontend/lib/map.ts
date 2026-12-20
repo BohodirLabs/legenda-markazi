@@ -31,3 +31,26 @@ export function startFloor(floors: Floor[], slug: string | null | undefined): nu
 
 /** SVG viewBox for a floor: its plan size from the admin ("0 0 width height"). */
 export const viewBox = (floor: Pick<Floor, "width" | "height">) => `0 0 ${floor.width} ${floor.height}`;
+
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * SVG path of a map pin (a teardrop) whose tip stands exactly on (x, y), the
+ * zone's marker point from the admin. `size` is the full height in plan units;
+ * the round head sits on top, so the pin never covers the point it shows.
+ */
+export function pinPath(x: number, y: number, size: number): string {
+  const r = size * 0.35; // head radius
+  const cy = y - size + r; // head centre
+  const p = (px: number, py: number) => `${round(px)} ${round(py)}`;
+  return [
+    `M${p(x, y)}`,
+    `C${p(x - r * 0.6, y - size * 0.4)} ${p(x - r, cy + r * 0.5)} ${p(x - r, cy)}`,
+    `A${round(r)} ${round(r)} 0 1 1 ${p(x + r, cy)}`,
+    `C${p(x + r, cy + r * 0.5)} ${p(x + r * 0.6, y - size * 0.4)} ${p(x, y)}`,
+    "Z",
+  ].join(" ");
+}
+
+/** Centre of the pin's round head, for the white dot inside it. */
+export const pinHead = (x: number, y: number, size: number) => ({ cx: x, cy: round(y - size * 0.65), r: round(size * 0.14) });

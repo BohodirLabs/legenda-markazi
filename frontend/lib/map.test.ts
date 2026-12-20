@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateStore, sortFloors, startFloor, viewBox } from "./map";
+import { locateStore, pinHead, pinPath, sortFloors, startFloor, viewBox } from "./map";
 import type { Floor, Zone } from "./types";
 
 // The demo stores in seed_demo order: two rows of 6 shops (A-1..A-6, B-1..B-6).
@@ -70,5 +70,27 @@ describe("sortFloors and viewBox", () => {
 
   it("uses the floor size as the viewBox", () => {
     expect(viewBox({ width: 1000, height: 600 })).toBe("0 0 1000 600");
+  });
+});
+
+describe("pinPath", () => {
+  it("puts the tip exactly on the zone's marker point", () => {
+    const d = pinPath(112.5, 130, 44);
+    expect(d.startsWith("M112.5 130 ")).toBe(true);
+    expect(d.endsWith(" 112.5 130 Z")).toBe(true);
+  });
+
+  it("draws the whole pin above the point, inside its size", () => {
+    // y of every point in the M and C segments ("x y" pairs).
+    const ys = pinPath(500, 300, 40)
+      .split(/(?=[MCAZ])/)
+      .filter((seg) => seg[0] === "M" || seg[0] === "C")
+      .flatMap((seg) => seg.slice(1).trim().split(" ").map(Number).filter((_, i) => i % 2 === 1));
+    expect(Math.max(...ys)).toBe(300); // nothing below the tip
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(260); // nothing above the size
+
+    const head = pinHead(500, 300, 40);
+    expect(head.cy - head.r).toBeGreaterThan(260);
+    expect(head.cy + head.r).toBeLessThan(300);
   });
 });
