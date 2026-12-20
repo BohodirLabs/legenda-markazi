@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Content manager: all mall content, the audit log, no deletes but photos; hiding by Hide/Show actions
+Why: the TZ roles say the content manager edits and hides any store's content; hiding (`is_hidden`) instead of deleting keeps the history the audit log points to. Migration 0005 grants view/add/change on the 8 mall models + view_auditlog; users and roles stay with the superadmin. "Hide selected" / "Show selected" actions write an audit row each and are removed for tenants (6 tests; with the tenant guard removed, the tenant test fails).
+Rejected: delete permission for content managers (history lost, the same ASSUMPTION as OPEN_QUESTIONS #33); editing `is_hidden` only inside each form (slow for many rows, and an action is easier to audit).
+Revisit when: the customer answers #33, or a real need to delete appears (for example, a store leaves the mall for good).
+
 ## 2026-12-21 — Audit log: one row per changed field, written by the admin (not by model signals)
 Why: ARCHITECTURE.md asks for "who, when, object, field, old, new"; a row per field makes "all price changes of one store" a plain filter. Admin hooks (`save_model`, `save_formset`, `delete_model`) know the user and the form's old values without extra machinery; signals would need the current user from a thread-local. Names are copied into the row (username, object, related values by name), so history survives deletes. The log is read-only for everyone, superuser included (9 tests).
 Rejected: django-simple-history (a full copy table per model: more than "old and new value", and its own admin); model signals with a thread-local user (hidden global state, harder to test).

@@ -77,7 +77,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 **Vazifalar:**
 - [x] Ijarachi faqat o'z do'konini ko'radi va tahrirlaydi
 - [x] Audit jurnali: kim, qachon, eski va yangi qiymat
-- [ ] Kontent-menejer kontentni yashira oladi
+- [x] Kontent-menejer kontentni yashira oladi
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
 - [ ] Aksiyalar sahifasi va aksiya sahifasi
 - [ ] Login uchun rate limit (django-axes)

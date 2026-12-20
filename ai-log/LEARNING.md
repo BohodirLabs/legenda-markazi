@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Rollar: "eng kam ruxsat" tamoyili va yashirish o'chirishdan yaxshiroq
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Kontent-menejer guruhi (migratsiya 0005) barcha kontentni ko'radi, qo'shadi, o'zgartiradi va audit jurnalini o'qiydi, lekin foydalanuvchilarni boshqarmaydi va rasmdan boshqa narsani o'chirmaydi. Admin ro'yxatida "Hide selected" / "Show selected" amallari: har biri jurnalga yoziladi, ijarachida bu amallar yo'q.
+- **Nega:** **Eng kam ruxsat** (least privilege): har rol faqat ishi uchun kerak narsani oladi. Parol o'g'irlansa ham zarar shu rol bilan cheklanadi: kontent-menejer akkaunti bilan yangi admin yaratib bo'lmaydi. Yashirish qaytariladigan amal (Show), o'chirish esa yo'q; yashirilgan do'kon API dan 404 qaytaradi, lekin tarixi qoladi.
+- **Muqobil:** Kontent-menejerni superuser qilish (oddiy, lekin bitta xato yoki o'g'irlangan parol butun tizimni beradi).
+- **Tekshiruv savoli:** Kontent-menejer paroli o'g'irlansa, hujumchi nimalarni qila oladi va nimalarni qila olmaydi?
+- **Holat:** understood (2026-12-21: "nega o'chirmaydi, faqat yashiradi?" — "xato bo'lsa yoki keyin kerak bo'lsa qaytarib olish mumkin, o'chirilganini qaytarib bo'lmaydi" — to'g'ri; qo'shimcha: tarix va audit jurnalidagi bog'lanishlar ham saqlanadi. Yuqoridagi savol (parol o'g'irlansa) hali so'ralmadi)
+
 ## 2026-12-21 — Audit jurnali: "faqat qo'shiladi", eski qiymat saqlashdan oldin olinadi
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** Yangi `audit` app: `AuditLog` (har o'zgargan maydon uchun bitta qator: kim, qachon, qaysi obyekt va do'kon, maydon, eski va yangi qiymat). Admin saqlaganda (`save_model`), do'kon sahifasidagi jadvaldan saqlaganda (`save_formset`) va o'chirganda yoziladi. Jurnalni hech kim, superadmin ham, o'zgartira yoki o'chira olmaydi. 9 test; inline yozish ataylab buzilganda test yiqildi.
