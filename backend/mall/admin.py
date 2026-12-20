@@ -8,9 +8,43 @@ from django.contrib import admin
 from django.utils import timezone
 
 from audit.admin import AuditedAdminMixin
+from audit.models import AuditLog
+from audit.recorder import record
 
 from .models import Category, Floor, MallInfo, Product, Promotion, Store, StorePhoto, Zone
 from .tenancy import TenantScopedMixin, _is_tenant
+
+
+def _set_hidden(hidden: bool):
+    """Admin action "Hide" / "Show" for the selected rows, each change written to the audit log."""
+
+    def action(modeladmin, request, queryset):
+        changed = 0
+        for obj in queryset.filter(is_hidden=not hidden):
+            obj.is_hidden = hidden
+            obj.save(update_fields=["is_hidden"])
+            old, new = ("no", "yes") if hidden else ("yes", "no")
+            record(request.user, obj, AuditLog.Action.CHANGE, {"is_hidden": (old, new)})
+            changed += 1
+        modeladmin.message_user(request, f"{changed} {'hidden' if hidden else 'shown'}.")
+
+    action.__name__ = "hide_selected" if hidden else "show_selected"
+    action.short_description = "Hide selected (visitors stop seeing them)" if hidden else "Show selected again"
+    action.allowed_permissions = ("change",)
+    return action
+
+
+class ModerationActionsMixin:
+    """Hide and Show for content managers. Tenants never get them: hiding is moderation."""
+
+    actions = [_set_hidden(True), _set_hidden(False)]
+
+    def get_actions(self, request):
+        actions = super().get_actions(request)
+        if _is_tenant(request):
+            actions.pop("hide_selected", None)
+            actions.pop("show_selected", None)
+        return actions
 
 
 @admin.register(MallInfo)
@@ -80,7 +114,7 @@ class PromotionInline(TenantScopedMixin, admin.StackedInline):
 
 
 @admin.register(Store)
-class StoreAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
+class StoreAdmin(ModerationActionsMixin, AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     store_lookup = "pk"
     # The slug is the store's web address: changing it would break shared links.
     tenant_readonly_fields = ("slug", "is_hidden")
@@ -112,7 +146,7 @@ class StoreAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
 
 
 @admin.register(Product)
-class ProductAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
+class ProductAdmin(ModerationActionsMixin, AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     list_display = ("name_uz", "store", "price", "is_available", "is_hidden", "updated_at")
     list_filter = ("is_available", "is_hidden", "store")
     search_fields = ("name_uz", "name_ru", "store__name")
@@ -121,7 +155,7 @@ class ProductAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
 
 
 @admin.register(Promotion)
-class PromotionAdmin(AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
+class PromotionAdmin(ModerationActionsMixin, AuditedAdminMixin, TenantScopedMixin, admin.ModelAdmin):
     list_display = ("title_uz", "store", "starts_at", "ends_at", "status", "is_hidden")
     list_filter = ("is_hidden", "store")
     search_fields = ("title_uz", "title_ru", "store__name")
