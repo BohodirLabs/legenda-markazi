@@ -2,11 +2,13 @@
 
 <p align="center">
   Savdo majmuasi uchun raqamli portal: xaridor kerakli do'konni sayt, xarita yoki Telegram bot orqali tez topadi.<br>
-  <sub>Versiya 0.1.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
+  <sub>Versiya 0.2.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
 </p>
 
-> **Hozirgi holat (0.1.0):** backend tayyor: ma'lumotlar bazasi, admin panel, qidiruv va o'qish API si.
-> Sayt (Next.js) va jonli havola hali yo'q, ular 0.2.0 da.
+<p align="center"><a href="https://legenda-mall.vercel.app"><b>Jonli sayt</b></a> · <a href="https://legenda-api.onrender.com/api/v1/stores">API</a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
+
+> **Hozirgi holat (0.2.0):** sayt jonli: bosh sahifa, do'konlar katalogi, qidiruv va do'kon sahifasi (o'zbek va rus tilida,
+> telefon, planshet va kompyuterda). Xarita, ijarachi kabineti va Telegram bot keyingi versiyalarda.
 > «Legenda Mall» o'ylab topilgan nom, loyihadagi barcha ma'lumot demo.
 
 ---
@@ -18,6 +20,22 @@
 Savdo majmuasiga kelgan odam kerakli do'kon qaysi qavatda ekanini bilmaydi va qidirib vaqt yo'qotadi.
 Aksiyalar bir joyda e'lon qilinmaydi, do'konlar o'z ma'lumotini o'zi yangilay olmaydi,
 ma'muriyat esa xaridorlar nimani qidirayotganini ko'rmaydi.
+
+## Hozir ishlaydi (0.2.0)
+
+- **Do'kon topish:** nom bo'yicha (lotin yoki kirill, bitta harf xato bo'lsa ham), kategoriya, qavat va aksiya filtri.
+- **Do'kon sahifasi:** joylashuv, ish vaqti, aksiyalar, mahsulot va narxlar, qo'ng'iroq va Telegram tugmalari.
+- **Bosh sahifa:** ish vaqti, kategoriyalar, amaldagi aksiyalar, manzil va aloqa.
+- **Ikki til:** o'zbek (lotin) va rus.
+- **Har qanday ekran:** telefon, planshet va kompyuter.
+
+<p align="center">
+  <img src="docs/readme/phone-home.png" alt="Telefonda bosh sahifa: ish vaqti, qidiruv, kategoriyalar" width="24%">
+  <img src="docs/readme/phone-store.png" alt="Telefonda Passo do'koni sahifasi: joylashuv, qo'ng'iroq, narxlar" width="24%">
+</p>
+<img src="docs/readme/desktop-catalog.png" alt="Kompyuterda do'konlar katalogi: qidiruv, kategoriya filtri, 4 ustunli ro'yxat" width="100%">
+
+<sub>Skrinshotlar jonli saytdan, demo ma'lumot bilan (2026-12-20).</sub>
 
 ## Birinchi versiyada rejalashtirilgan imkoniyatlar
 
@@ -38,11 +56,11 @@ Sayt ikki tilda bo'ladi: o'zbek (lotin) va rus. Dizayn eskizlari: [docs/design](
 
 - **Backend:** Django va Django REST Framework. API, admin panel, ijarachi kabineti va bot shu yerda.
 - **Frontend:** Next.js (React, TypeScript). Ommaviy sayt, ma'lumotni API dan oladi.
-- **Ma'lumot:** PostgreSQL (Neon), rasmlar Cloudflare R2 da.
+- **Ma'lumot:** PostgreSQL (Neon). Rasmlar Stage 4 dan Cloudflare R2 da.
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Ishga tushirish (backend)
+## Ishga tushirish: backend
 
 Kerak: Python 3.14, PostgreSQL 18 bazasi ([Neon](https://neon.tech) bepul rejasi yetadi; `pg_trgm` kengaytmasi migratsiya bilan yoqiladi).
 
@@ -67,13 +85,31 @@ Keyin oching:
 | Manzil | Nima |
 |---|---|
 | http://127.0.0.1:8000/admin/ | Admin panel |
-| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.1.0"}` |
+| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.2.0"}` |
 | http://127.0.0.1:8000/api/v1/stores?q=pasoo | Do'kon qidiruvi (lotin, kirill, xato harf bilan) |
 
 API manzillari: `mall`, `categories`, `floors`, `stores` (`?q=&category=&floor=`), `stores/<slug>`, `promotions`;
 hammasi `/api/v1/` ostida, faqat o'qish uchun. Batafsil: [ARCHITECTURE.md, 4-bo'lim](docs/ARCHITECTURE.md).
 
-**Testlar:** `python manage.py test` (54 ta). Har push da GitHub Actions ham ishga tushiradi.
+**Testlar:** `python manage.py test --noinput` (64 ta; Neon da bir necha daqiqa oladi). Har push da GitHub Actions ham ishga tushiradi.
+
+## Ishga tushirish: sayt
+
+Kerak: Node.js 24 (CI dagidek) va ishlab turgan backend (yuqoridagi `runserver`): sahifalar build paytida API dan olinadi.
+
+```bash
+cd frontend
+cp .env.example .env.local    # API_URL va NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
+npm install
+npm run dev                   # http://localhost:3000/uz yoki /ru
+```
+
+**Testlar:** `npm test` (40 ta, transliteratsiya va katalog filtri), `npm run lint`.
+
+## Deploy
+
+Sayt Vercel da, API Render da, baza Neon da (hammasi bepul tarifda). Qayta deploy qilish, tekshiruvlar
+va orqaga qaytarish (rollback): [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Hujjatlar
 

@@ -1,13 +1,12 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): API and site live, responsive, CORS and superadmin done; rate limit fixed live (NUM_PROXIES=3, exactly 120/min); debug endpoint removed in code, not pushed yet.
-Next: push the removal, delete DJANGO_DEBUG_IP on Render; "Render asleep" check; release 0.2.0.
-Developer: show the desktop layout to the customer.
+Phase 4: Stage 2 done, release 0.2.0 prepared (tag not made yet). Live: https://legenda-mall.vercel.app and https://legenda-api.onrender.com.
+Next: Stage 3 — map (docs/STAGES.md): restate its goal and tasks with the developer before starting.
+Developer: show the desktop layout to the customer; still open: floors and floor plans (OPEN_QUESTIONS #4), needed for the map.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
-- [ ] Stage 2: delete DJANGO_DEBUG_IP on Render (code already removed)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -49,3 +48,6 @@ Developer: show the desktop layout to the customer.
 - [x] Stage 2: responsive layout for tablet and desktop, menu on top from 768 px (0.1.0)
 - [x] Stage 2: CORS for the live site, superadmin created (0.1.0)
 - [x] Stage 2: rate limit fixed behind Render's proxies, 120/min verified live (0.1.0)
+- [x] Stage 2: DJANGO_DEBUG_IP removed on Render (0.2.0)
+- [x] Stage 2: site opens while Render sleeps, measured (0.2.0)
+- [x] Stage 2 released: public site and first deploy (0.2.0)

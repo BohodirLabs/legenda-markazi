@@ -44,18 +44,18 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 ## Stage 2 — Sayt va sinov deploy · 0.2.0
 **Maqsad:** mehmon telefonda do'konni topib, kartochkasini ko'radi.
 **Vazifalar:**
-- [ ] Next.js loyihasi, dizayn ranglari va shriftlari (`docs/design`), uz/ru almashtirish
-- [ ] Bosh sahifa: avval majmua ko'rinishi, keyin qidiruv, kategoriyalar, aksiyalar, ish vaqti, manzil
-- [ ] Katalog: kategoriya va qavat filtri, brauzerda qidiruv
-- [ ] Do'kon sahifasi: rasmlar, mahsulotlar, telefon, Telegram
-- [ ] Keshlash va yangilash manzili
-- [ ] Sinov deploy: Render, Vercel, Neon `prod`
+- [x] Next.js loyihasi, dizayn ranglari va shriftlari (`docs/design`), uz/ru almashtirish
+- [x] Bosh sahifa: avval majmua ko'rinishi, keyin qidiruv, kategoriyalar, aksiyalar, ish vaqti, manzil
+- [x] Katalog: kategoriya va qavat filtri, brauzerda qidiruv
+- [x] Do'kon sahifasi: rasmlar, mahsulotlar, telefon, Telegram
+- [x] Keshlash (1 soatda yangilanadi); yangilash manzili Stage 4 ga ko'chdi ("Saqlanganda sayt keshi yangilanadi")
+- [x] Sinov deploy: Render, Vercel, Neon `prod`
 
 **Tayyor:**
-- [ ] 360 px ekranda ishlaydi, asosiy ma'lumot 2–3 bosishda ochiladi
-- [ ] Planshet (768 px) va kompyuter (1280 px+) ekranlariga moslashadi: kenglik, ustunlar, menyu tepada (buyurtmachi talabi, 2026-12-19)
-- [ ] Render uxlab turganda ham sahifalar ochiladi
-- [ ] Transliteratsiya testi Python va TypeScript da bir xil misollar bilan o'tadi
+- [x] 360 px ekranda ishlaydi, asosiy ma'lumot 2–3 bosishda ochiladi
+- [x] Planshet (768 px) va kompyuter (1280 px+) ekranlariga moslashadi: kenglik, ustunlar, menyu tepada (buyurtmachi talabi, 2026-12-19)
+- [x] Render uxlab turganda ham sahifalar ochiladi (2026-12-20: 31 daqiqa jimlikdan keyin API 19.9 s da uyg'ondi, sahifalar 0.6–1.8 s da ochildi)
+- [x] Transliteratsiya testi Python va TypeScript da bir xil misollar bilan o'tadi
 
 > Nega deploy shunchalik erta? Deploy muammosi oxirgi kuni chiqsa, tuzatishga vaqt qolmaydi. Faza 5 da yakuniy tekshiruv qoladi.
 

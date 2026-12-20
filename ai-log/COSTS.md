@@ -20,6 +20,6 @@
 | 2026-12-17 | Claude Code / Claude Opus 5.5 | 3–4 | ~6.3 (00:34–03:34 va 20:40–24:00) | 709K + 14.53M / 142K | 11.42 | Faza 3 yopildi; Stage 1: Django loyihasi, Neon ulanish, User va 4 rol, do'kon modellari, admin panel. Kechki qism kun oxirida qo'shildi |
 | 2026-12-18 | Claude Code / Claude Opus 5.5 | 4 | ~2.9 (00:00–01:05 va 22:10–24:00) | 330K + 15.90M / 109K | 7.99 | Qidiruv; o'qish API si, `/health`, `seed_demo`, GitHub Actions, **0.1.0 relizi**; Stage 2: Next.js skeleti. Kechki qism 2026-12-19 da qo'shildi |
 | 2026-12-19 | Claude Code / Claude Opus 5.5 (+ Haiku 5.5) | 4 | ~4.7 (00:00–03:15 va 22:34–24:00) | 384K + 37.43M / 168K | 12.67 | Stage 2: API client, bosh sahifa, katalog (CORS), do'kon sahifasi, deploy fayllari, CI 3 marta tuzatildi, **Render API jonli**, rate limit o'lchovi; Neon qarori; **Vercel sayt jonli**, responsive (planshet, kompyuter). Kechki qism 2026-12-20 da qo'shildi |
-| 2026-12-20 | Claude Code / Claude Opus 5.5 | 4 | ~0.2 (00:00–00:10 va 01:30) | 110K + 1.06M / 4K | 1.17 | Tekshiruv savoliga javob, `saqla`, `keyingi`. 01:30 dagi hisob |
+| 2026-12-20 | Claude Code / Claude Opus 5.5 | 4 | ~3.3 (00:00–00:10 va 01:30–04:36) | 167K + 11.90M / 47K | 4.65 | CORS, superadmin, rate limit sababi topildi va tuzatildi (`NUM_PROXIES=3`, 120/min jonli), uyqu tekshiruvi (2 o'lchov), **0.2.0 relizi tayyorlandi**. 04:36 dagi hisob |
 
-**Jami:** ~18.3 soat · 2.34M + 78.67M / 557K token · $41.20 (API narxida, `scripts/token_usage.py` 2026-12-20 01:30; 2026-12-13 dagi 3 ta bulut sessiyasi kirmagan, ularning tokenlari noma'lum)
+**Jami:** ~21.4 soat · 2.40M + 89.51M / 600K token · $44.68 (API narxida, `scripts/token_usage.py` 2026-12-20 04:36; 2026-12-13 dagi 3 ta bulut sessiyasi kirmagan, ularning tokenlari noma'lum)
