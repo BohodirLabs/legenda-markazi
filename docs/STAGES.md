@@ -80,7 +80,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Kontent-menejer kontentni yashira oladi
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
 - [ ] Aksiyalar sahifasi va aksiya sahifasi
-- [ ] Login uchun rate limit (django-axes)
+- [x] Login uchun rate limit (django-axes)
 - [ ] Saqlanganda sayt keshi yangilanadi
 
 **Tayyor:**

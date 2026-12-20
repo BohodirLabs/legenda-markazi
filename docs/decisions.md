@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Login lockout: django-axes, 5 wrong passwords per username + IP pair, 15-minute cool-off
+Why: AGENTS.md section 7 requires a rate limit on every login. Tenants log in from the mall's shared Wi-Fi (one public IP), so locking by IP alone would let one person's typos lock out everyone; locking by username alone would let anyone lock a tenant out on purpose. The pair blocks password guessing against one account; 15 minutes makes it end by itself without a support call. Behind Render, REMOTE_ADDR is the load balancer, so `config/client_ip.py` takes the client from X-Forwarded-For with the same NUM_PROXIES rule as the API rate limit (ignoring the header when NUM_PROXIES is unset). Attempts are stored in the database (axes default), because gunicorn workers do not share an in-memory cache. 10 tests, including a faked X-Forwarded-For.
+Rejected: IP only (shared Wi-Fi); username only (lockout as a weapon); DRF throttling (the admin login is a Django view, not DRF); django-ipware (one more dependency for what 10 lines do with our measured proxy count); a permanent lock until an admin unlocks it (more support work for a small mall).
+Revisit when: attempts come from many IPs against one account (password spraying): then add a second, higher per-username limit or 2FA for admins.
+
 ## 2026-12-21 — Content manager: all mall content, the audit log, no deletes but photos; hiding by Hide/Show actions
 Why: the TZ roles say the content manager edits and hides any store's content; hiding (`is_hidden`) instead of deleting keeps the history the audit log points to. Migration 0005 grants view/add/change on the 8 mall models + view_auditlog; users and roles stay with the superadmin. "Hide selected" / "Show selected" actions write an audit row each and are removed for tenants (6 tests; with the tenant guard removed, the tenant test fails).
 Rejected: delete permission for content managers (history lost, the same ASSUMPTION as OPEN_QUESTIONS #33); editing `is_hidden` only inside each form (slow for many rows, and an action is easier to audit).

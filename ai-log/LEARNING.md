@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Login uchun rate limit: brute force, "lockout" nimani bloklashi kerak, proksi ortidagi IP
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** django-axes 9.1.1: bir xil **login + IP** juftligidan 5 marta noto'g'ri parol kiritilsa, shu juftlik 15 daqiqa bloklanadi (HTTP 429). To'g'ri login xatolar sanog'ini nolga tushiradi. IP `config/client_ip.py` da `X-Forwarded-For` dan, API rate limit dagi `NUM_PROXIES` qoidasi bilan olinadi.
+- **Nega:** **Brute force** — parolni ketma-ket taxmin qilish; cheklov bo'lmasa, bot sekundiga o'nlab parol sinaydi. Nimani bloklash muhim: faqat IP bo'yicha bloklansa, savdo markazi Wi-Fi idagi barcha ijarachilar bitta IP da — bir kishining xatosi hammani bloklaydi. Faqat login bo'yicha bloklansa, istalgan odam ataylab ijarachining loginini terib, uni o'z akkauntidan chiqarib qo'yadi ("lockout as a weapon"). Juftlik ikkalasidan ham saqlaydi. Render da `REMOTE_ADDR` — load balancer manzili, hamma uchun bir xil; uni bloklash butun saytni bloklash degani. Shuning uchun haqiqiy IP sarlavhadan, faqat o'zimizning proksilar yozgan qismidan olinadi.
+- **Muqobil:** Faqat IP yoki faqat login (yuqoridagi sabablar); admin bloklamaguncha doimiy blok (ko'p qo'lda ish); 2FA (kuchliroq, lekin MVP uchun ortiqcha, keyinroq superadmin uchun o'ylab ko'riladi).
+- **Tekshiruv savoli:** Nega blokni faqat login bo'yicha qilmadik? Hujumchi bundan qanday foydalanishi mumkin edi?
+- **Holat:** needs review
+
 ## 2026-12-21 — Rollar: "eng kam ruxsat" tamoyili va yashirish o'chirishdan yaxshiroq
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** Kontent-menejer guruhi (migratsiya 0005) barcha kontentni ko'radi, qo'shadi, o'zgartiradi va audit jurnalini o'qiydi, lekin foydalanuvchilarni boshqarmaydi va rasmdan boshqa narsani o'chirmaydi. Admin ro'yxatida "Hide selected" / "Show selected" amallari: har biri jurnalga yoziladi, ijarachida bu amallar yo'q.

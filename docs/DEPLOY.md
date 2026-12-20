@@ -61,6 +61,14 @@ $env:DATABASE_URL = "<Neon prod satri>"; .venv/Scripts/python manage.py createsu
 ```
 `.env` faylini o'zgartirmang: u `dev` bazaga qarab turishi kerak.
 
+### 6. Bloklangan loginni ochish (django-axes)
+Bir xil login va IP dan 5 marta noto'g'ri parol kiritilsa, shu juftlik 15 daqiqa bloklanadi, keyin o'zi ochiladi.
+Kutib bo'lmasa: superadmin `/admin/axes/accessattempt/` sahifasida shu qatorni o'chiradi. Yoki lokal kompyuterdan, 5-banddagi kabi prod bazaga ulanib:
+
+```bash
+.venv/Scripts/python manage.py axes_reset_username <login>
+```
+
 ## Har deploydan keyingi tekshiruv
 
 | # | Tekshiruv | Kutilgan natija |
