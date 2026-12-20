@@ -20,7 +20,7 @@
 - **Nega:** **Brute force** — parolni ketma-ket taxmin qilish; cheklov bo'lmasa, bot sekundiga o'nlab parol sinaydi. Nimani bloklash muhim: faqat IP bo'yicha bloklansa, savdo markazi Wi-Fi idagi barcha ijarachilar bitta IP da — bir kishining xatosi hammani bloklaydi. Faqat login bo'yicha bloklansa, istalgan odam ataylab ijarachining loginini terib, uni o'z akkauntidan chiqarib qo'yadi ("lockout as a weapon"). Juftlik ikkalasidan ham saqlaydi. Render da `REMOTE_ADDR` — load balancer manzili, hamma uchun bir xil; uni bloklash butun saytni bloklash degani. Shuning uchun haqiqiy IP sarlavhadan, faqat o'zimizning proksilar yozgan qismidan olinadi.
 - **Muqobil:** Faqat IP yoki faqat login (yuqoridagi sabablar); admin bloklamaguncha doimiy blok (ko'p qo'lda ish); 2FA (kuchliroq, lekin MVP uchun ortiqcha, keyinroq superadmin uchun o'ylab ko'riladi).
 - **Tekshiruv savoli:** Nega blokni faqat login bo'yicha qilmadik? Hujumchi bundan qanday foydalanishi mumkin edi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-21: "login yozib ko'p noto'g'ri parol kiritadi, tizim loginni bloklaydi va egasini ham kiritmaydi" — to'g'ri; aniqlik: hujumchiga parolni topish shart emas, maqsadi aynan egasini tashqarida qoldirish bo'lishi mumkin — bu "lockout as a weapon", ya'ni xizmatdan mahrum qilish)
 
 ## 2026-12-21 — Rollar: "eng kam ruxsat" tamoyili va yashirish o'chirishdan yaxshiroq
 - **Faza / stage:** 4 (Stage 4)

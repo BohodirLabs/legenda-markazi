@@ -1,10 +1,9 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: tenant scoping, audit log, content manager hiding, login lockout done locally (102 backend tests). Not pushed: security review first. Next: that review, then promotions pages.
+Stage 4: tenant scoping, audit log, hiding, login lockout done and security-reviewed (106 backend tests). Not pushed yet. Next: push (CI), then promotions pages.
 Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
-- [ ] Independent security review of the tenant scoping, moderation and login lockout diff in a fresh session (AGENTS.md section 7)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -66,4 +65,5 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Stage 4: audit log (who, when, field, old and new value), read-only for everyone, 9 tests (0.3.0)
 - [x] Stage 4: content manager hides and shows content, each in the audit log, tenants cannot, 6 tests (0.3.0)
 - [x] Stage 4: login lockout with django-axes: 5 tries per username + IP, 15 min, real IP behind Render, 10 tests (0.3.0)
+- [x] Independent security review of Stage 4 in a fresh session: 4 findings fixed with tests, spraying accepted (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)
