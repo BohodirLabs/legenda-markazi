@@ -66,7 +66,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Xarita komponenti: qavat tanlash, bosish, zoom
 - [x] Qizil belgi + zonani bo'yash, "Keldim" tugmasi
 - [x] Katalog va kartochkadan xaritaga o'tish
-- [ ] Klaviatura bilan tanlash
+- [x] Klaviatura bilan tanlash
 
 **Tayyor:**
 - [x] Har bir demo do'kon to'g'ri zonani ko'rsatadi (test: frontend/lib/map.test.ts)

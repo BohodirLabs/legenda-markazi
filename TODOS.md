@@ -1,9 +1,10 @@
 ## Now
-Phase 4: Stage 3 (map) in progress. 0.2.0 tagged and live. Map page /uz/map: floor plan from the API, click selects a store, ?store= opens it.
-Map, zoom, pin, "Keldim" and map links from store page and catalog done (pushed up to the pin). Next: keyboard on the map; test pinch on a real phone; then release 0.3.0.
+Phase 4: Stage 3 (map) all tasks built; 0.2.0 is live, map work pushed up to the pin. Left for "done": developer tests tap and pinch on a real phone.
+Next: release 0.3.0 (VERSION, CHANGELOG, README screenshots, tag).
 Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); floor plans still open (#4).
 
 ## Open
+- [ ] Test tap, pinch and zoom on the map on a real phone (developer, Stage 3 done criterion)
 - [ ] Delete the stray zone A-02 in the live admin (developer)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
@@ -58,3 +59,4 @@ Developer: delete the stray zone A-02 in the live admin (OPEN_QUESTIONS #32); fl
 - [x] Stage 3: "Keldim" button, ?store= follows the selection, checked by a click test in Chrome (0.2.0)
 - [x] Stage 3: "Xaritada ko'rish" on the store page, mapHref tests, click test in Chrome (0.2.0)
 - [x] Stage 3: catalog floor chip opens the map (stretched link), mouse click test (0.2.0)
+- [x] Stage 3: keyboard on the map: one Tab stop, arrows, Enter/Space, view follows focus (0.2.0)

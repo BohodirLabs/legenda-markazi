@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Klaviatura: "roving tabindex" va strelkalar bilan yurish
+- **Faza / stage:** 4 (Stage 3)
+- **Qaror / vaziyat:** Xarita zonalari oldin klaviaturadan umuman yopiq edi (`role="button"` bor, `tabIndex` yo'q). Endi butun reja **bitta** Tab to'xtash joyi: faqat bitta zona `tabIndex=0`, qolganlari `-1`. Ichkarida strelkalar yaqin do'konga o'tadi (`nextZone`, 6 test), Enter/Space tanlaydi, zoom qilingan bo'lsa ko'rinish fokusga ergashadi. Fokusda zona chegarasi qalin to'q rangga o'tadi. Chrome'da haqiqiy tugma hodisalari bilan tekshirildi.
+- **Nega:** `role="button"` faqat ekran o'quvchiga "bu tugma" deydi; fokus va Enter/Space ni o'zimiz qo'shishimiz kerak (haqiqiy `<button>` buni tekin beradi, lekin SVG ichida `<button>` yo'q). Har zona alohida Tab bo'lsa, 12 do'kondan o'tish uchun 12 marta Tab bosish kerak; 100 do'konli markazda bu imkonsiz. WAI-ARIA "roving tabindex" naqshi: guruhga bitta kirish, ichida strelkalar. `nextZone` yo'nalish bo'yicha masofani 1 marta, yon og'ishni 2 marta hisoblaydi, shuning uchun "o'ngga" qatordagi keyingi do'konni tanlaydi.
+- **Muqobil:** Har zona `tabIndex=0` (oddiyroq, lekin ko'p Tab) yoki `aria-activedescendant` (fokus bitta joyda qoladi; ekran o'quvchilarda SVG bilan qo'llab-quvvatlash notekis).
+- **Tekshiruv savoli:** Nega strelka bosilganda `event.preventDefault()` chaqiramiz? U bo'lmasa nima bo'lardi?
+- **Holat:** needs review
+
 ## 2026-12-20 — "Stretched link": bitta plitkada ikki havola
 - **Faza / stage:** 4 (Stage 3)
 - **Qaror / vaziyat:** Katalog plitkasi oldin butunlay `<a>` edi. Unga xarita havolasini qo'shish uchun plitka `<article>` bo'ldi: do'kon nomi asosiy havola, uning `::after` qatlami (`after:absolute after:inset-0`) butun plitkani qoplaydi. Qavat belgisi (`1-qavat · A-2`) `relative z-10` bilan shu qatlam ustida turadi va xaritani ochadi. Chrome'da haqiqiy sichqoncha bosishi bilan tekshirildi.
