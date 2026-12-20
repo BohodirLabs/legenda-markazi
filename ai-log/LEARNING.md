@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Audit jurnali: "faqat qo'shiladi", eski qiymat saqlashdan oldin olinadi
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Yangi `audit` app: `AuditLog` (har o'zgargan maydon uchun bitta qator: kim, qachon, qaysi obyekt va do'kon, maydon, eski va yangi qiymat). Admin saqlaganda (`save_model`), do'kon sahifasidagi jadvaldan saqlaganda (`save_formset`) va o'chirganda yoziladi. Jurnalni hech kim, superadmin ham, o'zgartira yoki o'chira olmaydi. 9 test; inline yozish ataylab buzilganda test yiqildi.
+- **Nega:** Jurnal ishonchli bo'lishi uchun faqat qo'shiladi ("append-only"): agar uni tahrirlab bo'lsa, u isbot bo'la olmaydi. Eski qiymatni **saqlashdan oldin** olamiz: Django forma tekshirilganda obyekt allaqachon yangi qiymatlarni oladi, eski qiymat faqat `form.initial` da qoladi. Foydalanuvchi nomi va obyekt nomi qatorga nusxalanadi, shunda foydalanuvchi yoki do'kon o'chsa ham tarix o'qiladi. Bog'liq maydonlar (kategoriya) raqam emas, nom bilan yoziladi: jurnalni odam o'qiydi.
+- **Muqobil:** `django-simple-history` (har model uchun to'liq nusxa jadvali: kuchli, lekin bizga kerakdan ko'p) yoki model signallari (joriy foydalanuvchini bilish uchun "thread-local" global o'zgaruvchi kerak; yashirin va test qilish qiyin).
+- **Tekshiruv savoli:** Nega eski qiymatni `super().save_model()` dan **oldin** hisoblaymiz, keyin emas?
+- **Holat:** needs review
+
 ## 2026-12-20 — Avtorizatsiya: model ruxsati + qator filtri, IDOR va "mutatsiya" bilan testni tekshirish
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** Ijarachi admin panelda faqat o'z do'konini ko'radi. Ikki qatlam: (1) `tenant` guruhiga model ruxsatlari (migratsiya 0004): qaysi **turdagi** narsani ko'radi/o'zgartiradi; (2) `TenantScopedMixin` (`mall/tenancy.py`): shu tur ichida faqat **o'z do'koniga** tegishli qatorlar. 13 test ijarachini "hujumchi" qilib o'ynaydi: ro'yxat, URL dagi boshqa id, qo'lda yuborilgan POST, do'kon tanlagich. Keyin filtr ataylab o'chirildi: 10 test yiqildi, demak testlar haqiqatan himoya qiladi.

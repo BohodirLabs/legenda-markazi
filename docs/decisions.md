@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Audit log: one row per changed field, written by the admin (not by model signals)
+Why: ARCHITECTURE.md asks for "who, when, object, field, old, new"; a row per field makes "all price changes of one store" a plain filter. Admin hooks (`save_model`, `save_formset`, `delete_model`) know the user and the form's old values without extra machinery; signals would need the current user from a thread-local. Names are copied into the row (username, object, related values by name), so history survives deletes. The log is read-only for everyone, superuser included (9 tests).
+Rejected: django-simple-history (a full copy table per model: more than "old and new value", and its own admin); model signals with a thread-local user (hidden global state, harder to test).
+Revisit when: changes start coming from outside the admin (the Stage 5 bot calls `audit.recorder.record` itself), or the log grows past what Neon free (0.5 GB) holds comfortably.
+
 ## 2026-12-20 — Tenant access: model permissions plus row scoping in the admin; no deletes except photos
 Why: two layers, each tested: the `tenant` group gets only view/change on Store and view/add/change on Product, Promotion and StorePhoto (+ delete photo), migration 0004; `TenantScopedMixin` filters every admin query to `user.store`, so another store's id in the URL "does not exist". 13 tests; with the filter switched off, 10 of them fail. `is_hidden` and the store slug are read-only for tenants (moderation and shared links stay with staff).
 Rejected: a separate tenant cabinet with its own views (more code to secure, ARCHITECTURE.md chose the admin); django-guardian object permissions (a row per object, overkill for "one tenant, one store"); letting tenants delete products (ASSUMPTION, OPEN_QUESTIONS #33: hiding keeps history for the audit log).

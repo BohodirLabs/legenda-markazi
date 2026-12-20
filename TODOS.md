@@ -1,6 +1,6 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4 started: tenant sees only own store (admin scoping + 13 tests). Next: independent review of this diff, then audit log.
+Stage 4: tenant scoping and audit log done locally (86 backend tests). Not pushed: independent security review first. Next: content manager can hide content.
 Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
@@ -63,3 +63,4 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Stage 3: tap and pinch tested on a real phone (developer, 0.3.0)
 - [x] Stage 3 released: interactive floor map (0.3.0)
 - [x] Stage 4: tenant sees and edits only own store: permissions migration, TenantScopedMixin, 13 tests (0.3.0)
+- [x] Stage 4: audit log (who, when, field, old and new value), read-only for everyone, 9 tests (0.3.0)

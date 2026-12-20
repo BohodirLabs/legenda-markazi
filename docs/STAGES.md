@@ -76,7 +76,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 **Maqsad:** ijarachi o'z narxini o'zgartiradi va u saytda darhol chiqadi.
 **Vazifalar:**
 - [x] Ijarachi faqat o'z do'konini ko'radi va tahrirlaydi
-- [ ] Audit jurnali: kim, qachon, eski va yangi qiymat
+- [x] Audit jurnali: kim, qachon, eski va yangi qiymat
 - [ ] Kontent-menejer kontentni yashira oladi
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
 - [ ] Aksiyalar sahifasi va aksiya sahifasi
