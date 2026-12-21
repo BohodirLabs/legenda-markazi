@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
     { href: `/${locale}`, label: t.nav.home, icon: <HomeIcon />, exact: true },
     { href: `/${locale}/stores`, label: t.nav.stores, icon: <BagIcon /> },
     { href: `/${locale}/map`, label: t.nav.map, icon: <PinIcon /> },
-    { href: `/${locale}#promotions`, label: t.nav.promotions, icon: <TagIcon />, exact: true },
+    { href: `/${locale}/promotions`, label: t.nav.promotions, icon: <TagIcon /> },
   ];
   return (
     <html lang={locale} className={`${cormorant.variable} ${jost.variable} antialiased`}>

@@ -27,7 +27,8 @@
     "contacts": "Manzil va aloqa",
     "call": "Qo'ng'iroq qilish",
     "telegram": "Telegram",
-    "allStores": "Barcha do'konlar"
+    "allStores": "Barcha do'konlar",
+    "allPromotions": "Barcha aksiyalar"
   },
   "language": {
     "label": "Til",
@@ -86,5 +87,21 @@
     "zoomHint": "Telefonda ikki barmoq bilan kattalashtiring; kompyuterda Ctrl + g'ildirak yoki + / − tugmalari. Klaviatura: Tab bilan rejaga kiring, strelkalar bilan yuring, Enter bilan tanlang.",
     "arrived": "Keldim",
     "arrivedHint": "Belgi o'chadi va do'kon sahifasi ochiladi."
+  },
+  "promotions": {
+    "title": "Aksiyalar",
+    "lead": "Legenda Mall do'konlaridagi amaldagi chegirma va takliflar.",
+    "none": "Hozir amaldagi aksiya yo'q.",
+    "until": "{date} gacha",
+    "period": "{start} – {end}",
+    "back": "Aksiyalar",
+    "store": "Do'kon",
+    "openStore": "Do'kon sahifasi",
+    "showOnMap": "Xaritada ko'rish",
+    "conditions": "Shartlar",
+    "ended": "Bu aksiya tugadi.",
+    "notFound": "Aksiya topilmadi",
+    "notFoundLead": "Bu aksiya tugagan yoki manzil noto'g'ri yozilgan.",
+    "all": "Barcha aksiyalar"
   }
 }

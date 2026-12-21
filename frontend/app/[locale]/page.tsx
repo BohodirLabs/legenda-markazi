@@ -8,6 +8,7 @@ import { getCategories, getMall, getPromotions, getStores } from "@/lib/api";
 import { fill, formatDayMonth, telHref } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/pick";
+import { promotionHref } from "@/lib/promotions";
 
 export default async function HomePage() {
   const [locale, t, mall, categories, stores, promotions] = await Promise.all([
@@ -105,21 +106,34 @@ export default async function HomePage() {
           <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {promotions.map((promo) => (
               <ActiveUntil key={promo.id} endsAt={promo.ends_at}>
-                <li className="flex gap-4 rounded-2xl bg-white px-4 py-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-copper-text">
-                    <TagIcon />
-                  </span>
-                  <div>
-                    <p className="text-base leading-snug">{pick(promo, "title", locale)}</p>
-                    <p className="mt-1 text-xs text-muted">
-                      {storeNames.get(promo.store) ?? promo.store} ·{" "}
-                      {fill(t.home.until, { date: formatDayMonth(promo.ends_at, locale) })}
-                    </p>
-                  </div>
+                <li>
+                  <Link
+                    href={promotionHref(locale, promo.id)}
+                    className="flex h-full gap-4 rounded-2xl bg-white px-4 py-4 hover:ring-1 hover:ring-copper"
+                  >
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blush text-copper-text">
+                      <TagIcon />
+                    </span>
+                    <span>
+                      <span className="block text-base leading-snug">{pick(promo, "title", locale)}</span>
+                      <span className="mt-1 block text-xs text-muted">
+                        {storeNames.get(promo.store) ?? promo.store} ·{" "}
+                        {fill(t.home.until, { date: formatDayMonth(promo.ends_at, locale) })}
+                      </span>
+                    </span>
+                  </Link>
                 </li>
               </ActiveUntil>
             ))}
           </ul>
+        )}
+        {promotions.length > 0 && (
+          <Link
+            href={`/${locale}/promotions`}
+            className="mt-3 flex h-12 items-center justify-center rounded-full border border-navy px-8 text-sm hover:bg-navy hover:text-white sm:mx-auto sm:w-fit"
+          >
+            {t.home.allPromotions} · {promotions.length}
+          </Link>
         )}
       </section>
 

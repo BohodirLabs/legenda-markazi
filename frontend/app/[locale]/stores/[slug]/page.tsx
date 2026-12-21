@@ -8,6 +8,7 @@ import { fill, formatDayMonth, formatPrice, telHref } from "@/lib/format";
 import { mapHref } from "@/lib/map";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { pick } from "@/lib/pick";
+import { promotionHref } from "@/lib/promotions";
 
 // Every store page is built ahead of time. A store added later in the admin
 // is rendered on its first visit and then saved like the others.
@@ -127,7 +128,9 @@ export default async function StorePage({ params }: PageProps<"/[locale]/stores/
                     <TagIcon />
                   </span>
                   <div>
-                    <p className="leading-snug">{pick(promo, "title", locale)}</p>
+                    <Link href={promotionHref(locale, promo.id)} className="leading-snug underline-offset-4 hover:text-copper-text hover:underline">
+                      {pick(promo, "title", locale)}
+                    </Link>
                     {pick(promo, "conditions", locale) && (
                       <p className="mt-1 text-sm text-muted">{pick(promo, "conditions", locale)}</p>
                     )}
