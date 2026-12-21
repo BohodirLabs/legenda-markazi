@@ -81,7 +81,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
 - [x] Aksiyalar sahifasi va aksiya sahifasi
 - [x] Login uchun rate limit (django-axes)
-- [ ] Saqlanganda sayt keshi yangilanadi
+- [x] Saqlanganda sayt keshi yangilanadi
 
 **Tayyor:**
 - [x] Ijarachi boshqa do'konni URL ni o'zgartirib ham ocha olmaydi (test: backend/mall/test_tenant.py)

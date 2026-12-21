@@ -1,9 +1,10 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: security work live (30bd31d). Promotions pages done locally (tsc, lint, 61 unit tests, pages checked with curl); developer checks them in the browser. Next: commit, then cache refresh on save.
+Stage 4: promotions pages and cache refresh on save done locally (end-to-end: new price on the 3rd visit). Not pushed. Next: push, set REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), live checks 9–10; then R2 (#31) or release 0.4.0.
 Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
+- [ ] Set the same REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), then live checks 9–10
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
@@ -68,4 +69,5 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Independent security review of Stage 4 in a fresh session: 4 findings fixed with tests, spraying accepted (0.3.0)
 - [x] Stage 4 security work deployed by hand (Render skipped the auto-deploy); live checks 1–8 pass (0.3.0)
 - [x] Stage 4: /promotions list and /promotions/<id> page, menu and links, own 404, 4 tests (0.3.0)
+- [x] Stage 4: cache refresh on save: signals, one webhook per save after commit, /api/revalidate with secret, 8 + 4 tests (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)

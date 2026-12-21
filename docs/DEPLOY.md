@@ -52,6 +52,13 @@ Tartib muhim: API birinchi, chunki sayt build paytida API dan ma'lumot oladi.
 ### 4. Render: CORS ni yakunlash
 Render → `legenda-api` → **Environment** → `DJANGO_CORS_ALLOWED_ORIGINS` = `https://<sayt>.vercel.app` → **Save, rebuild and deploy**.
 
+### 4a. Kesh yangilanishi uchun umumiy sir (Stage 4)
+Admin da saqlanganda Django saytga "shu sahifalarni yangila" deb xabar beradi (`POST /api/revalidate`). Ikkala tomonda **bir xil** sir bo'lishi kerak:
+1. Sir yarating (kamida 32 belgi): `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Hech qayerga (chat, git) yozmang.
+2. Vercel → loyiha → **Settings → Environment Variables** → `REVALIDATE_SECRET` = shu sir (Production). Keyin **Redeploy**.
+3. Render → `legenda-api` → **Environment** → `REVALIDATE_SECRET` = shu sir → **Save, rebuild and deploy**. (`REVALIDATE_URL` `render.yaml` da yozilgan.)
+4. Sirni almashtirish: ikkala joyda yangi qiymat, ikkalasini qayta deploy. Sir mos kelmasa, sayt baribir 1 soatda o'zi yangilanadi (Render logida "Site cache refresh failed").
+
 ### 5. Superadmin (Render da shell yo'q)
 Lokal kompyuterda, `backend/` papkasida, faqat shu buyruq uchun prod bazaga ulanib:
 
@@ -81,6 +88,8 @@ Kutib bo'lmasa: superadmin `/admin/axes/accessattempt/` sahifasida shu qatorni o
 | 6 | Rate limit soxta IP bilan aylanib o'tilmaydi (pastda) | 120 dan keyin 429 |
 | 7 | API parol qabul qilmaydi: `curl -H "Authorization: Basic Ym9zczp3cm9uZw==" https://<api>/api/v1/categories` | 200 (401/403 emas) |
 | 8 | Login bloki: mavjud bo'lmagan login (`deploy-check`) bilan admin ga 5 marta noto'g'ri parol | 5-urinishda 429; 15 daqiqada o'zi ochiladi |
+| 9 | `curl -X POST -d '{"tags":["stores"]}' https://<sayt>/api/revalidate` (sirsiz) | 401 |
+| 10 | Admin da biror mahsulot narxini o'zgartiring, do'kon sahifasini 2–3 marta yangilang | Yangi narx bir necha soniyada chiqadi; Render logida "Site cache refresh failed" yo'q |
 
 **6-tekshiruv** (Render haqiqiy IP ni qaysi sarlavhada berishini hujjatda yozmagan, shuning uchun o'zimiz tekshiramiz):
 

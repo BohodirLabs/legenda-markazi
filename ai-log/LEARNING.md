@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Webhook bilan kesh yangilash: signal, `on_commit`, stale-while-revalidate, sirni xavfsiz solishtirish
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** Admin da saqlanganda Django `post_save`/`post_delete` signallari kerakli teglarni yig'adi va tranzaksiya commit bo'lgach saytga bitta `POST /api/revalidate` yuboradi (maxfiy kalit bilan). Sayt `revalidateTag(tag, "max")` chaqiradi.
+- **Nega:** **Webhook** — bir tizim boshqasiga "voqea bo'ldi" deb HTTP orqali xabar beradi; so'rab turish (polling) kerak emas. **Signal** — model saqlanganda Django o'zi chaqiradigan funksiya: admin, bot yoki skript — qayerdan saqlansa ham ishlaydi. **`on_commit`** — xabar faqat ma'lumot bazaga yozilib bo'lgach ketadi; aks holda sayt hali saqlanmagan (yoki bekor qilingan) ma'lumotni so'rab, eski narxni yana keshlab qo'yishi mumkin edi. **Stale-while-revalidate ("max")** — keyingi mehmon eski nusxani darhol oladi, yangisi orqada tayyorlanadi; Render uxlab yotsa ham sahifa ochiladi. **Sirni solishtirish** — oddiy `===` birinchi farq qilgan harfda to'xtaydi; vaqtni o'lchab sirni harfma-harf topish mumkin ("timing attack"), shuning uchun xeshlab, `timingSafeEqual` bilan solishtiriladi.
+- **Muqobil:** `{ expire: 0 }` (har doim yangi, lekin mehmon Render uyg'onishini kutadi); navbat (Celery) — bepul tarifda worker yo'q.
+- **Tekshiruv savoli:** Agar webhook `on_commit` siz, `post_save` ichida darhol yuborilsa, qanday xato bo'lishi mumkin?
+- **Holat:** needs review
+
 ## 2026-12-21 — Aksiya sahifasi: mavjud ro'yxatdan topish, URL dagi id ni qat'iy tekshirish, bezak rasmga `alt=""`
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** `/promotions/<id>` sahifasi yangi API so'ramaydi: keshdagi aksiyalar ro'yxatidan `findPromotion` bilan topadi. Id faqat `^[1-9]\d{0,9}$` bo'lsa qabul qilinadi. Banner rasmi `alt=""`, chunki uning ostida sarlavha bor. Tugagan aksiya — o'z 404 sahifasi (`promotions/not-found.tsx`).
