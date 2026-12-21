@@ -36,3 +36,9 @@ services:
         sync: false
       - key: DJANGO_CORS_ALLOWED_ORIGINS
         sync: false
+      # Site cache refresh after a save (backend/mall/revalidate.py). Not a secret.
+      - key: REVALIDATE_URL
+        value: https://legenda-mall.vercel.app/api/revalidate
+      # The same value as REVALIDATE_SECRET on Vercel. Set by hand, never in git.
+      - key: REVALIDATE_SECRET
+        sync: false

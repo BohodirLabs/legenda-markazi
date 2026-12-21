@@ -7,6 +7,7 @@ Locally they are read from the `.env` file in the repository root
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -223,6 +224,15 @@ if not DEBUG:
 # arrives as "client, Cloudflare, Render load balancer" (decisions.md). Checked after deploy: docs/DEPLOY.md.
 if os.environ.get("DJANGO_NUM_PROXIES"):
     REST_FRAMEWORK["NUM_PROXIES"] = int(os.environ["DJANGO_NUM_PROXIES"])
+
+# Site cache refresh after a save (mall/revalidate.py). Both empty = off (local, tests).
+# The secret is shared with the website (Vercel) and never committed.
+REVALIDATE_URL = os.environ.get("REVALIDATE_URL", "")
+REVALIDATE_SECRET = os.environ.get("REVALIDATE_SECRET", "")
+if sys.argv[1:2] == ["test"]:
+    # Tests never call a real website, whatever the local .env says
+    # (each save would wait up to 3 s for it). Tests that need it use override_settings.
+    REVALIDATE_URL = REVALIDATE_SECRET = ""
 
 # Login lockout (django-axes), decisions.md 2026-12-21.
 # 5 wrong passwords for the same username from the same IP -> that pair waits

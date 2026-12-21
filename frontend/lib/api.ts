@@ -3,26 +3,20 @@ import { cacheLife, cacheTag } from "next/cache";
 import type {
   Category, Floor, MallInfo, Promotion, StoreDetail, StoreListItem,
 } from "./types";
+import { tags } from "./tags";
 
 /**
  * Server-side client for the Django read API (ARCHITECTURE.md sections 4 and 5.1).
  *
  * Every call is cached ("use cache"): visitors get the saved copy at once, even
  * while the Render server sleeps. The copy is refreshed in the background after
- * 1 hour, or at once when Django calls the revalidate endpoint with a tag (Stage 4).
+ * 1 hour, or when Django calls app/api/revalidate after a save in the admin.
  * API_URL has no NEXT_PUBLIC_ prefix: it is used on the server only.
  */
 
 const API_URL = process.env.API_URL ?? "http://127.0.0.1:8000";
 
-export const tags = {
-  mall: "mall",
-  categories: "categories",
-  floors: "floors",
-  stores: "stores",
-  store: (slug: string) => `store:${slug}`,
-  promotions: "promotions",
-} as const;
+export { tags };
 
 function longLivedCache() {
   // Refresh after 1 hour; keep serving the old copy for up to 30 days if the
