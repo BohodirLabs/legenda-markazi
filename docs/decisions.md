@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Promotion page reads the cached promotions list; no detail endpoint; ended promotions answer 404
+Why: `GET /api/v1/promotions` already returns every running promotion with all fields (3 in the demo; a mall has tens, not thousands), and it is cached with the `promotions` tag, so `/promotions/<id>` needs no new backend code and opens while Render sleeps. The id from the URL is checked strictly (`lib/promotions.ts`, 4 tests). An ended promotion is not in the list, so its page is a 404 with its own "Aksiya topilmadi" text and a link to all promotions; if it ends while the page is open, `ActiveUntil` shows "Bu aksiya tugadi" (ASSUMPTION, OPEN_QUESTIONS #34).
+Rejected: `GET /api/v1/promotions/<id>` (more backend code and a second cache entry for the same data; needed only if ended promotions must stay viewable); a slug in the URL (titles change and repeat between stores, the id does not).
+Revisit when: the customer answers #34 with "show ended promotions", or there are hundreds of running promotions.
+
 ## 2026-12-21 — Independent security review of Stage 4 (tenant scoping, audit, moderation, login lockout): 4 fixed, 1 accepted
 Why: AGENTS.md section 7 asks for a review in a fresh session before shipping auth code. A separate Claude Code session read `git diff origin/plot..plot -- backend/` with five questions and no conclusions from this session (summary in ai-log/sessions/2026-12-21.md, 01:52). No high-severity finding. Fixed, each with a test that fails without the fix: (1) mall info, floors, zones, categories and users were changed in the admin without an audit row — now logged, users included (password changes use their own page and never reach the log); (2) DRF's default Basic auth made the public read API a second place to guess passwords — the API now has no authentication classes; (3) the "store" sidebar filter showed tenants the names of all stores, hidden ones too — removed for tenants; (4) Hide/Show actions now run in one transaction, so rows and audit rows are saved together or not at all.
 Rejected: none of the fixes; accepted for now: password spraying from many IPs against one account is not stopped by the username + IP lockout (see the lockout entry below: revisit with a per-username limit or 2FA).

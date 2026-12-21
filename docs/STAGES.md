@@ -79,7 +79,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Audit jurnali: kim, qachon, eski va yangi qiymat
 - [x] Kontent-menejer kontentni yashira oladi
 - [ ] Rasm yuklash (R2), tur va hajm tekshiruvi
-- [ ] Aksiyalar sahifasi va aksiya sahifasi
+- [x] Aksiyalar sahifasi va aksiya sahifasi
 - [x] Login uchun rate limit (django-axes)
 - [ ] Saqlanganda sayt keshi yangilanadi
 

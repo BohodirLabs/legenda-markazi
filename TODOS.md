@@ -1,6 +1,6 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: tenant scoping, audit log, hiding, login lockout security-reviewed and live (30bd31d, manual deploy; checks 1–8 pass). Next: promotions pages (frontend).
+Stage 4: security work live (30bd31d). Promotions pages done locally (tsc, lint, 61 unit tests, pages checked with curl); developer checks them in the browser. Next: commit, then cache refresh on save.
 Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
 
 ## Open
@@ -67,4 +67,5 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Stage 4: login lockout with django-axes: 5 tries per username + IP, 15 min, real IP behind Render, 10 tests (0.3.0)
 - [x] Independent security review of Stage 4 in a fresh session: 4 findings fixed with tests, spraying accepted (0.3.0)
 - [x] Stage 4 security work deployed by hand (Render skipped the auto-deploy); live checks 1–8 pass (0.3.0)
+- [x] Stage 4: /promotions list and /promotions/<id> page, menu and links, own 404, 4 tests (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)

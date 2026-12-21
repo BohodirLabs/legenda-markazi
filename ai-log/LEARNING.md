@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Aksiya sahifasi: mavjud ro'yxatdan topish, URL dagi id ni qat'iy tekshirish, bezak rasmga `alt=""`
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** `/promotions/<id>` sahifasi yangi API so'ramaydi: keshdagi aksiyalar ro'yxatidan `findPromotion` bilan topadi. Id faqat `^[1-9]\d{0,9}$` bo'lsa qabul qilinadi. Banner rasmi `alt=""`, chunki uning ostida sarlavha bor. Tugagan aksiya — o'z 404 sahifasi (`promotions/not-found.tsx`).
+- **Nega:** Ma'lumot allaqachon bor va keshlangan: Render uxlab yotsa ham sahifa ochiladi, backend kodi ko'paymaydi. URL — tashqaridan keladigan matn: `Number("1e1")` = 10, `Number(" 12")` = 12, shuning uchun avval qat'iy shablon bilan tekshiramiz ("outside text is data"). `alt` matni rasmni ko'rmaydigan odam uchun; sarlavha takrorlansa, ekran o'quvchi uni ikki marta o'qiydi, shuning uchun bezak rasmga bo'sh `alt` beriladi. Next.js `notFound()` eng yaqin `not-found.tsx` ni ko'rsatadi, shuning uchun bo'limga o'z matnini qo'yish mumkin.
+- **Muqobil:** Alohida `GET /promotions/<id>` endpoint (faqat tugagan aksiyalarni ham ko'rsatish kerak bo'lsa); `parseInt(id)` (`"12abc"` ni 12 deb qabul qiladi).
+- **Tekshiruv savoli:** Nega `findPromotion` ga `"12abc"` berilsa, `parseInt` bilan 12-aksiya ochilib qolishi yomon? Bitta sabab ayting.
+- **Holat:** needs review
+
 ## 2026-12-21 — Login uchun rate limit: brute force, "lockout" nimani bloklashi kerak, proksi ortidagi IP
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** django-axes 9.1.1: bir xil **login + IP** juftligidan 5 marta noto'g'ri parol kiritilsa, shu juftlik 15 daqiqa bloklanadi (HTTP 429). To'g'ri login xatolar sanog'ini nolga tushiradi. IP `config/client_ip.py` da `X-Forwarded-For` dan, API rate limit dagi `NUM_PROXIES` qoidasi bilan olinadi.

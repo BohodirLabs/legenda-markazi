@@ -61,7 +61,7 @@ Muhimlik: Must = MVP (TZ 3-bo'lim); Should = muddat yetsa; Could = keyingi bosqi
 | F3 | Qidiruv: o'zbek lotin va kirill, rus tilida | Must | TZ 6 |
 | F4 | Interaktiv xarita: qavat tanlash, SVG zonalar (`store_id` bilan), tanlangan do'kon **qizil belgi** va zonani ranglash bilan ajratiladi; "Keldim" tugmasi bosilsa, ajratish o'chadi va do'kon sahifasi ochiladi (#26); masshtab; mobilda to'g'ri ishlaydi | Must | TZ 3, 6 |
 | F5 | Do'kon kartochkasi: foto, tavsif, tovar turlari, qavat, ish vaqti, telefon, Telegram, xaritadagi joy | Must | TZ 2, 3 |
-| F6 | Aksiyalar: muddat, shart, do'kon, banner; muddat o'tsa avtomatik nofaol | Must | TZ 3 |
+| F6 | Aksiyalar: muddat, shart, do'kon, banner; muddat o'tsa avtomatik nofaol. Sayt: `/promotions` ro'yxati va `/promotions/<id>` sahifasi. **ASSUMPTION:** tugagan aksiya sahifasi 404 (OPEN_QUESTIONS #34) | Must | TZ 3 |
 | F7 | Telegram bot: til, do'kon/kategoriya qidirish, aksiyalar, manzil/ish vaqti, aloqa, "Xaritada ko'rish" (sayt mobil sahifasi); sayt bilan bitta baza | Must | TZ 3, 4 |
 | F8 | Ijarachi veb-kabineti: login bilan kiradi, faqat o'z do'koni; mahsulot, narx, mavjudlik, aksiya qo'shish/tahrirlash. Mahsulotlar shu do'konning o'z sahifasi ichida ko'rinadi (dasturchi, #24) | Must | TZ 4, 5; dasturchi, #29 |
 | F8a | Botda ijarachi rejimi: narx va aksiyani yangilash | Should (vaqt yetsa, #29) | TZ 4, 5; dasturchi |
