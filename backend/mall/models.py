@@ -12,7 +12,18 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from .translit import normalize
-from .validators import phone_validator, svg_path_validator, telegram_validator
+from .validators import (
+    IMAGE_HELP_TEXT,
+    phone_validator,
+    svg_path_validator,
+    telegram_validator,
+    validate_image_upload,
+)
+
+
+def uploaded_image_field(**kwargs):
+    """ImageField with the upload rules (type and size), the same for every image."""
+    return models.ImageField(validators=[validate_image_upload], help_text=IMAGE_HELP_TEXT, **kwargs)
 
 
 class MallInfo(models.Model):
@@ -25,7 +36,7 @@ class MallInfo(models.Model):
     opening_hours = models.CharField(max_length=50, help_text="e.g. 10:00–22:00")
     phone = models.CharField(max_length=20, validators=[phone_validator])
     telegram = models.CharField(max_length=32, blank=True, validators=[telegram_validator])
-    hero_image = models.ImageField(upload_to="mall/", blank=True)
+    hero_image = uploaded_image_field(upload_to="mall/", blank=True)
 
     class Meta:
         verbose_name = "mall info"
@@ -90,7 +101,7 @@ class Store(models.Model):
     opening_hours = models.CharField(max_length=50, blank=True, help_text="Empty = mall hours")
     phone = models.CharField(max_length=20, blank=True, validators=[phone_validator])
     telegram = models.CharField(max_length=32, blank=True, validators=[telegram_validator])
-    logo = models.ImageField(upload_to="stores/logos/", blank=True)
+    logo = uploaded_image_field(upload_to="stores/logos/", blank=True)
     # Normalized Latin lowercase name + keywords; filled in save(). See translit.py.
     search_text = models.TextField(blank=True, editable=False)
     is_hidden = models.BooleanField(default=False)
@@ -145,7 +156,7 @@ class Zone(models.Model):
 
 class StorePhoto(models.Model):
     store = models.ForeignKey(Store, on_delete=models.CASCADE, related_name="photos")
-    image = models.ImageField(upload_to="stores/photos/")
+    image = uploaded_image_field(upload_to="stores/photos/")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -166,7 +177,7 @@ class Product(models.Model):
     name_ru = models.CharField(max_length=120, blank=True)
     price = models.PositiveIntegerField(help_text="In so'm, whole number")
     is_available = models.BooleanField(default=True)
-    image = models.ImageField(upload_to="products/", blank=True)
+    image = uploaded_image_field(upload_to="products/", blank=True)
     is_hidden = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -197,7 +208,7 @@ class Promotion(models.Model):
     title_ru = models.CharField(max_length=120, blank=True)
     conditions_uz = models.TextField(blank=True)
     conditions_ru = models.TextField(blank=True)
-    banner = models.ImageField(upload_to="promotions/", blank=True)
+    banner = uploaded_image_field(upload_to="promotions/", blank=True)
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
     is_hidden = models.BooleanField(default=False)
