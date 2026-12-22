@@ -1,6 +1,6 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: cache refresh is on `plot` and deployed; image type and size check done on branch `claude/intelligent-darwin-om2o30`, not on `plot` yet.
+Stage 4: cache refresh is on `plot` and deployed; image type and size check committed on `plot`, not deployed or checked live yet.
 Next: live checks 9–10 (the developer changes a price in the admin), then release 0.4.0. R2 (#31) and floor plans (#4) still open.
 
 ## Open
