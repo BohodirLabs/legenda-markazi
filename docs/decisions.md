@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-22 — Bot webhook: plain Django view, secret header, one ProcessedUpdate row in the same transaction as the handler
+Why: Telegram repeats an update when it gets no 200 in time, which will happen while Render wakes up. `update_id` is the primary key of `ProcessedUpdate`, so the second copy is skipped; the row and the handler's database work share one transaction, so a failed handler leaves no row and the retry runs (7 tests; four rules broken on purpose, each caught). The sender is proved by `X-Telegram-Bot-Api-Secret-Token`, compared in constant time; without a secret of 32+ characters the address answers 404.
+Not rate limited on purpose (AGENTS.md section 7 exception, same reason as /api/revalidate): a request without the secret is refused before the body is parsed or the database is touched, and all real updates come from Telegram's few addresses, so a limit per IP would block real users.
+Rejected: remembering update ids in memory (lost when Render sleeps, not shared by gunicorn workers); saving the row before the handler in its own transaction (a crash would lose the message for good).
+Revisit when: the handler starts calling Telegram inside the transaction (a crash after sending can repeat a message, and a slow call holds a connection), or old ProcessedUpdate rows need cleaning.
+
 ## 2026-12-22 — Image uploads: JPG, PNG or WebP by content, at most 5 MB, checked by one validator on all 5 image fields
 Why: Django's ImageField accepts every format Pillow can read (GIF, TIFF, BMP...) and has no size limit, and tenants upload from their own phones. `validate_image_upload` (`mall/validators.py`) reads the real format from the file's content, because the name and Content-Type are chosen by the sender; the extension must match, so a PNG named `.html` is refused. Only new uploads are checked: Render Free loses uploaded files on deploy, and re-reading a lost file would turn a tenant's price change into a 500. 9 tests; each of the five rules broken on purpose makes at least one test fail. 5 MB and the three formats are an ASSUMPTION (OPEN_QUESTIONS #35).
 Rejected: checking only the extension or Content-Type (both can be faked); a check in each admin form (five places to forget; a test now fails if a new image field has no validator); converting and shrinking every upload on the server (more CPU and memory than this task needs on Render Free).

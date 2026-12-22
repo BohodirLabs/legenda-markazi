@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-22 — Idempotentlik: bir xil xabar ikki marta kelsa ham bir marta bajariladi
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Bot webhook'i har `update_id` ni bazaga yozadi. Shu raqam yana kelsa, 200 qaytaradi, lekin ishni takrorlamaydi. Yozuv va ish bitta tranzaksiyada.
+- **Nega:** Telegram vaqtida 200 olmasa, xabarni qayta yuboradi (Render uyg'onayotganda shunday bo'ladi). Himoyasiz foydalanuvchi ikkita javob olardi. Bitta tranzaksiya: ish yiqilsa, "bajarildi" belgisi ham bekor bo'ladi va qayta kelgan xabar bajariladi. Takrorlansa ham natijasi o'zgarmaydigan amal **idempotent** deyiladi.
+- **Muqobil:** Raqamlarni xotirada saqlash: tezroq, lekin server uxlasa yo'qoladi va ikki worker bir-birinikini ko'rmaydi.
+- **Tekshiruv savoli:** "Bajarildi" yozuvini ishdan oldin alohida saqlasak va ish yiqilsa, foydalanuvchining xabari nima bo'ladi?
+- **Holat:** needs review
+
 ## 2026-12-22 — Fayl yuklash xavfsizligi: nomga emas, mazmunga ishonish
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** 5 ta rasm maydonining hammasiga bitta validator qo'yildi: haqiqiy turi JPG, PNG yoki WebP, hajmi 5 MB gacha, kengaytmasi mazmuniga mos. Faqat yangi yuklangan fayl tekshiriladi.

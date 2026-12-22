@@ -1,7 +1,7 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
 Stage 4: cache refresh is on `plot` and deployed; image type and size check committed on `plot`, not deployed or checked live yet.
-Next: live checks 9–10 (the developer changes a price in the admin), then release 0.4.0. R2 (#31) and floor plans (#4) still open.
+Next: Manual Deploy on Render, live checks 9–10, release 0.4.0 from `plot`. Stage 5 (bot webhook) started on branch `claude/intelligent-darwin-om2o30`; merge it only after 0.4.0.
 
 ## Open
 - [ ] Set the same REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), then live checks 9–10
@@ -10,6 +10,7 @@ Next: live checks 9–10 (the developer changes a price in the admin), then rele
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
 - [ ] Release 0.4.0 after live check 10 passes
+- [ ] Stage 5: language choice and bot menu with aiogram (needs a test bot token from @BotFather)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -74,3 +75,4 @@ Next: live checks 9–10 (the developer changes a price in the admin), then rele
 - [x] Stage 4: cache refresh on save: signals, one webhook per save after commit, /api/revalidate with secret, 8 + 4 tests (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)
 - [x] Stage 4: image uploads checked by content: JPG, PNG or WebP, 5 MB, 9 tests (0.3.0)
+- [x] Stage 5: bot webhook with secret header, each update handled once, 7 tests (0.3.0)
