@@ -1,13 +1,15 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: promotions pages and cache refresh on save done locally (end-to-end: new price on the 3rd visit). Not pushed. Next: push, set REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), live checks 9–10; then R2 (#31) or release 0.4.0.
-Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS #31); floor plans still open (#4).
+Stage 4: cache refresh is on `plot` and deployed; image type and size check done on branch `claude/intelligent-darwin-om2o30`, not on `plot` yet.
+Next: live checks 9–10 (the developer changes a price in the admin), then release 0.4.0. R2 (#31) and floor plans (#4) still open.
 
 ## Open
 - [ ] Set the same REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), then live checks 9–10
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
+- [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
+- [ ] Release 0.4.0 after live check 10 passes
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -71,3 +73,4 @@ Before Stage 4: check by hand whether Cloudflare R2 needs a card (OPEN_QUESTIONS
 - [x] Stage 4: /promotions list and /promotions/<id> page, menu and links, own 404, 4 tests (0.3.0)
 - [x] Stage 4: cache refresh on save: signals, one webhook per save after commit, /api/revalidate with secret, 8 + 4 tests (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)
+- [x] Stage 4: image uploads checked by content: JPG, PNG or WebP, 5 MB, 9 tests (0.3.0)

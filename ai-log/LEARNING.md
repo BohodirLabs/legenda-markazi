@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-22 — Fayl yuklash xavfsizligi: nomga emas, mazmunga ishonish
+- **Faza / stage:** 4 (Stage 4)
+- **Qaror / vaziyat:** 5 ta rasm maydonining hammasiga bitta validator qo'yildi: haqiqiy turi JPG, PNG yoki WebP, hajmi 5 MB gacha, kengaytmasi mazmuniga mos. Faqat yangi yuklangan fayl tekshiriladi.
+- **Nega:** Fayl nomi va `Content-Type` ni yuboruvchi o'zi yozadi: `virus.html` ni `photo.png` deb nomlash bir soniyalik ish. Shuning uchun Pillow faylning ichini o'qib, haqiqiy formatini aytadi. Hajm chegarasi bo'lmasa, bitta odam diskni to'ldirib qo'yishi mumkin. Eski fayl qayta tekshirilmaydi, chunki Render Free deploydan keyin yuklangan fayllarni yo'qotadi: tekshirsak, ijarachi faqat narxni o'zgartirganda ham 500 xato olardi.
+- **Muqobil:** Faqat kengaytmani tekshirish (aldash oson); har rasmni serverda qayta siqish (xavfsizroq va yengilroq rasm beradi, lekin bepul serverga og'ir).
+- **Tekshiruv savoli:** Nega brauzer yuborgan `Content-Type: image/png` ga ishonib bo'lmaydi?
+- **Holat:** needs review
+
 ## 2026-12-21 — Webhook bilan kesh yangilash: signal, `on_commit`, stale-while-revalidate, sirni xavfsiz solishtirish
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** Admin da saqlanganda Django `post_save`/`post_delete` signallari kerakli teglarni yig'adi va tranzaksiya commit bo'lgach saytga bitta `POST /api/revalidate` yuboradi (maxfiy kalit bilan). Sayt `revalidateTag(tag, "max")` chaqiradi.
