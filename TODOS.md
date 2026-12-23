@@ -1,7 +1,7 @@
 ## Now
 Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
 Stage 4: cache refresh is on `plot` and deployed; image type and size check deployed on Render (1d573c7, 2026-12-23), not tried in the live admin yet.
-Next: live checks 9–10, release 0.4.0 from `plot`. Stage 5 (bot webhook) started on branch `claude/intelligent-darwin-om2o30`; merge it only after 0.4.0.
+Live check 10 failed 2026-12-23 (no new price in 6 min); locally the same code shows it in ~2 s, so REVALIDATE_SECRET on Render/Vercel is suspected. Next: set it, repeat checks 9–10, release 0.4.0 from `plot`. Stage 5 (bot webhook) started on branch `claude/intelligent-darwin-om2o30`; merge it only after 0.4.0.
 
 ## Open
 - [ ] Set the same REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), then live checks 9–10
