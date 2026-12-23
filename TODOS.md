@@ -1,15 +1,15 @@
 ## Now
-Phase 4: 0.3.0 (interactive map) released, tagged and live; /health shows 0.3.0, CI green.
-Stage 4: cache refresh is on `plot` and deployed; image type and size check committed on `plot`, not deployed or checked live yet.
-Next: live checks 9–10 (the developer changes a price in the admin), then release 0.4.0. R2 (#31) and floor plans (#4) still open.
+Phase 4, Stage 4: live checks 9–10 pass (cache refresh on save works live, new price in seconds, 2026-12-24).
+Next: decide R2 (#31) for 0.4.0, then release 0.4.0. Images still lost on every Render deploy until R2.
 
 ## Open
-- [ ] Set the same REVALIDATE_SECRET on Vercel and Render (DEPLOY.md 4a), then live checks 9–10
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
-- [ ] Release 0.4.0 after live check 10 passes
+- [ ] Release 0.4.0 (live check 10 passed)
+- [ ] Developer: delete the second Vercel project legenda-markazi (gets no cache refresh)
+- [ ] Check REVALIDATE_URL and REVALIDATE_SECRET format at startup, log a warning once
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -74,3 +74,4 @@ Next: live checks 9–10 (the developer changes a price in the admin), then rele
 - [x] Stage 4: cache refresh on save: signals, one webhook per save after commit, /api/revalidate with secret, 8 + 4 tests (0.3.0)
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)
 - [x] Stage 4: image uploads checked by content: JPG, PNG or WebP, 5 MB, 9 tests (0.3.0)
+- [x] Stage 4: REVALIDATE_URL and secret fixed on Render and Vercel, live checks 9–10 pass (developer, 0.3.0)

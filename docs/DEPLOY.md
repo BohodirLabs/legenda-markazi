@@ -57,7 +57,8 @@ Admin da saqlanganda Django saytga "shu sahifalarni yangila" deb xabar beradi (`
 1. Sir yarating (kamida 32 belgi): `python -c "import secrets; print(secrets.token_urlsafe(32))"`. Hech qayerga (chat, git) yozmang.
 2. Vercel → loyiha → **Settings → Environment Variables** → `REVALIDATE_SECRET` = shu sir (Production). Keyin **Redeploy**.
 3. Render → `legenda-api` → **Environment** → `REVALIDATE_SECRET` = shu sir → **Save, rebuild and deploy**. (`REVALIDATE_URL` `render.yaml` da yozilgan.)
-4. Sirni almashtirish: ikkala joyda yangi qiymat, ikkalasini qayta deploy. Sir mos kelmasa, sayt baribir 1 soatda o'zi yangilanadi (Render logida "Site cache refresh failed").
+4. Diqqat (2026-12-24 da ikkalasi ham bo'lgan): qiymatlarni **oddiy matn** sifatida joylang (qavs, qo'shtirnoq, bo'sh joysiz) va saqlangach qayta o'qing; Render logida `unknown url type` = URL buzuq, `HTTP Error 401` = sir mos emas yoki Vercel **Redeploy** qilinmagan. Sir faqat `legenda-mall` loyihasida bo'lishi kerak.
+5. Sirni almashtirish: ikkala joyda yangi qiymat, ikkalasini qayta deploy. Sir mos kelmasa, sayt baribir 1 soatda o'zi yangilanadi (Render logida "Site cache refresh failed").
 
 ### 5. Superadmin (Render da shell yo'q)
 Lokal kompyuterda, `backend/` papkasida, faqat shu buyruq uchun prod bazaga ulanib:

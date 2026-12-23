@@ -86,7 +86,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 
 **Tayyor:**
 - [x] Ijarachi boshqa do'konni URL ni o'zgartirib ham ocha olmaydi (test: backend/mall/test_tenant.py)
-- [ ] Narx o'zgarishi jurnalda va bir necha soniyada saytda ko'rinadi (Render uyg'oq paytda)
+- [x] Narx o'zgarishi jurnalda va bir necha soniyada saytda ko'rinadi (Render uyg'oq paytda) — jonli tekshirildi 2026-12-24
 
 ## Stage 5 — Telegram bot · 0.5.0
 **Maqsad:** saytga kirmasdan do'kon topish mumkin.

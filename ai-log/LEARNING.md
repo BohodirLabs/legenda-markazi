@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-24 — Jonli xatoni o'lchab topish: taxmin emas, dalil
+- **Faza / stage:** 4 (Stage 4, jonli 10-tekshiruv)
+- **Qaror / vaziyat:** Admin da saqlangan narx saytda 15–30 daqiqada chiqardi. Xato zanjir bo'ylab bo'g'inma-bo'g'in qidirildi: (1) API yangi narxni beradimi — ha; (2) saytdagi sahifa qayta yaratilyaptimi — `Age` sarlavhasi to'xtamay o'sdi, demak yo'q; (3) Django xabar yuboryaptimi — Render logi: avval `unknown url type: [https` (URL ga Markdown havola joylangan), tuzatilgach `HTTP Error 401` (Vercel dagi sir mos emas yoki redeploy qilinmagan). Sir ikkala tomonda qayta o'rnatilib, Vercel redeploy qilingach, narx bir necha soniyada chiqdi (`Age: 37`).
+- **Nega:** Har bir qadam bitta savolga "ha/yo'q" javob beradi va gumon qilinayotgan joyni ikki barobar toraytiradi. Xato matni (log) eng qimmatli dalil. Vercel env o'zgaruvchisi faqat keyingi deploydan keyin ishlaydi. Ikkita Vercel loyihasi (`legenda-mall`, `legenda-markazi`) chalkashlik keltirdi.
+- **Muqobil:** Kodni "balki shu yerda" deb o'zgartirib ko'rish — kod to'g'ri edi, bu vaqtni yo'qotib, yangi xato qo'shardi.
+- **Tekshiruv savoli:** 401 xatosi bizga URL haqida nima dedi? (Ishora: `unknown url type` dan farqi.)
+- **Holat:** understood (2026-12-24: "URL ga ulandi, lekin kalitlar to'g'ri kelmadi" — to'g'ri: 401 server javob berganini, ya'ni manzil to'g'ri ekanini bildiradi)
+
 ## 2026-12-22 — Fayl yuklash xavfsizligi: nomga emas, mazmunga ishonish
 - **Faza / stage:** 4 (Stage 4)
 - **Qaror / vaziyat:** 5 ta rasm maydonining hammasiga bitta validator qo'yildi: haqiqiy turi JPG, PNG yoki WebP, hajmi 5 MB gacha, kengaytmasi mazmuniga mos. Faqat yangi yuklangan fayl tekshiriladi.
