@@ -2,13 +2,14 @@
 
 <p align="center">
   Savdo majmuasi uchun raqamli portal: xaridor kerakli do'konni sayt, xarita yoki Telegram bot orqali tez topadi.<br>
-  <sub>Versiya 0.3.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
+  <sub>Versiya 0.4.0 · web + Telegram bot · Django, Next.js, PostgreSQL</sub>
 </p>
 
 <p align="center"><a href="https://legenda-mall.vercel.app"><b>Jonli sayt</b></a> · <a href="https://legenda-api.onrender.com/api/v1/stores">API</a> · <a href="#2-qism-dasturchilar-uchun">Dasturchilar uchun</a></p>
 
-> **Hozirgi holat (0.3.0):** sayt jonli: bosh sahifa, do'konlar katalogi, qidiruv, do'kon sahifasi va interaktiv qavat xaritasi
-> (o'zbek va rus tilida, telefon, planshet va kompyuterda). Ijarachi kabineti va Telegram bot keyingi versiyalarda.
+> **Hozirgi holat (0.4.0):** sayt jonli: bosh sahifa, do'konlar katalogi, qidiruv, do'kon sahifasi, interaktiv qavat xaritasi va aksiyalar
+> (o'zbek va rus tilida, telefon, planshet va kompyuterda). Ijarachi o'z do'konini admin panelda o'zi yangilaydi, o'zgarish saytda bir necha soniyada chiqadi.
+> Telegram bot va analitika keyingi versiyalarda. Yuklangan rasmlar hozircha har deploydan keyin yo'qoladi (R2 kutilmoqda).
 > «Legenda Mall» o'ylab topilgan nom, loyihadagi barcha ma'lumot demo.
 
 ---
@@ -21,12 +22,16 @@ Savdo majmuasiga kelgan odam kerakli do'kon qaysi qavatda ekanini bilmaydi va qi
 Aksiyalar bir joyda e'lon qilinmaydi, do'konlar o'z ma'lumotini o'zi yangilay olmaydi,
 ma'muriyat esa xaridorlar nimani qidirayotganini ko'rmaydi.
 
-## Hozir ishlaydi (0.3.0)
+## Hozir ishlaydi (0.4.0)
 
 - **Do'kon topish:** nom bo'yicha (lotin yoki kirill, bitta harf xato bo'lsa ham), kategoriya, qavat va aksiya filtri.
 - **Interaktiv xarita:** do'konni bosing yoki katalog va do'kon sahifasidan "Xaritada ko'rish": zona bo'yaladi, qizil belgi tushadi,
   xarita shu do'konga yaqinlashadi. Telefonda ikki barmoq bilan zoom, kompyuterda tugmalar va klaviatura. "Keldim" do'kon sahifasini ochadi.
 - **Do'kon sahifasi:** joylashuv, ish vaqti, aksiyalar, mahsulot va narxlar, qo'ng'iroq va Telegram tugmalari.
+- **Aksiyalar:** amaldagi aksiyalar ro'yxati va har birining sahifasi, qaysi do'konga tegishli ekani bilan.
+- **Ijarachi kabineti:** do'kon egasi admin panelda faqat o'z do'koni, mahsulot, narx, rasm va aksiyalarini o'zgartiradi;
+  saqlagach sayt bir necha soniyada yangilanadi. Har o'zgarish jurnalga yoziladi (kim, qachon, eski va yangi qiymat).
+- **Kontent-menejer:** do'kon, mahsulot va aksiyani yashiradi yoki qaytaradi. Login 5 ta noto'g'ri paroldan keyin 15 daqiqaga bloklanadi.
 - **Bosh sahifa:** ish vaqti, kategoriyalar, amaldagi aksiyalar, manzil va aloqa.
 - **Ikki til:** o'zbek (lotin) va rus.
 - **Har qanday ekran:** telefon, planshet va kompyuter.
@@ -89,13 +94,13 @@ Keyin oching:
 | Manzil | Nima |
 |---|---|
 | http://127.0.0.1:8000/admin/ | Admin panel |
-| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.3.0"}` |
+| http://127.0.0.1:8000/health | `{"status": "ok", "version": "0.4.0"}` |
 | http://127.0.0.1:8000/api/v1/stores?q=pasoo | Do'kon qidiruvi (lotin, kirill, xato harf bilan) |
 
 API manzillari: `mall`, `categories`, `floors`, `stores` (`?q=&category=&floor=`), `stores/<slug>`, `promotions`;
 hammasi `/api/v1/` ostida, faqat o'qish uchun. Batafsil: [ARCHITECTURE.md, 4-bo'lim](docs/ARCHITECTURE.md).
 
-**Testlar:** `python manage.py test --noinput` (123 ta; Neon da bir necha daqiqa oladi). Har push da GitHub Actions ham ishga tushiradi.
+**Testlar:** `python manage.py test --noinput` (128 ta; Neon da bir necha daqiqa oladi). Har push da GitHub Actions ham ishga tushiradi.
 
 ## Ishga tushirish: sayt
 

@@ -17,6 +17,21 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-24 — Tenant cabinet and promotions (0.4.0)
+Source: developer, 2026-12-17 (docs/STAGES.md, Stage 4); goal "a tenant changes a price and it shows on the site at once" (customer TZ, PRD F6)
+
+### Added
+- Tenants log in to the admin and see and edit only their own store, its products, photos and promotions.
+- Audit log: every content change records who, when, which field, the old and the new value; nobody can edit it.
+- Content manager role: hides and shows stores, products and promotions, each action in the audit log.
+- Promotions list (`/promotions`) and a page for each promotion, with a link in the menu.
+- A save in the admin refreshes the matching site pages within seconds (checked live: new price on the site about 5 s after saving).
+- Image uploads accept only real JPG, PNG or WebP files up to 5 MB.
+- The API server warns once in its log at startup when the cache refresh address or secret looks wrong.
+
+### Changed
+- Admin login locks a username for 15 minutes after 5 wrong passwords from the same IP.
+
 ## 2026-12-20 — Interactive floor map (0.3.0)
 Source: developer, 2026-12-17 (docs/STAGES.md, Stage 3); "Keldim" and the red marker: PRD F4 (customer TZ 3, 6)
 

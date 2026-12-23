@@ -1,15 +1,15 @@
 ## Now
-Phase 4, Stage 4: live checks 9–10 pass (cache refresh on save works live, new price in seconds, 2026-12-24).
-Next: decide R2 (#31) for 0.4.0, then release 0.4.0. Images still lost on every Render deploy until R2.
+Phase 4: 0.4.0 (tenant cabinet and promotions) released on `plot`, tagged locally; not pushed or deployed yet.
+Next: push and tag, check /health = 0.4.0; then Stage 5 (Telegram bot). R2 (#31) and floor plans (#4) still open.
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
-- [ ] Release 0.4.0 (live check 10 passed)
 - [ ] Developer: delete the second Vercel project legenda-markazi (gets no cache refresh)
-- [ ] Check REVALIDATE_URL and REVALIDATE_SECRET format at startup, log a warning once
+- [ ] Retake README screenshots: the menu now has a promotions tab
+- [ ] After deploy: /health shows 0.4.0, no "Site cache refresh config" warning in the Render log
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -75,3 +75,5 @@ Next: decide R2 (#31) for 0.4.0, then release 0.4.0. Images still lost on every 
 - [x] Stage 4: content manager role permissions, Hide/Show actions with audit rows, 6 tests (0.3.0)
 - [x] Stage 4: image uploads checked by content: JPG, PNG or WebP, 5 MB, 9 tests (0.3.0)
 - [x] Stage 4: REVALIDATE_URL and secret fixed on Render and Vercel, live checks 9–10 pass (developer, 0.3.0)
+- [x] Stage 4: startup check of REVALIDATE_URL and secret, 5 tests (0.4.0)
+- [x] Stage 4 released: tenant cabinet and promotions (0.4.0)

@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-24 — Release 0.4.0 without R2 image storage; R2 moves to its own task
+Why: the Stage 4 goal ("a tenant's new price shows within seconds") passed live check 10 on 2026-12-24 (new price on the site about 5 s after the save), and none of it depends on where images are stored. R2 waits for OPEN_QUESTIONS #31 (does enabling R2 need a card), which only the developer can check by hand; holding the release would block Stage 5 for an unknown time. Known limit, written in the CHANGELOG and TODOS: uploaded images are lost on every Render deploy until R2 is in.
+Rejected: holding 0.4.0 until #31 is answered (blocks everything else for a setting that only touches images); a different store for images now (storing images in Neon would eat its 1 GB free limit, RESEARCH.md; Supabase storage would add a second provider for one feature).
+Revisit when: #31 is answered; then R2 ships as 0.4.x (patch) or with the next stage.
+
+## 2026-12-24 — The API checks REVALIDATE_URL and REVALIDATE_SECRET once at startup and logs what is wrong
+Why: on 2026-12-24 a wrong value broke the cache refresh twice live (a URL pasted as a Markdown link, then a secret that did not match), and each time the only sign was a price that stayed old for up to an hour. `config_problems()` (`mall/revalidate.py`) names: one value set without the other, a URL that is not plain `https://` (localhost may use http), spaces or a line break at an end, a secret under 32 characters (the site refuses those). It never logs the secret. 5 tests; removing the URL rule makes 3 of them fail.
+Rejected: refusing to start the server (a typo in an optional feature would take the whole public API down); checking only at the first save (the first sign would still come from a tenant); stripping spaces silently (hides a bad paste instead of teaching to fix it). A matching secret cannot be checked from Django; the 401 in the log covers that.
+Revisit when: more settings call outside services (then one shared startup check).
+
 ## 2026-12-22 — Image uploads: JPG, PNG or WebP by content, at most 5 MB, checked by one validator on all 5 image fields
 Why: Django's ImageField accepts every format Pillow can read (GIF, TIFF, BMP...) and has no size limit, and tenants upload from their own phones. `validate_image_upload` (`mall/validators.py`) reads the real format from the file's content, because the name and Content-Type are chosen by the sender; the extension must match, so a PNG named `.html` is refused. Only new uploads are checked: Render Free loses uploaded files on deploy, and re-reading a lost file would turn a tenant's price change into a 500. 9 tests; each of the five rules broken on purpose makes at least one test fail. 5 MB and the three formats are an ASSUMPTION (OPEN_QUESTIONS #35).
 Rejected: checking only the extension or Content-Type (both can be faked); a check in each admin form (five places to forget; a test now fails if a new image field has no validator); converting and shrinking every upload on the server (more CPU and memory than this task needs on Render Free).

@@ -79,7 +79,7 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Audit jurnali: kim, qachon, eski va yangi qiymat
 - [x] Kontent-menejer kontentni yashira oladi
 - [x] Rasm yuklashda tur va hajm tekshiruvi (JPG, PNG, WebP; 5 MB)
-- [ ] Rasmlarni R2 da saqlash (#31 javobini kutadi; ungacha rasm deploydan keyin yo'qoladi)
+- [ ] Rasmlarni R2 da saqlash — 0.4.0 dan keyinga ko'chirildi (decisions.md 2026-12-24; #31 javobini kutadi)
 - [x] Aksiyalar sahifasi va aksiya sahifasi
 - [x] Login uchun rate limit (django-axes)
 - [x] Saqlanganda sayt keshi yangilanadi
