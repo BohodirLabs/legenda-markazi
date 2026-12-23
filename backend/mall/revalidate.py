@@ -85,6 +85,40 @@ def send(tags: list[str]) -> bool:
         return False
 
 
+LOCAL_HOSTS = ("http://localhost", "http://127.0.0.1")
+MIN_SECRET = 32  # the website refuses shorter secrets (frontend/lib/tags.ts, isAuthorized)
+
+
+def config_problems(url: str, secret: str) -> list[str]:
+    """What is wrong with REVALIDATE_URL / REVALIDATE_SECRET, in plain words.
+
+    A wrong value does not fail loudly: the save still works and the site
+    refreshes only after an hour. 2026-12-24 both happened live (a URL pasted as
+    "[https://...](...)", then a secret that did not match), so the server
+    says it once at startup instead of the first sign being a stale price.
+    Never puts the secret itself in the message.
+    """
+    if not url and not secret:
+        return []  # off on purpose: local work and tests
+    problems = []
+    if not url or not secret:
+        missing = "REVALIDATE_URL" if not url else "REVALIDATE_SECRET"
+        problems.append(f"{missing} is empty, so the site cache refresh is off")
+    if url and (url != url.strip() or not (url.startswith("https://") or url.startswith(LOCAL_HOSTS))):
+        problems.append(f"REVALIDATE_URL must be a plain https:// address, got {url[:40]!r}")
+    if secret and secret != secret.strip():
+        problems.append("REVALIDATE_SECRET has spaces or a line break at an end")
+    if secret and len(secret.strip()) < MIN_SECRET:
+        problems.append(f"REVALIDATE_SECRET is shorter than {MIN_SECRET} characters; the site will answer 401")
+    return problems
+
+
+def warn_if_misconfigured() -> None:
+    """Called once from MallConfig.ready(): one warning line per problem in the server log."""
+    for problem in config_problems(settings.REVALIDATE_URL, settings.REVALIDATE_SECRET):
+        logger.warning("Site cache refresh config: %s", problem)
+
+
 def on_change(sender, instance, **kwargs):
     """post_save / post_delete receiver (connected in apps.py)."""
     if kwargs.get("raw"):  # loaddata: fixtures, not real edits

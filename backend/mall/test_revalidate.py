@@ -103,3 +103,37 @@ class RevalidateOffTests(TestCase):
         with mock.patch.object(revalidate, "send") as send, self.captureOnCommitCallbacks(execute=True):
             Category.objects.create(name_uz="Kiyim", slug="kiyim")
         send.assert_not_called()
+
+
+class ConfigCheckTests(TestCase):
+    """Protects the startup warning: a broken REVALIDATE_URL or secret is named in
+    the log at once, not found an hour later as a stale price (lessons.md 2026-12-24)."""
+
+    GOOD_URL = "https://legenda-mall.vercel.app/api/revalidate"
+    GOOD_SECRET = "s" * 43
+
+    def test_good_values_and_both_empty_are_fine(self):
+        self.assertEqual(revalidate.config_problems(self.GOOD_URL, self.GOOD_SECRET), [])
+        self.assertEqual(revalidate.config_problems("http://localhost:3000/api/revalidate", self.GOOD_SECRET), [])
+        self.assertEqual(revalidate.config_problems("", ""), [])
+
+    def test_markdown_link_and_plain_http_are_refused(self):
+        pasted = f"[{self.GOOD_URL}]({self.GOOD_URL})"  # what happened live on 2026-12-24
+        for url in (pasted, "http://legenda-mall.vercel.app/api/revalidate", self.GOOD_URL + " "):
+            with self.subTest(url=url):
+                self.assertEqual(len(revalidate.config_problems(url, self.GOOD_SECRET)), 1)
+
+    def test_half_configured_is_reported(self):
+        self.assertIn("REVALIDATE_SECRET is empty", revalidate.config_problems(self.GOOD_URL, "")[0])
+        self.assertIn("REVALIDATE_URL is empty", revalidate.config_problems("", self.GOOD_SECRET)[0])
+
+    def test_short_or_padded_secret_is_reported(self):
+        self.assertIn("shorter than 32", revalidate.config_problems(self.GOOD_URL, "s" * 31)[0])
+        self.assertIn("line break", revalidate.config_problems(self.GOOD_URL, self.GOOD_SECRET + "\n")[0])
+
+    @override_settings(REVALIDATE_URL="[https://x.test]", REVALIDATE_SECRET="s" * 20)
+    def test_warning_goes_to_the_log_without_the_secret(self):
+        with self.assertLogs("mall.revalidate", level="WARNING") as logs:
+            revalidate.warn_if_misconfigured()
+        self.assertEqual(len(logs.output), 2)
+        self.assertNotIn("s" * 20, "\n".join(logs.output))

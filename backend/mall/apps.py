@@ -15,3 +15,4 @@ class MallConfig(AppConfig):
                       models.Store, models.StorePhoto, models.Product, models.Promotion):
             post_save.connect(revalidate.on_change, sender=model, dispatch_uid=f"revalidate-save-{model.__name__}")
             post_delete.connect(revalidate.on_change, sender=model, dispatch_uid=f"revalidate-delete-{model.__name__}")
+        revalidate.warn_if_misconfigured()
