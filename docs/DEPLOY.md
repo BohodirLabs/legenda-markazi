@@ -68,6 +68,15 @@ Serverga bot tokeni kerak emas, faqat webhook siri kerak (decisions.md 2026-12-2
    ```bash
    curl "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url=https://legenda-api.onrender.com/telegram/webhook -d secret_token=<SIR> -d 'allowed_updates=["message"]'
    ```
+   Windows PowerShell da `curl` boshqa buyruq, shuning uchun qatorlarni **bittadan** kiriting (token va sir buyruqlar tarixida qolmaydi):
+   ```powershell
+   $t = (Read-Host "Token").Trim()
+   $s = (Read-Host "Sir").Trim()
+   $b = @{ url = "https://legenda-api.onrender.com/telegram/webhook"; secret_token = $s; allowed_updates = @("message") } | ConvertTo-Json
+   Invoke-RestMethod "https://api.telegram.org/bot$t/setWebhook" -Method Post -ContentType "application/json" -Body $b
+   Invoke-RestMethod "https://api.telegram.org/bot$t/getWebhookInfo" | Select-Object -ExpandProperty result
+   Remove-Variable t, s, b
+   ```
    Kutilgan: `"ok":true`. Token — botning kaliti: skrinshotga ham tushmasin. Oshkor bo'lsa, BotFather → `/revoke`.
 4. Botga `/start` yozing. Javob bo'lmasa: `https://api.telegram.org/bot<TOKEN>/getWebhookInfo` dagi `last_error_message` ni o'qing. `403` = sirlar har xil, `404` = Render da sir yo'q yoki 32 belgidan qisqa.
 5. O'chirish: `.../deleteWebhook`, yoki Render dan sirni olib tashlash.
