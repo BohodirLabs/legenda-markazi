@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Javobni webhook ichida qaytarish va uni saqlab qo'yish
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Bot Telegram ga alohida so'rov yubormaydi: javobni (`sendMessage`) webhook javobining o'zida JSON qilib qaytaradi. Shu javob bazada `update_id` bilan saqlanadi.
+- **Nega:** Serverda bot tokeni bo'lmasa, uni o'g'irlab ham bo'lmaydi. Javob yo'lda yo'qolsa, Telegram xabarni qayta yuboradi: biz ishni takrorlamaymiz, saqlangan javobni qaytaramiz. To'lov tizimlarida ham shu usul bor ("idempotency key").
+- **Muqobil:** Har javob uchun Telegram API ga so'rov: bir nechta xabar yoki rasm yuborish uchun kerak bo'ladi, lekin token va qo'shimcha kutish vaqti bilan.
+- **Tekshiruv savoli:** Bot foydalanuvchi yozmasdan turib o'zi xabar yubormoqchi bo'lsa, nega bu usul yetmaydi?
+- **Holat:** needs review
+
 ## 2026-12-24 — Sync va async: nega bot kutubxonasi deploy usuliga bog'liq
 - **Faza / stage:** 4 (Stage 5, tadqiqot)
 - **Qaror / vaziyat:** Bot kutubxonasi tanlanmoqda (RESEARCH 3.6). aiogram va python-telegram-bot **async** (asyncio), bizning Django esa gunicorn + **WSGI** da **sync** ishlaydi. Tavsiya: kutubxonasiz, to'g'ridan Bot API ga oddiy HTTPS so'rov.

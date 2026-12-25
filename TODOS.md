@@ -1,6 +1,6 @@
 ## Now
-Phase 4: 0.4.0 live (tenant cabinet and promotions). Stage 5 (Telegram bot) started: plain Bot API chosen (decisions.md 2026-12-25), webhook merged into `plot`, off until its secret is set.
-Next: language choice and main menu, then store search, card and "show on map". Deadline 2026-12-27 (#30).
+Phase 4: 0.4.0 live (tenant cabinet and promotions). Stage 5 (Telegram bot) started: plain Bot API chosen (decisions.md 2026-12-25), webhook merged into `plot`, off until its secret is set. Language choice and menu done on branch `claude/intelligent-darwin-om2o30`.
+Next: store search, card and "show on map" in the bot, then set the secret and connect the test bot. Deadline 2026-12-27 (#30).
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
@@ -8,7 +8,8 @@ Next: language choice and main menu, then store search, card and "show on map". 
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
 - [ ] Retake README screenshots: the menu now has a promotions tab
-- [ ] Stage 5: language choice and main menu
+- [ ] Stage 5: store and category search in the bot, store card, "show on map"
+- [ ] Stage 5: set TELEGRAM_WEBHOOK_SECRET on Render, call setWebhook for the test bot, write the steps in DEPLOY.md
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -81,3 +82,4 @@ Next: language choice and main menu, then store search, card and "show on map". 
 - [x] Test and prod Telegram bots created in BotFather (developer, 0.4.0)
 - [x] Stage 5: bot webhook with secret header, each update handled once, 7 tests (0.4.0)
 - [x] Stage 5: bot library chosen: C, plain Bot API (developer, 0.4.0)
+- [x] Stage 5: language choice and main menu in uz and ru, answers inside the webhook response, 9 tests (0.4.0)

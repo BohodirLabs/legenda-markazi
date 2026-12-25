@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — The bot answers inside the webhook response and saves that answer with the update id
+Why: Telegram runs one Bot API method returned as the webhook's own answer (Bots FAQ, RESEARCH.md 3.6), and every menu step needs exactly one message. So the server holds no bot token, and there is no slow outside call inside the database transaction (the risk noted in the 2026-12-22 webhook entry). The weak spot is a lost answer while Render wakes up: Telegram repeats the update, and the saved `ProcessedUpdate.reply` is sent again without running the work twice. The menu uses ordinary keyboard buttons, whose taps are plain messages; inline buttons would need a second call (`answerCallbackQuery`) each time. `BotUser` keeps only the Telegram id and the language. 9 new tests; three rules broken on purpose, each caught.
+Rejected: a separate `sendMessage` call per update (needs the token on the server and adds up to seconds inside the transaction); inline buttons for the menu (two calls per tap).
+Revisit when: one update needs two or more messages, photos are sent, or the bot must write first (for example news of a promotion): then the token and outgoing calls are needed.
+
 ## 2026-12-25 — Bot library: none, plain Telegram Bot API (developer's choice)
 Why: RESEARCH.md 3.6 compared three ways. Our Django runs sync under gunicorn (WSGI); aiogram and python-telegram-bot are async and need an event loop per request or a move to ASGI. The bot is simple (language, menu, search, store card, promotions), so plain JSON in and out of a Django view is enough, adds no dependency, and is tested with the normal test client. Supersedes "aiogram 3" in ARCHITECTURE.md.
 Rejected: aiogram 3 (three new packages and our own integration for features we do not use yet); python-telegram-bot (its Django example needs ASGI + uvicorn, a different deploy).

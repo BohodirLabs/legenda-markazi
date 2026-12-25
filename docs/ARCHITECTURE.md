@@ -115,7 +115,7 @@ Login → Django admin → faqat o'z do'koni, mahsuloti va aksiyasi ko'rinadi �
 Cheklov serverda (`get_queryset` va ruxsat tekshiruvi), faqat menyuni yashirish bilan emas.
 
 ### 5.5 Bot
-Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → Django javob beradi.
+Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → Django javobni webhook javobining o'zida qaytaradi (bot tokeni serverda kerak emas) va uni `ProcessedUpdate` da saqlaydi: xabar qayta kelsa, ish takrorlanmaydi, javob takrorlanadi.
 Bot holatni xotirada saqlamaydi, chunki server uxlasa xotira tozalanadi: til bazada, qolgani tugma ma'lumotida.
 Ijarachi rejimi (narx va aksiya yangilash) keyin, vaqt yetsa.
 
