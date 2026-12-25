@@ -44,7 +44,7 @@
 - **Nega:** Telegram vaqtida 200 olmasa, xabarni qayta yuboradi (Render uyg'onayotganda shunday bo'ladi). Himoyasiz foydalanuvchi ikkita javob olardi. Bitta tranzaksiya: ish yiqilsa, "bajarildi" belgisi ham bekor bo'ladi va qayta kelgan xabar bajariladi. Takrorlansa ham natijasi o'zgarmaydigan amal **idempotent** deyiladi.
 - **Muqobil:** Raqamlarni xotirada saqlash: tezroq, lekin server uxlasa yo'qoladi va ikki worker bir-birinikini ko'rmaydi.
 - **Tekshiruv savoli:** "Bajarildi" yozuvini ishdan oldin alohida saqlasak va ish yiqilsa, foydalanuvchining xabari nima bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-25, savol: "Telegram xabarni ikki marta yuborsa, bot qanday taniydi?" Javob: "update_id ni eslab qoladi, ikkinchi marta kelsa o'tkazib yuboradi" — to'g'ri; qo'shimcha: raqam bazada saqlanadi, takrorga saqlangan javob qaytadi)
 
 ## 2026-12-22 — Fayl yuklash xavfsizligi: nomga emas, mazmunga ishonish
 - **Faza / stage:** 4 (Stage 4)
