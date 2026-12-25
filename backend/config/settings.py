@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     "accounts",
     "mall",
     "audit",  # who changed what (PRD F11)
+    "bot",  # Telegram bot (PRD F7, Stage 5)
     "axes",  # login lockout after repeated wrong passwords (Stage 4)
 ]
 
@@ -233,6 +234,10 @@ if sys.argv[1:2] == ["test"]:
     # Tests never call a real website, whatever the local .env says
     # (each save would wait up to 3 s for it). Tests that need it use override_settings.
     REVALIDATE_URL = REVALIDATE_SECRET = ""
+
+# Telegram sends this value in a header with every update (bot/views.py).
+# Empty or shorter than 32 characters = the webhook answers 404.
+TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
 
 # Login lockout (django-axes), decisions.md 2026-12-21.
 # 5 wrong passwords for the same username from the same IP -> that pair waits

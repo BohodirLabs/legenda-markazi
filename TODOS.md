@@ -1,14 +1,14 @@
 ## Now
-Phase 4: 0.4.0 live (tenant cabinet and promotions). Stage 5 (Telegram bot) not started: library research done (RESEARCH 3.6, recommendation C: plain Bot API).
-Next: the developer picks A/B/C; record it in decisions.md and ARCHITECTURE, then the first step: webhook view, secret header, update_id dedup, tests.
+Phase 4: 0.4.0 live (tenant cabinet and promotions). Stage 5 (Telegram bot) started: plain Bot API chosen (decisions.md 2026-12-25), webhook merged into `plot`, off until its secret is set.
+Next: language choice and main menu, then store search, card and "show on map". Deadline 2026-12-27 (#30).
 
 ## Open
-- [ ] Developer: choose the bot library (RESEARCH 3.6: A aiogram, B PTB, C plain Bot API)
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
 - [ ] Check by hand: other Uzbek mall sites and Telegram bots (RESEARCH 1)
 - [ ] Re-export the 3 mockup PNGs in docs/design with the new name
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
 - [ ] Retake README screenshots: the menu now has a promotions tab
+- [ ] Stage 5: language choice and main menu
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -79,3 +79,5 @@ Next: the developer picks A/B/C; record it in decisions.md and ARCHITECTURE, the
 - [x] 0.4.0 deploy: no startup config warning in the Render log (developer, 0.4.0)
 - [x] Second Vercel project legenda-markazi deleted (developer, 0.4.0)
 - [x] Test and prod Telegram bots created in BotFather (developer, 0.4.0)
+- [x] Stage 5: bot webhook with secret header, each update handled once, 7 tests (0.4.0)
+- [x] Stage 5: bot library chosen: C, plain Bot API (developer, 0.4.0)

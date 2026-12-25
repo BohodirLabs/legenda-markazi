@@ -31,7 +31,7 @@ Uchta qism, bitta baza:
 | Tarjima (uz/ru) | Next.js ning o'zi: `app/[locale]`, `next/root-params`, `messages/*.json` (2026-12-18 da next-intl o'rniga, decisions.md), manzillar `/uz/...` va `/ru/...` | Har til o'z manziliga ega, SEO uchun yaxshi |
 | Xarita | O'z SVG komponentimiz + react-zoom-pan-pinch | TZ "SVG zonalar" deydi; zoom tayyor kutubxonadan |
 | Backend | Python 3.14, Django 5.2 LTS, Django REST Framework | Dasturchi Django ni biladi; LTS uzoq qo'llanadi |
-| Bot | aiogram 3, webhook | Django bilan bitta loyiha |
+| Bot | Telegram Bot API (kutubxonasiz), webhook | Django bilan bitta loyiha, sync; yangi bog'liqlik yo'q (decisions.md 2026-12-25) |
 | Database | PostgreSQL (Neon Free), `pg_trgm` | Xato yozilgan so'zni ham topadi |
 | Rasmlar | Cloudflare R2 + django-storages | 10 GB bepul; Render da doimiy disk yo'q |
 | Auth | Django session (admin va kabinet), django-axes | Parol terib topishga urinishni cheklaydi |
@@ -115,7 +115,7 @@ Login → Django admin → faqat o'z do'koni, mahsuloti va aksiyasi ko'rinadi �
 Cheklov serverda (`get_queryset` va ruxsat tekshiruvi), faqat menyuni yashirish bilan emas.
 
 ### 5.5 Bot
-Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → aiogram javob beradi.
+Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → Django javob beradi.
 Bot holatni xotirada saqlamaydi, chunki server uxlasa xotira tozalanadi: til bazada, qolgani tugma ma'lumotida.
 Ijarachi rejimi (narx va aksiya yangilash) keyin, vaqt yetsa.
 
@@ -138,7 +138,7 @@ backend/
   mall/          do'kon, qavat, zona, mahsulot, aksiya, qidiruv, API
   audit/         AuditLog
   analytics/     Event, hisobot
-  bot/           aiogram handlerlar, webhook
+  bot/           webhook, handlerlar
 frontend/
   app/[locale]/  sahifalar
   components/    xarita, kartochka, qidiruv

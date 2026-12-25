@@ -94,11 +94,11 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [ ] Til tanlash va TZ dagi menyu
 - [ ] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
 - [ ] Aksiyalar, manzil, ish vaqti, aloqa
-- [ ] Webhook: maxfiy sarlavha, takror xabar himoyasi
+- [x] Webhook: maxfiy sarlavha, takror xabar himoyasi
 
 **Tayyor:**
 - [ ] Bot va sayt bir xil ma'lumot beradi
-- [ ] Bir xil `update_id` ikki marta bajarilmaydi (test)
+- [x] Bir xil `update_id` ikki marta bajarilmaydi (test: backend/bot/tests.py)
 
 ## Stage 6 — Analitika · 0.6.0
 **Maqsad:** ma'muriyat nima qidirilayotganini va nima ochilayotganini ko'radi.
