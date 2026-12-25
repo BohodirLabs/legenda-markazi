@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-24 — Sync va async: nega bot kutubxonasi deploy usuliga bog'liq
+- **Faza / stage:** 4 (Stage 5, tadqiqot)
+- **Qaror / vaziyat:** Bot kutubxonasi tanlanmoqda (RESEARCH 3.6). aiogram va python-telegram-bot **async** (asyncio), bizning Django esa gunicorn + **WSGI** da **sync** ishlaydi. Tavsiya: kutubxonasiz, to'g'ridan Bot API ga oddiy HTTPS so'rov.
+- **Nega:** Sync kod bitta ishni tugatmaguncha keyingisiga o'tmaydi; async kod kutayotganda (tarmoq) boshqa ishni bajaradi, lekin buning uchun doim aylanib turadigan "event loop" kerak. WSGI serverda bunday doimiy loop yo'q: async kutubxonani har so'rovda noldan ishga tushirish kerak bo'ladi. Bizning bot sekundiga bir nechta xabar oladi — async ning foydasi bu yerda sezilmaydi, murakkabligi esa sezilarli.
+- **Muqobil:** aiogram (tayyor router va holatlar; ko'p bosqichli dialog uchun), PTB + ASGI/uvicorn (butun backend async ga o'tganda).
+- **Tekshiruv savoli:** Agar bot sekundiga 1000 ta xabar olsa, qaysi yo'l yaxshiroq bo'lardi va nega?
+- **Holat:** needs review
+
 ## 2026-12-24 — Jonli xatoni o'lchab topish: taxmin emas, dalil
 - **Faza / stage:** 4 (Stage 4, jonli 10-tekshiruv)
 - **Qaror / vaziyat:** Admin da saqlangan narx saytda 15–30 daqiqada chiqardi. Xato zanjir bo'ylab bo'g'inma-bo'g'in qidirildi: (1) API yangi narxni beradimi — ha; (2) saytdagi sahifa qayta yaratilyaptimi — `Age` sarlavhasi to'xtamay o'sdi, demak yo'q; (3) Django xabar yuboryaptimi — Render logi: avval `unknown url type: [https` (URL ga Markdown havola joylangan), tuzatilgach `HTTP Error 401` (Vercel dagi sir mos emas yoki redeploy qilinmagan). Sir ikkala tomonda qayta o'rnatilib, Vercel redeploy qilingach, narx bir necha soniyada chiqdi (`Age: 37`).

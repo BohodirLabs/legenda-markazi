@@ -155,6 +155,26 @@ Telegram ning aniq timeout qiymati o'qilgan rasmiy sahifalarda yozilmagan.
 
 Uxlab qolmaydigan doimiy bepul server topilmadi; eng yaqini serverless webhook (2 va 3). Tanlov: OPEN_QUESTIONS #23.
 
+### 3.6 Bot kutubxonasi sync Django ichida (tekshirildi 2026-12-24)
+
+Savol: bot Django ichida, webhook bilan ishlaydi (#23). Django Render da **gunicorn + WSGI** (sync) da ishlaydi. Qaysi kutubxona shunga mos?
+
+**Faktlar:**
+- **aiogram** — oxirgi versiya 3.34.0 (2026-11-22), Python >=3.11, <3.16, 3.14 klassifikatorda bor; "asyncio va aiohttp" ustida yozilgan ([PyPI](https://pypi.org/project/aiogram/)). 3.33.0 uchta xavfsizlik advisory sini tuzatgan, jumladan tarmoq xatolarida bot tokeni oqib chiqishi ([GitHub release](https://github.com/aiogram/aiogram/releases/tag/v3.33.0)). Webhook: tayyor integratsiya faqat aiohttp uchun; boshqa freymvork uchun "o'zingiz integratsiya yozing", `feed_update` / `feed_webhook_update` orqali; `X-Telegram-Bot-Api-Secret-Token` ni doim tekshirish tavsiya qilinadi ([aiogram webhook](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html)).
+- **python-telegram-bot (PTB)** — oxirgi versiya 22.8 (2026-06-12), Python >=3.10, 3.14 bor; yagona majburiy bog'liqlik `httpx` ([PyPI](https://pypi.org/project/python-telegram-bot/)). Rasmiy Django misoli (`djangobot.py`) **ASGI + uvicorn** da ishlaydi va `Application` uzoq yashaydigan event loop da ishga tushirilgan bo'lishi kerak (yangilanishlar `update_queue` ga qo'yiladi) ([custom webhook example](https://docs.python-telegram-bot.org/en/stable/examples.customwebhookbot.html); misol kodi sahifadan to'liq o'qilmadi, qisqa mazmuni bo'yicha).
+- **Django** — async view WSGI ostida ham ishlaydi, lekin har so'rov uchun bir martalik event loop da va kichik moslashtirish narxi bilan ([Django async](https://docs.djangoproject.com/en/stable/topics/async/)).
+- **Telegram Bot API** — `setWebhook(secret_token=...)` bo'lsa, Telegram har so'rovda `X-Telegram-Bot-Api-Secret-Token` sarlavhasini yuboradi (1–256 belgi, `A-Z a-z 0-9 _ -`); faqat HTTPS, portlar 443/80/88/8443 ([Bot API](https://core.telegram.org/bots/api)). Webhook javobining o'zida bitta metod (masalan `sendMessage`) qaytarish mumkin: so'rov kamroq, lekin uning natijasini bilib bo'lmaydi ([Bots FAQ](https://core.telegram.org/bots/faq)).
+
+**Solishtirish:**
+
+| Yo'l | Sync Django (WSGI) ga mosligi | Yangi bog'liqlik | Bizga qulayligi |
+|---|---|---|---|
+| A. aiogram 3 | Har so'rovda bir martalik loop; aiohttp sessiyasini har safar ochib-yopish kerak; integratsiyani o'zimiz yozamiz | aiogram, aiohttp, pydantic | Router, filtr, holat (FSM) tayyor — ko'p bosqichli dialog uchun yaxshi |
+| B. python-telegram-bot | Rasmiy misol ASGI + doim yoqilgan loop talab qiladi → gunicorn ni uvicorn ga almashtirish | PTB, httpx (+ uvicorn) | Hujjati boy; lekin deploy usulini o'zgartiradi |
+| C. To'g'ridan Bot API (oddiy HTTPS so'rov) | To'liq mos: oddiy sync Django view, bazaga ORM bilan | Yo'q (standart `urllib`, `revalidate.py` dagi kabi) | Menyu, tugma va `update` dan matnni olishni o'zimiz yozamiz (~100–200 qator) |
+
+**Fikr (tavsiya):** **C — to'g'ridan Bot API.** Bizning bot sodda (til tanlash, menyu, qidiruv, kartochka, aksiyalar): bunga freymvork kerak emas. C hozirgi deploy ni (gunicorn, WSGI) o'zgartirmaydi, yangi bog'liqlik qo'shmaydi (har bog'liqlik — kelajakdagi xavfsizlik yangilanishi, aiogram 3.33.0 dagi kabi), va webhook view ni Django test client bilan oddiy test qilish mumkin. Dasturchi uchun ham foydali: Telegram qanday ishlashini "sehrsiz" ko'radi. A ni tanlash payti: ijarachi bot orqali ko'p bosqichli tahrir qila boshlasa (PRD da "vaqt yetsa"). B faqat butun backend ASGI ga o'tsa ma'noli.
+
 ## 4. AI modellar / API lar
 
 Dasturchi qiziqishi (2026-12-13): AI yordamida do'kon ma'lumotlari va rasmlarini to'ldirish. Bu PRD v0.2 da yo'q,
@@ -230,6 +250,7 @@ PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kar
 - **Kimga ishonildi:** narx va limitlar — faqat xizmatning o'z hujjatlari (vercel.com, neon.com, render.com, ...), chunki blog maqolalari tez eskiradi.
   Funksiyalar — kompaniyaning o'z sahifasi yoki GitHub repo. Huquqiy fakt — xalqaro yuridik firma sharhi (DLA Piper), lekin u 2025-01 da yangilangan,
   shuning uchun yurist bilan tekshirish kerak.
+- **2026-12-24 bot kutubxonasi so'rovlari:** "aiogram 3 latest release PyPI", "python-telegram-bot custom webhook Django", "Django async views under WSGI", "aiogram feed_update custom web framework", "setWebhook secret_token" (faqat core.telegram.org). Versiya va Python qo'llovi — PyPI sahifasining o'zidan, chunki qidiruv natijalari eski nusxani ko'rsatdi (masalan aiogram 3.20 deb).
 - **Nima qo'lda tekshirilishi kerak:** R2 ni yoqishda karta so'raladimi; Render serverni ping bilan uyg'oq saqlashga ruxsat beradimi; O'zbekistondagi boshqa mall saytlari va botlari; 2026-yil mart qonun o'zgarishi mazmuni; Payload CMS ning hozirgi versiyasi va litsenziyasi (Faza 3 da).
 
 ## Manbalar
@@ -266,3 +287,9 @@ PRD ga ta'siri (taklif sifatida, buyurtmachi talabi emas): F18 "AI yordamida kar
 - [rembg (PyPI)](https://pypi.org/project/rembg/) — tekshirildi 2026-12-13
 - [DLA Piper — Data protection in Uzbekistan](https://www.dlapiperdataprotection.com/index.html?t=law&c=UZ) — tekshirildi 2026-12-13
 - [daryo.uz — 2026 personal data amendment](https://daryo.uz/en/2026/03/29/uzbekistan-amends-personal-data-law-for-domestic-storage-and-regulated-foreign-processing/) — sarlavha ko'rildi, matn ochilmadi
+- [aiogram — PyPI](https://pypi.org/project/aiogram/) — tekshirildi 2026-12-24
+- [aiogram 3.33.0 release](https://github.com/aiogram/aiogram/releases/tag/v3.33.0) — tekshirildi 2026-12-24
+- [python-telegram-bot — PyPI](https://pypi.org/project/python-telegram-bot/) — tekshirildi 2026-12-24
+- [PTB custom webhook example](https://docs.python-telegram-bot.org/en/stable/examples.customwebhookbot.html) — tekshirildi 2026-12-24
+- [Django: Asynchronous support](https://docs.djangoproject.com/en/stable/topics/async/) — tekshirildi 2026-12-24
+- [Telegram Bots FAQ](https://core.telegram.org/bots/faq) — tekshirildi 2026-12-24
