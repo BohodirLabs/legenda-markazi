@@ -4,6 +4,7 @@ import json
 from datetime import timedelta
 from unittest.mock import patch
 
+from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
@@ -11,6 +12,7 @@ from mall.models import Category, Floor, MallInfo, Promotion, Store, Zone
 
 from .models import BotUser, ProcessedUpdate
 from .texts import MENU, MENU_BUTTONS, TEXTS
+from .views import KEEP_PROCESSED, MAX_PER_MINUTE
 
 SECRET = "test-only-" + "x" * 32
 URL = "/telegram/webhook"
@@ -19,6 +21,7 @@ URL = "/telegram/webhook"
 @override_settings(TELEGRAM_WEBHOOK_SECRET=SECRET)
 class WebhookTests(TestCase):
     def setUp(self):
+        cache.clear()  # the message counters and the cleanup mark
         # Like the real Telegram: no CSRF token, and a handler error is an HTTP 500.
         self.client = Client(enforce_csrf_checks=True, raise_request_exception=False)
         patcher = patch("bot.handlers.handle_update")
@@ -30,6 +33,9 @@ class WebhookTests(TestCase):
         headers = {} if secret is None else {"X-Telegram-Bot-Api-Secret-Token": secret}
         data = body if isinstance(body, (str, bytes)) else json.dumps(body)
         return self.client.post(URL, data, content_type="application/json", headers=headers)
+
+    def update(self, update_id, chat):
+        return {"update_id": update_id, "message": {"chat": {"id": chat, "type": "private"}}}
 
     def assert_nothing_happened(self):
         self.handle.assert_not_called()
@@ -50,8 +56,44 @@ class WebhookTests(TestCase):
         reply = {"method": "sendMessage", "chat_id": 5, "text": "Салом"}
         self.handle.return_value = reply
         for _ in range(2):
-            self.assertEqual(self.send({"update_id": 7}).json(), reply)
+            self.assertEqual(self.send(self.update(7, chat=5)).json(), reply)
         self.handle.assert_called_once()
+
+    def test_saved_reply_never_goes_to_another_chat(self):
+        # The same id from another bot (test bot -> real bot): a new person, a new answer.
+        self.handle.side_effect = lambda u: {"method": "sendMessage", "chat_id": u["message"]["chat"]["id"], "text": "x"}
+        for chat in (5, 6, 6):  # the third is a retry of the second
+            self.assertEqual(self.send(self.update(7, chat=chat)).json()["chat_id"], chat)
+        self.assertEqual(self.handle.call_count, 2)
+
+    def test_one_chat_cannot_flood_the_bot(self):
+        with patch("bot.views.time.time", return_value=1_000_000) as clock:
+            for i in range(MAX_PER_MINUTE + 5):
+                # 200 even when dropped: otherwise Telegram repeats it.
+                self.assertEqual(self.send(self.update(i, chat=5)).status_code, 200)
+            self.assertEqual(self.handle.call_count, MAX_PER_MINUTE)
+            self.assertEqual(ProcessedUpdate.objects.count(), MAX_PER_MINUTE)  # dropped ones write nothing
+            self.send(self.update(100, chat=6))  # others are not affected
+            self.assertEqual(self.handle.call_count, MAX_PER_MINUTE + 1)
+            clock.return_value += 60  # the next minute
+            self.send(self.update(101, chat=5))
+            self.assertEqual(self.handle.call_count, MAX_PER_MINUTE + 2)
+
+    def test_old_updates_are_deleted_and_fresh_ones_kept(self):
+        now = timezone.now()
+        for update_id, age in ((1, KEEP_PROCESSED + timedelta(minutes=1)), (2, KEEP_PROCESSED - timedelta(minutes=1))):
+            ProcessedUpdate.objects.create(update_id=update_id)
+            ProcessedUpdate.objects.filter(pk=update_id).update(created_at=now - age)
+        self.send({"update_id": 1})  # an old id that came back is a new update
+        self.handle.assert_called_once()
+        self.send({"update_id": 2})  # still remembered
+        self.handle.assert_called_once()
+
+    def test_cleanup_runs_at_most_once_an_hour(self):
+        self.send({"update_id": 1})
+        ProcessedUpdate.objects.update(created_at=timezone.now() - KEEP_PROCESSED * 2)
+        self.send({"update_id": 2})
+        self.assertEqual(ProcessedUpdate.objects.count(), 2)
 
     def test_failed_update_is_handled_on_the_retry(self):
         self.handle.side_effect = [RuntimeError("boom"), None]
@@ -89,6 +131,7 @@ class Conversation(TestCase):
     """A person writing to the bot through the real webhook. Holds no tests itself."""
 
     def setUp(self):
+        cache.clear()
         self.update_id = 0
 
     def say(self, text=None, user=5, **message):
