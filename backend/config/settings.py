@@ -235,6 +235,9 @@ if sys.argv[1:2] == ["test"]:
     # (each save would wait up to 3 s for it). Tests that need it use override_settings.
     REVALIDATE_URL = REVALIDATE_SECRET = ""
 
+# The public website, for links in the bot. Not a secret.
+SITE_URL = (os.environ.get("SITE_URL") or "https://legenda-mall.vercel.app").rstrip("/")
+
 # Telegram sends this value in a header with every update (bot/views.py).
 # Empty or shorter than 32 characters = the webhook answers 404.
 TELEGRAM_WEBHOOK_SECRET = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")

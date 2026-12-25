@@ -4,7 +4,7 @@ import json
 
 from django.conf import settings
 from django.db import transaction
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.utils.crypto import constant_time_compare
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -44,7 +44,11 @@ def webhook(request):
     # One transaction: if the handler fails, the "processed" row is rolled back
     # too, so Telegram's retry is handled instead of being skipped.
     with transaction.atomic():
-        _, is_new = ProcessedUpdate.objects.get_or_create(update_id=update["update_id"])
+        processed, is_new = ProcessedUpdate.objects.get_or_create(update_id=update["update_id"])
         if is_new:
-            handlers.handle_update(update)
-    return HttpResponse(status=200)
+            processed.reply = handlers.handle_update(update)
+            processed.save(update_fields=["reply"])
+    if processed.reply is None:
+        return HttpResponse(status=200)
+    # Telegram runs the Bot API method it finds in the answer.
+    return JsonResponse(processed.reply)
