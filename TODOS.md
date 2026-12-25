@@ -1,7 +1,6 @@
 ## Now
-Phase 4: 0.4.0 live. Stage 5 (Telegram bot): webhook, language, menu, store search and card are on `plot`; the bot is off until TELEGRAM_WEBHOOK_SECRET is set on Render.
-Security review done, its three main findings are fixed (limit, cleanup, chat check).
-Next: connect the test bot (DEPLOY.md 4b), live check, release 0.5.0. Deadline 2026-12-27 (#30).
+Phase 4: Stage 5 (Telegram bot) finished, release 0.5.0: the test bot is connected and passed the live check.
+Next: Stage 6 (analytics, docs/STAGES.md). Deadline 2026-12-27 (#30).
 
 ## Open
 - [ ] Check by hand: does enabling Cloudflare R2 need a card, does Render allow keep-awake pings
@@ -10,7 +9,8 @@ Next: connect the test bot (DEPLOY.md 4b), live check, release 0.5.0. Deadline 2
 - [ ] Store uploaded images in R2 after #31 is answered (until then Render loses them on every deploy)
 - [ ] Retake README screenshots: the menu now has a promotions tab
 - [ ] Stage 5: low review findings: same store names, line breaks in names, card over 4096 characters, NUL in a store tap (session log 2026-12-25, 22:25)
-- [ ] Stage 5: set TELEGRAM_WEBHOOK_SECRET on Render and connect the test bot (DEPLOY.md 4b), then release 0.5.0
+- [ ] Connect the real bot instead of the test bot (DEPLOY.md 4b)
+- [ ] Find out why Render did not deploy push ab2d1bc by itself (docs/lessons.md 2026-12-25)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -18,6 +18,7 @@ Next: connect the test bot (DEPLOY.md 4b), live check, release 0.5.0. Deadline 2
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 5: test bot connected on Render, live check of 11 points passed (0.5.0)
 - [x] Stage 5: security review of backend/bot; message limit, cleanup and chat check fixed (0.4.0)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: projects/mall-portal (0.0.0)

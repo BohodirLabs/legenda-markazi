@@ -17,6 +17,17 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-25 — Telegram bot (0.5.0)
+Source: developer, 2026-12-17 (docs/STAGES.md, Stage 5); goal "find a store without opening the site" (customer TZ, PRD F7)
+
+### Added
+- Telegram bot in Uzbek and Russian: the person picks a language once and can change it from the menu.
+- Store search in the bot: type a name in Latin or Cyrillic, one typo is fine, or pick a category.
+- Store card in the bot: floor and zone, hours, phone, Telegram and running promotions, with "Show on map" and store page buttons.
+- Map, promotions, address and contacts from the bot's menu.
+- The bot answers up to 30 messages a minute from one chat; the rest are ignored.
+- The bot keeps only the Telegram id and the language; answered messages are deleted after about 2 days, at the next message.
+
 ## 2026-12-24 — Tenant cabinet and promotions (0.4.0)
 Source: developer, 2026-12-17 (docs/STAGES.md, Stage 4); goal "a tenant changes a price and it shows on the site at once" (customer TZ, PRD F6)
 

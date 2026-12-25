@@ -95,11 +95,11 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
 - [x] Aksiyalar, manzil, ish vaqti, aloqa
 - [x] Xavfsizlik tekshiruvi alohida sessiyada, 1–3-topilmalar tuzatildi
-- [ ] Sinov botini jonli ulash (DEPLOY.md 4b)
+- [x] Sinov botini jonli ulash (DEPLOY.md 4b)
 - [x] Webhook: maxfiy sarlavha, takror xabar himoyasi
 
 **Tayyor:**
-- [ ] Bot va sayt bir xil ma'lumot beradi
+- [x] Bot va sayt bir xil ma'lumot beradi — 11 bandli jonli tekshiruv, dasturchi, 2026-12-25
 - [x] Bir xil `update_id` ikki marta bajarilmaydi (test: backend/bot/tests.py)
 
 ## Stage 6 — Analitika · 0.6.0
