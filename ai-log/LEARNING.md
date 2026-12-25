@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Ko'rinish qoidasi bitta joyda: `Store.objects.visible()`
+- **Faza / stage:** 4 (Stage 5)
+- **Qaror / vaziyat:** Bot qidiruvi, kategoriya ro'yxati va kartochkasi do'konlarni saytning API si kabi `visible()` orqali oladi. `visible()` ichida bitta shart bor: `is_hidden=False`.
+- **Nega:** Yashirilgan do'kon backend dan umuman chiqmaydi. Qoida bitta joyda bo'lsa, sayt va bot bir xil ishlaydi va uni o'zgartirish uchun bitta qator yetadi. Frontend da yashirish himoya emas: ma'lumot brauzerga borib bo'lgan bo'ladi va uni har kim ko'ra oladi.
+- **Muqobil:** Har joyda `filter(is_hidden=False)` yozish: bittasini unutsak, yashirilgan do'kon chiqib qoladi.
+- **Tekshiruv savoli:** Qidiruvda yashirilgan do'kon chiqib qolmasligini kodning qaysi qismi ta'minlaydi?
+- **Holat:** understood (2026-12-25: "bazadan chiqishda is_hidden filtridan o'tadi" — to'g'ri; aniqlik: filtr backend da, bot esa frontend orqali ishlamaydi)
+
 ## 2026-12-25 — Javobni webhook ichida qaytarish va uni saqlab qo'yish
 - **Faza / stage:** 4 (Stage 5)
 - **Qaror / vaziyat:** Bot Telegram ga alohida so'rov yubormaydi: javobni (`sendMessage`) webhook javobining o'zida JSON qilib qaytaradi. Shu javob bazada `update_id` bilan saqlanadi.
