@@ -94,7 +94,8 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 - [x] Til tanlash va menyu (do'kon topish, xarita, aksiyalar, manzil va aloqa, til)
 - [x] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
 - [x] Aksiyalar, manzil, ish vaqti, aloqa
-- [ ] Xavfsizlik tekshiruvi alohida sessiyada, keyin sinov botini jonli ulash (DEPLOY.md 4b)
+- [x] Xavfsizlik tekshiruvi alohida sessiyada, 1–3-topilmalar tuzatildi
+- [ ] Sinov botini jonli ulash (DEPLOY.md 4b)
 - [x] Webhook: maxfiy sarlavha, takror xabar himoyasi
 
 **Tayyor:**

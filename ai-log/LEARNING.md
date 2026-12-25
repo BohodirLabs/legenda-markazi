@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-25 — Kirish tekshiruvi va rate limit: ikkita boshqa himoya
+- **Faza / stage:** 4 (Stage 5, xavfsizlik tekshiruvi)
+- **Qaror / vaziyat:** Webhook siri begonani to'xtatadi, lekin botga ko'p yozayotgan haqiqiy foydalanuvchini to'xtatmaydi. DRF dagi 120/daqiqa limiti ham bu yerda ishlamaydi: webhook oddiy Django view.
+- **Nega:** Sir "bu Telegrammi?" degan savolga javob beradi, limit esa "bu odam juda ko'p so'rayaptimi?" degan savolga. Hamma xabar Telegram serverlaridan keladi, shuning uchun limit IP bo'yicha emas, `chat_id` bo'yicha bo'lishi kerak.
+- **Muqobil:** IP bo'yicha limit: oddiy API da to'g'ri, bu yerda esa hamma foydalanuvchini birdan bloklardi.
+- **Tekshiruv savoli:** Nega webhook'da IP bo'yicha limit qo'ysak, bitta spamchi tufayli hamma zarar ko'radi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Javobni webhook ichida qaytarish va uni saqlab qo'yish
 - **Faza / stage:** 4 (Stage 5)
 - **Qaror / vaziyat:** Bot Telegram ga alohida so'rov yubormaydi: javobni (`sendMessage`) webhook javobining o'zida JSON qilib qaytaradi. Shu javob bazada `update_id` bilan saqlanadi.

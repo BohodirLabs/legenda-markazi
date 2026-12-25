@@ -69,7 +69,7 @@ erDiagram
 | `AuditLog` | kim, qachon, qaysi ob'ekt va maydon, eski qiymat, yangi qiymat |
 | `Event` | tur (`page_view`, `search`, `store_view`, `contact_click`, `promo_view`), do'kon, qidiruv matni, manba (sayt/bot), tasodifiy sessiya ID, vaqt |
 | `BotUser` | Telegram ID, til |
-| `ProcessedUpdate` | Telegram `update_id` (takror kelgan xabarni ikki marta bajarmaslik uchun) |
+| `ProcessedUpdate` | Telegram `update_id` (takror kelgan xabarni ikki marta bajarmaslik uchun), yuborilgan javob, vaqt; 2 kundan keyin o'chiriladi |
 
 Qoidalar:
 - **Til:** tarjima qilinadigan maydonlar `_uz` va `_ru` juft ustunlar. Ingliz tili keyin `_en` ustunlari bilan qo'shiladi (#27).
@@ -115,7 +115,8 @@ Login → Django admin → faqat o'z do'koni, mahsuloti va aksiyasi ko'rinadi �
 Cheklov serverda (`get_queryset` va ruxsat tekshiruvi), faqat menyuni yashirish bilan emas.
 
 ### 5.5 Bot
-Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → Django javobni webhook javobining o'zida qaytaradi (bot tokeni serverda kerak emas) va uni `ProcessedUpdate` da saqlaydi: xabar qayta kelsa, ish takrorlanmaydi, javob takrorlanadi.
+Telegram → webhook → maxfiy sarlavha tekshiriladi → `update_id` oldin kelganmi → Django javobni webhook javobining o'zida qaytaradi (bot tokeni serverda kerak emas) va uni `ProcessedUpdate` da saqlaydi: xabar qayta kelsa, ish takrorlanmaydi, javob takrorlanadi (faqat o'sha chatga).
+Bitta chatdan daqiqada 30 tagacha xabar qabul qilinadi, ortig'i bazaga yetmasdan tashlanadi. 2 kundan eski `ProcessedUpdate` yozuvlari soatiga ko'pi bilan bir marta, kelgan xabar bilan birga o'chiriladi.
 Bot holatni xotirada saqlamaydi, chunki server uxlasa xotira tozalanadi: til bazada, qolgani tugma ma'lumotida.
 Ijarachi rejimi (narx va aksiya yangilash) keyin, vaqt yetsa.
 
