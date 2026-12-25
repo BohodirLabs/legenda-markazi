@@ -1,14 +1,16 @@
 """Protects the bot's webhook: only Telegram gets in, and an update runs once."""
 
 import json
+from datetime import timedelta
 from unittest.mock import patch
 
 from django.test import Client, TestCase, override_settings
+from django.utils import timezone
 
-from mall.models import MallInfo
+from mall.models import Category, Floor, MallInfo, Promotion, Store, Zone
 
 from .models import BotUser, ProcessedUpdate
-from .texts import MENU, TEXTS
+from .texts import MENU, MENU_BUTTONS, TEXTS
 
 SECRET = "test-only-" + "x" * 32
 URL = "/telegram/webhook"
@@ -83,8 +85,8 @@ class WebhookTests(TestCase):
 
 
 @override_settings(TELEGRAM_WEBHOOK_SECRET=SECRET, SITE_URL="https://site.example")
-class MenuTests(TestCase):
-    """Protects the conversation: language first, then a menu in that language."""
+class Conversation(TestCase):
+    """A person writing to the bot through the real webhook. Holds no tests itself."""
 
     def setUp(self):
         self.update_id = 0
@@ -103,6 +105,10 @@ class MenuTests(TestCase):
 
     def buttons(self, reply):
         return [b["text"] for row in reply["reply_markup"]["keyboard"] for b in row]
+
+
+class MenuTests(Conversation):
+    """Protects the conversation: language first, then a menu in that language."""
 
     def test_new_person_is_asked_for_the_language(self):
         for text in ("/start", "Passo", None):
@@ -146,7 +152,7 @@ class MenuTests(TestCase):
 
     def test_unknown_text_shows_the_menu_again(self):
         self.say("🇺🇿 O'zbekcha")
-        for text in ("asdf", None):
+        for text in ("/help", None):
             with self.subTest(text=text):
                 reply = self.say(text)
                 self.assertEqual(reply["text"], TEXTS["uz"]["unknown"])
@@ -162,3 +168,90 @@ class MenuTests(TestCase):
     def test_both_languages_have_the_same_texts(self):
         self.assertEqual(TEXTS["uz"].keys(), TEXTS["ru"].keys())
         self.assertEqual(list(MENU["uz"]), list(MENU["ru"]))
+
+
+class StoreSearchTests(Conversation):
+    """Protects the search: the same stores as on the site, hidden ones never."""
+
+    @classmethod
+    def setUpTestData(cls):
+        MallInfo(name_uz="Legenda", address_uz="Toshkent", opening_hours="10:00–22:00", phone="+998 71 000 00 00").save()
+        cls.shoes = Category.objects.create(slug="shoes", name_uz="Oyoq kiyim", name_ru="Обувь")
+        cls.home = Category.objects.create(slug="home", name_uz="Uy uchun")
+        Category.objects.create(slug="empty", name_uz="Bo'sh")
+        cls.passo = Store.objects.create(name="Passo", slug="passo", phone="+998 71 111 11 11", telegram="passo_uz")
+        cls.pasta = Store.objects.create(name="Pasta", slug="pasta", opening_hours="09:00–20:00")
+        cls.hidden = Store.objects.create(name="Yashirin", slug="yashirin", is_hidden=True)
+        cls.passo.categories.add(cls.shoes)
+        cls.pasta.categories.add(cls.home)
+        cls.hidden.categories.add(cls.shoes)
+        floor = Floor.objects.create(number=1, name_uz="1-qavat", width=100, height=100)
+        Zone.objects.create(floor=floor, code="A-3", svg_path="M0 0 H9 V9 Z", marker_x=5, marker_y=5, store=cls.passo)
+
+    def setUp(self):
+        super().setUp()
+        self.say("🇺🇿 O'zbekcha")
+
+    def links(self, reply):
+        return [row[0]["url"] for row in reply["reply_markup"]["inline_keyboard"]]
+
+    def assert_card_of(self, reply, store):
+        self.assertEqual(reply["text"].splitlines()[0], store.name)
+        self.assertIn(f"https://site.example/uz/stores/{store.slug}", self.links(reply))
+
+    def test_name_is_found_in_latin_cyrillic_and_with_a_typo(self):
+        for text in ("passo", "Пассо", "pasoo"):
+            with self.subTest(text=text):
+                reply = self.say(text)
+                if "keyboard" in reply["reply_markup"]:  # a near match may be listed too
+                    self.assertEqual(self.buttons(reply)[0], "🏬 Passo")
+                else:
+                    self.assert_card_of(reply, self.passo)
+
+    def test_several_matches_become_buttons_that_open_the_card(self):
+        reply = self.say("pas")
+        self.assertEqual(set(self.buttons(reply)), {"🏬 Passo", "🏬 Pasta", MENU_BUTTONS["uz"]})
+        self.assert_card_of(self.say("🏬 Pasta"), self.pasta)
+
+    def test_card_shows_place_hours_contacts_and_running_promotions(self):
+        now = timezone.now()
+        for title, start, end in (("-20%", -1, 1), ("Tugagan", -5, -1), ("Kelasi", 1, 5)):
+            Promotion.objects.create(store=self.passo, title_uz=title, starts_at=now + timedelta(days=start),
+                                     ends_at=now + timedelta(days=end))
+        until = timezone.localtime(now + timedelta(days=1)).strftime("%d.%m")
+        reply = self.say("🏬 Passo")
+        self.assertEqual(reply["text"].splitlines(), [
+            "Passo", "Oyoq kiyim", "📍 1-qavat, A-3 zona", "🕙 10:00–22:00", "📞 +998 71 111 11 11",
+            "✈️ @passo_uz", f"🏷 -20% ({until} gacha)",
+        ])
+        self.assertEqual(self.links(reply), ["https://site.example/uz/map?store=passo",
+                                             "https://site.example/uz/stores/passo"])
+
+    def test_store_without_a_zone_has_no_map_button_and_keeps_its_own_hours(self):
+        reply = self.say("🏬 Pasta")
+        self.assertEqual(self.links(reply), ["https://site.example/uz/stores/pasta"])
+        self.assertIn("🕙 09:00–20:00", reply["text"])
+
+    def test_categories_with_visible_stores_are_offered(self):
+        self.pasta.is_hidden = True
+        self.pasta.save()
+        reply = self.say(MENU["uz"]["find"])
+        self.assertEqual(self.buttons(reply), ["📂 Oyoq kiyim", MENU_BUTTONS["uz"]])
+
+    def test_category_opens_its_stores_from_a_button_in_either_language(self):
+        for text in ("📂 Oyoq kiyim", "📂 Обувь"):
+            with self.subTest(text=text):
+                self.assert_card_of(self.say(text), self.passo)
+
+    def test_hidden_store_is_never_shown(self):
+        for text in ("yashirin", "🏬 Yashirin"):
+            with self.subTest(text=text):
+                self.assertEqual(self.say(text)["text"], TEXTS["uz"]["nothing"])
+
+    def test_nothing_found_and_odd_input(self):
+        for text in ("qwertyuiop", "!!!", "📂 Yo'q", "📂", "🏬", "x" * 4096):
+            with self.subTest(text=text[:12]):
+                self.assertEqual(self.say(text)["text"], TEXTS["uz"]["nothing"])
+
+    def test_menu_button_returns_to_the_menu(self):
+        self.assertEqual(self.buttons(self.say(MENU_BUTTONS["uz"])), list(MENU["uz"].values()))
