@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-25 — Bot search: any typed text is a store search; taps carry a mark (📂 category, 🏬 store) instead of saved state
+Why: people type a name at any moment, so there is no "search mode" to enter or to remember, and nothing is lost when Render sleeps. The bot calls the same `search_stores` as the site's API (Latin, Cyrillic, one typo), `Store.objects.visible()` and `Promotion.objects.active()`, so both show the same data (Stage 5 definition of done). One result opens the card at once; up to 10 become buttons. The card has place, hours, contacts and running promotions; prices and photos stay on the store page, one tap away. 9 tests; three visibility rules broken on purpose, each caught.
+Rejected: inline buttons with ids (two Telegram calls per tap, see the next entry); prices in the card (a long message; the site already shows them).
+Revisit when: two stores have the same name (a tap opens the older one), or a category has more stores than fit a phone keyboard comfortably (about 20).
+
 ## 2026-12-25 — The bot answers inside the webhook response and saves that answer with the update id
 Why: Telegram runs one Bot API method returned as the webhook's own answer (Bots FAQ, RESEARCH.md 3.6), and every menu step needs exactly one message. So the server holds no bot token, and there is no slow outside call inside the database transaction (the risk noted in the 2026-12-22 webhook entry). The weak spot is a lost answer while Render wakes up: Telegram repeats the update, and the saved `ProcessedUpdate.reply` is sent again without running the work twice. The menu uses ordinary keyboard buttons, whose taps are plain messages; inline buttons would need a second call (`answerCallbackQuery`) each time. `BotUser` keeps only the Telegram id and the language. 9 new tests; three rules broken on purpose, each caught.
 Rejected: a separate `sendMessage` call per update (needs the token on the server and adds up to seconds inside the transaction); inline buttons for the menu (two calls per tap).

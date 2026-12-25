@@ -60,6 +60,18 @@ Admin da saqlanganda Django saytga "shu sahifalarni yangila" deb xabar beradi (`
 4. Diqqat (2026-12-24 da ikkalasi ham bo'lgan): qiymatlarni **oddiy matn** sifatida joylang (qavs, qo'shtirnoq, bo'sh joysiz) va saqlangach qayta o'qing; Render logida `unknown url type` = URL buzuq, `HTTP Error 401` = sir mos emas yoki Vercel **Redeploy** qilinmagan. Sir faqat `legenda-mall` loyihasida bo'lishi kerak.
 5. Sirni almashtirish: ikkala joyda yangi qiymat, ikkalasini qayta deploy. Sir mos kelmasa, sayt baribir 1 soatda o'zi yangilanadi (Render logida "Site cache refresh failed").
 
+### 4b. Telegram botni ulash (Stage 5)
+Serverga bot tokeni kerak emas, faqat webhook siri kerak (decisions.md 2026-12-25). Avval **sinov boti** bilan qiling.
+1. Yangi sir yarating (4a dagi buyruq bilan, lekin boshqa qiymat; faqat harf, raqam, `_` va `-`). Chatga va git ga yozmang.
+2. Render → `legenda-api` → **Environment** → `TELEGRAM_WEBHOOK_SECRET` = shu sir → **Save, rebuild and deploy**.
+3. Telegram ga manzilni ayting. O'z kompyuteringizda (`<TOKEN>` BotFather dan):
+   ```bash
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook" -d url=https://legenda-api.onrender.com/telegram/webhook -d secret_token=<SIR> -d 'allowed_updates=["message"]'
+   ```
+   Kutilgan: `"ok":true`. Token — botning kaliti: skrinshotga ham tushmasin. Oshkor bo'lsa, BotFather → `/revoke`.
+4. Botga `/start` yozing. Javob bo'lmasa: `https://api.telegram.org/bot<TOKEN>/getWebhookInfo` dagi `last_error_message` ni o'qing. `403` = sirlar har xil, `404` = Render da sir yo'q yoki 32 belgidan qisqa.
+5. O'chirish: `.../deleteWebhook`, yoki Render dan sirni olib tashlash.
+
 ### 5. Superadmin (Render da shell yo'q)
 Lokal kompyuterda, `backend/` papkasida, faqat shu buyruq uchun prod bazaga ulanib:
 

@@ -91,9 +91,10 @@ Har bosqichda umumiy "tayyor" sharti: ishlaydi va ko'rsatildi · testlar o'tadi 
 ## Stage 5 — Telegram bot · 0.5.0
 **Maqsad:** saytga kirmasdan do'kon topish mumkin.
 **Vazifalar:**
-- [x] Til tanlash va menyu (xarita, aksiyalar, manzil va aloqa, til); "Do'kon topish" tugmasi qidiruv bilan qo'shiladi
-- [ ] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
-- [ ] Aksiyalar, manzil, ish vaqti, aloqa
+- [x] Til tanlash va menyu (do'kon topish, xarita, aksiyalar, manzil va aloqa, til)
+- [x] Do'kon va kategoriya qidirish, kartochka, "Xaritada ko'rish"
+- [x] Aksiyalar, manzil, ish vaqti, aloqa
+- [ ] Xavfsizlik tekshiruvi alohida sessiyada, keyin sinov botini jonli ulash (DEPLOY.md 4b)
 - [x] Webhook: maxfiy sarlavha, takror xabar himoyasi
 
 **Tayyor:**

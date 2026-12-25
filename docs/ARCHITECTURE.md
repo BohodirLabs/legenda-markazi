@@ -39,7 +39,7 @@ Uchta qism, bitta baza:
 | Testlar | Django test runner, Vitest; GitHub Actions | Har push da avtomatik tekshiruv |
 
 **Lokal ishlash:** Docker va PostgreSQL o'rnatish shart emas. Neon da ikkita alohida baza bo'ladi: `dev` va `prod`
-(TZ 6: test va ishlab turgan muhit alohida). Bot lokal kompyuterda long polling bilan, alohida test bot tokeni bilan ishlaydi.
+(TZ 6: test va ishlab turgan muhit alohida). Bot lokal da testlar bilan tekshiriladi; jonli sinov alohida test bot bilan (DEPLOY.md 4b).
 
 ## 3. Ma'lumotlar modeli
 

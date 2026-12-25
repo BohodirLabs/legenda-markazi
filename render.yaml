@@ -42,3 +42,6 @@ services:
       # The same value as REVALIDATE_SECRET on Vercel. Set by hand, never in git.
       - key: REVALIDATE_SECRET
         sync: false
+      # Telegram bot webhook (docs/DEPLOY.md 4b). Not set = the bot is off.
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
