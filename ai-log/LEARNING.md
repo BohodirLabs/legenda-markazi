@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-26 — Limitni nima bo'yicha sanash: chat yoki odam
+- **Faza / stage:** 4 (Stage 5 dan keyin, xavfsizlik tekshiruvi)
+- **Qaror / vaziyat:** Webhook limiti `chat.id` bo'yicha sanaydi. Shaxsiy chatda bu odamning o'zi, guruhda esa guruh. Sinovda bitta odam 10 ta guruhdan daqiqada 300 ta xabarni o'tkazdi.
+- **Nega:** Hujumchi limit kalitini (guruh) bepul ko'paytira olsa, limit uni to'xtatmaydi. Kalit ko'paytirish qiyin narsa bo'lishi kerak.
+- **Muqobil:** `from.id` bo'yicha sanash yoki guruh xabarlarini bazaga tegmasdan tashlab yuborish (bot guruhda baribir jim).
+- **Tekshiruv savoli:** Bitta odamda 5 ta Telegram akkaunt bo'lsa, `from.id` bo'yicha limit yetadimi? Yana qanday limit kerak bo'lardi?
+- **Holat:** needs review
+
 ## 2026-12-25 — Kirish tekshiruvi va rate limit: ikkita boshqa himoya
 - **Faza / stage:** 4 (Stage 5, xavfsizlik tekshiruvi)
 - **Qaror / vaziyat:** Webhook siri begonani to'xtatadi, lekin botga ko'p yozayotgan haqiqiy foydalanuvchini to'xtatmaydi. DRF dagi 120/daqiqa limiti ham bu yerda ishlamaydi: webhook oddiy Django view.
